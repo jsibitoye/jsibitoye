@@ -11,6 +11,7 @@ public/
 
 # Hugo resources (processed assets)
 resources/
+.cache/
 
 # Hugo build lock
 .hugo_build.lock
@@ -48,10 +49,6 @@ node_modules/
 # ============================================================================
 # Generated Content
 # ============================================================================
-
-# Pagefind search index
-pagefind/
-static/pagefind/
 
 # ============================================================================
 # Operating System

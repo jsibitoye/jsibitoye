@@ -1,0 +1,5 @@
+<article class="research-row" data-item data-search="{{ printf "%s %s %s %s %s" .Title (.Params.short_title | default "") .Params.summary .Params.publication (delimit .Params.tags " ") | lower }}">
+  <div class="research-date"><span>{{ .Date.Format "2006" }}</span><small>{{ .Params.publication_short | default "Research" }}</small></div>
+  <div class="research-content"><h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3><p>{{ .Params.summary }}</p></div>
+  <a class="research-open" href="{{ .RelPermalink }}" aria-label="Read about {{ .Title }}">{{ partial "icon.html" "arrow" }}</a>
+</article>

@@ -1,15 +1,24 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 services:
   - type: web
     name: jsibitoye-portfolio
     runtime: static
-    buildCommand: chmod a+x build.sh && ./build.sh
+    buildCommand: bash build.sh
     staticPublishPath: ./public
-    domains:
-      - jsibitoye.com
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
-        value: 22
-      - key: GO_VERSION
-        value: 1.21.5
-      - key: HUGO_ENV
-        value: production
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()

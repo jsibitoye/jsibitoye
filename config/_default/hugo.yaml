@@ -1,58 +1,31 @@
-# Configuration of Hugo
-# Guide: https://docs.hugoblox.com/tutorial/
-# Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
-# This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
-
-# Website name
 title: Joshua Seyi Ibitoye
-# Website URL
-baseURL: "https://jsibitoye.com/"
-
-############################
-## LANGUAGE
-############################
-
+# scripts/build.mjs sets the published URL from SITE_URL or RENDER_EXTERNAL_URL.
+baseURL: http://localhost:1313/
+languageCode: en-us
 defaultContentLanguage: en
-hasCJKLanguage: false
 defaultContentLanguageInSubdir: false
-removePathAccents: true
-
-############################
-## ADVANCED
-############################
-
-build:
-  writeStats: true
 enableGitInfo: false
-summaryLength: 30
-pagination:
-  pagerSize: 10
-enableEmoji: true
 enableRobotsTXT: true
-footnotereturnlinkcontents: <sup>^</sup>
-ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
-disableAliases: true
+disableHugoGeneratorInject: true
+disableKinds: [taxonomy, term]
+summaryLength: 32
+pagination:
+  pagerSize: 12
 outputs:
-  home: [HTML, RSS, backlinks]
+  home: [HTML, RSS]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
-  quality: 90
+  quality: 85
   anchor: smart
   hint: picture
 caches:
   images:
     dir: :cacheDir/images
-timeout: 600000
-taxonomies:
-  author: authors
-  tag: tags
-  publication_type: publication_types
 markup:
-  _merge: deep
+  goldmark:
+    renderer:
+      unsafe: false
   highlight:
+    noClasses: false
     lineNos: false
-security:
-  _merge: deep
-sitemap:
-  _merge: deep
