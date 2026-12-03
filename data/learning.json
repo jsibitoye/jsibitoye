@@ -1,0 +1,355 @@
+{
+  "courses": [
+    {
+      "id": "alison-azure-administrator",
+      "title": "Microsoft Azure Administrator (course)",
+      "issuer": "Alison",
+      "year": 2025,
+      "category": "cloud",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "microsoft-linkedin-systems-administration",
+      "title": "Career Essentials in System Administration",
+      "issuer": "Microsoft and LinkedIn Learning",
+      "year": 2024,
+      "category": "cloud",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "microsoft-linkedin-ai-leaders",
+      "title": "AI for Organizational Leaders",
+      "issuer": "Microsoft and LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-responsible",
+      "title": "Leading Responsible AI in Organizations",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-generative",
+      "title": "Integrating Generative AI into Business Strategy",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-analytics",
+      "title": "Introduction to Career Skills in Data Analytics",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-innovation",
+      "title": "Keeping Teams on the Bleeding Edge of AI Innovation",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-literacy",
+      "title": "Building AI Literacy as a Business Leader",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "linkedin-leadership",
+      "title": "AI Challenges and Opportunities for Leadership",
+      "issuer": "LinkedIn Learning",
+      "year": 2024,
+      "category": "ai",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "cybrary-casp-grc",
+      "title": "CASP+: Governance, Risk & Compliance (course)",
+      "issuer": "Cybrary",
+      "year": 2024,
+      "category": "security",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "cybrary-casp-engineering",
+      "title": "CASP+: Security Engineering & Cryptography (course)",
+      "issuer": "Cybrary",
+      "year": 2024,
+      "category": "security",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "cybrary-cloud-hacking",
+      "title": "Ethical Hacking: Cloud Computing",
+      "issuer": "Cybrary",
+      "year": 2024,
+      "category": "security",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "cybrary-network-fundamentals",
+      "title": "Network Fundamentals",
+      "issuer": "Cybrary",
+      "year": 2024,
+      "category": "security",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "ec-council-cct-training",
+      "title": "Certified Cybersecurity Technician (CCT) course",
+      "issuer": "EC-Council",
+      "year": 2025,
+      "category": "security",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "freecodecamp-javascript",
+      "title": "Legacy JavaScript Algorithms & Data Structures",
+      "issuer": "freeCodeCamp",
+      "year": 2024,
+      "category": "software",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "freecodecamp-python",
+      "title": "Scientific Computing with Python",
+      "issuer": "freeCodeCamp",
+      "year": 2024,
+      "category": "software",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "id": "great-learning-iam-cloud-security",
+      "title": "IAM Cloud Security",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/ZOQSNVWM",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-cyber-forensics",
+      "title": "Cyber Forensics",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/UQKZOOLH",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-encryption-basics",
+      "title": "Encryption Basics",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/HSNVFWZC",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-cloud-security",
+      "title": "Introduction to Cloud Security",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/VVXHSCWT",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-cryptography",
+      "title": "Introduction to Cryptography",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/VPQLBYKO",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-cyber-attacks",
+      "title": "Introduction to Cyber Attacks",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/SRXNKUNJ",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-devops",
+      "title": "Introduction to DevOps",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/HFLTLHET",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-ethical-hacking",
+      "title": "Introduction to Ethical Hacking",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "security",
+      "url": "https://www.mygreatlearning.com/certificate/ZEQILZWO",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-iaas",
+      "title": "IaaS for Cloud Computing",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/ZSTQXUSI",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-paas",
+      "title": "PaaS for Cloud Computing",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/RUTKWYMX",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-saas",
+      "title": "SaaS in Cloud Computing",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/CKTNJQBB",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-google-cloud",
+      "title": "Introduction to Google Cloud Platform",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/GXHJEKFI",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "great-learning-virtual-cloud",
+      "title": "Virtual Cloud Computing",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "cloud",
+      "url": "https://www.mygreatlearning.com/certificate/XDGXPVGD",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-java",
+      "title": "Java Programming",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "software",
+      "url": "https://www.mygreatlearning.com/certificate/QZPTPPOY",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-ai-python",
+      "title": "Artificial Intelligence with Python",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/CGNQAQDT",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-ml-python",
+      "title": "Machine Learning with Python",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/QNMLWCXI",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-deep",
+      "title": "Deep Learning with Python",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/IXCIRNLR",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-visualization",
+      "title": "Data Visualization using Python",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/UXVEVJJG",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-analysis",
+      "title": "Python for Data Analysis",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/ZFVGHKFH",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-python-ml",
+      "title": "Python for Machine Learning",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/IHQYJBLT",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-python-ml-data",
+      "title": "Python for Machine Learning and Data Science",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/TIVBLBOI",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-scraping",
+      "title": "Web Scraping with Python",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "software",
+      "url": "https://www.mygreatlearning.com/certificate/TUWBPYWS",
+      "link_label": "View certificate"
+    },
+    {
+      "id": "gla-datasets",
+      "title": "Free Datasets in Analytics",
+      "issuer": "Great Learning Academy",
+      "year": 2024,
+      "category": "ai",
+      "url": "https://www.mygreatlearning.com/certificate/RILSWQAF",
+      "link_label": "View certificate"
+    }
+  ]
+}

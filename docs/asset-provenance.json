@@ -44,6 +44,87 @@
       "alt": "Line chart showing precision rising, recall declining, and F1 changing as the Random Forest classification threshold increases on the v5 validation set.",
       "scope": "Original project research figure. Synthetic/researcher-generated dataset; no external validation is claimed.",
       "modification": "None; original PNG bytes copied unchanged."
+    },
+    {
+      "file": "static/media/projects/mariveno.webp",
+      "source_url": "https://mariveno.com/",
+      "captured": "2026-12-03",
+      "type": "browser_screenshot",
+      "scope": "Homepage; credited Pexels garden-reception photograph",
+      "modification": "JPEG browser capture encoded as WebP; no content changes or generated imagery.",
+      "width": 1905,
+      "height": 930,
+      "bytes": 105964,
+      "sha256": "3fb3dddb68b4d692604898dd8b0464cce74a3714358ef3e2e08e0d8f105da17f"
+    },
+    {
+      "file": "static/media/projects/itechsvc.webp",
+      "source_url": "https://itechsvc.com/how-it-works",
+      "captured": "2026-12-03",
+      "type": "browser_screenshot",
+      "scope": "Service-workflow interface; no generated photography",
+      "modification": "JPEG browser capture encoded as WebP; no content changes or generated imagery.",
+      "width": 1905,
+      "height": 930,
+      "bytes": 51414,
+      "sha256": "f373ae438f8d8547cb3c76ab632f5bd46c7ce1478c0d18772d9ed7bfaab28af4"
+    },
+    {
+      "file": "static/media/projects/learnehow.webp",
+      "source_url": "https://learnehow.com/playbooks/network-outage-first-30-minutes",
+      "captured": "2026-12-03",
+      "type": "browser_screenshot",
+      "scope": "Public playbook interface and SVG process diagram; no generated photography",
+      "modification": "JPEG browser capture encoded as WebP; no content changes or generated imagery.",
+      "width": 1905,
+      "height": 930,
+      "bytes": 61674,
+      "sha256": "3e99fbea14dbe4358bde918a4c08e1bfc0d4a8aead4e89bfe5a65410c361289e"
+    },
+    {
+      "file": "static/media/credentials/microsoft-certified-associate.svg",
+      "type": "issuer_badge",
+      "issuer": "Microsoft",
+      "credential": "Microsoft Certified: Identity and Access Administrator Associate",
+      "source_url": "https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg",
+      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "sha256": "3ff26f34341bbd645897e1a11c5e62543008d4d650adc2bf3adebfb8a981efcb"
+    },
+    {
+      "file": "static/media/credentials/comptia-security-plus.png",
+      "type": "issuer_badge",
+      "issuer": "CompTIA",
+      "credential": "CompTIA Security+ ce Certification",
+      "source_url": "https://images.credly.com/images/80d8a06a-c384-42bf-ad36-db81bce5adce/blob",
+      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "sha256": "fe8aa2163761bbb93b53309f2c77b328a5f2c8a8abae5c2782729f5b83ffc4b2"
+    },
+    {
+      "file": "static/media/credentials/aws-devops-professional.png",
+      "type": "issuer_badge",
+      "issuer": "Amazon Web Services",
+      "credential": "AWS Certified DevOps Engineer - Professional",
+      "source_url": "https://images.credly.com/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png",
+      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "sha256": "2779035ea8c9d0416ec29d101bf87efe56842c4e99c72b0126f5f2c4846cc7db"
+    },
+    {
+      "file": "static/media/credentials/aws-solutions-architect-associate.png",
+      "type": "issuer_badge",
+      "issuer": "Amazon Web Services",
+      "credential": "AWS Certified Solutions Architect - Associate",
+      "source_url": "https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png",
+      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "sha256": "db2ca6dfa2b3a449f4ce43a9f4f8ffce974227b0b16353dedf4014886fde69dc"
+    },
+    {
+      "file": "static/media/recognition/nita-award-original.pdf",
+      "type": "original_award_certificate",
+      "issuer": "Nigeria Technology Awards / Beta Media",
+      "award": "Most Promising Network System Engineer of the Year",
+      "issued": "2021-12-11",
+      "modification": "None; original single-page certificate with professional award information only.",
+      "sha256": "58f5b1e5ec3be656d15fe16e68792a2a747c4312c92f26bf9b2b1bb3884b321f"
     }
   ],
   "rights": "Figures sourced from Joshua Ibitoye's repository for his portfolio under his request. No standalone license file was found in the repository at the source commit; this record does not grant a reuse license.",

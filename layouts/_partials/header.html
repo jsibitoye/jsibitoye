@@ -5,6 +5,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="{{ "/projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="page"{{ end }}>Work</a>
       <a href="{{ "/publications/" | relURL }}"{{ if eq .Section "publications" }} aria-current="page"{{ end }}>Research</a>
+      <a href="{{ "/credentials/" | relURL }}"{{ if or (eq .RelPermalink "/credentials/") (eq .RelPermalink "/learning/") }} aria-current="page"{{ end }}>Credentials</a>
       <a href="{{ "/experience/" | relURL }}"{{ if eq .RelPermalink "/experience/" }} aria-current="page"{{ end }}>About</a>
       <a class="nav-contact" href="{{ "/#contact" | relURL }}">Let’s talk {{ partial "icon.html" "mail" }}</a>
     </nav>

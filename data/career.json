@@ -1,0 +1,47 @@
+{
+  "experience": [
+    {
+      "period": "Current",
+      "company": "INTECK INNOVATIONS",
+      "role": "Support Engineer II"
+    },
+    {
+      "period": "2022–2024",
+      "company": "Southeast Missouri State University",
+      "role": "Graduate / Research Assistant"
+    },
+    {
+      "period": "2020–2022",
+      "company": "RGS Worldwide Limited",
+      "role": "System Integration Engineer",
+      "context": "Client work: Huawei projects"
+    },
+    {
+      "period": "2019–2020",
+      "company": "Macroware",
+      "role": "Software Engineer"
+    },
+    {
+      "period": "2016–2017",
+      "company": "NNPC PPMC",
+      "role": "Network Engineering Intern"
+    }
+  ],
+  "education": [
+    {
+      "period": "2024",
+      "qualification": "M.Sc. Cybersecurity",
+      "institution": "Southeast Missouri State University"
+    },
+    {
+      "period": "2020–2021",
+      "qualification": "Graduate study, Networking & Information Security",
+      "institution": "University of Ibadan"
+    },
+    {
+      "period": "2018",
+      "qualification": "B.Tech. (Honours), Computer Engineering",
+      "institution": "Ladoke Akintola University of Technology"
+    }
+  ]
+}
