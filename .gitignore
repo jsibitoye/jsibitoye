@@ -29,6 +29,10 @@ hugo_stats.json
 # Dependencies
 node_modules/
 
+# Python bytecode from local generators and checks
+__pycache__/
+*.py[cod]
+
 # ============================================================================
 # Environment & Configuration
 # ============================================================================

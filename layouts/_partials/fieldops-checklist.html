@@ -1,0 +1,11 @@
+{{ $data := site.Data.fieldops_checklist }}
+<section class="project-tool fieldops-tool" id="fieldops-checklist" aria-labelledby="fieldops-title" data-fieldops>
+  <div class="tool-heading"><div><p class="eyebrow">A small tool from the work</p><h2 id="fieldops-title">Prepare a better handoff.</h2></div><span class="tool-label">Works in your browser</span></div>
+  <p class="tool-intro">Choose a job, include the checks you need, and take the plan with you.</p>
+  <div class="fieldops-controls" hidden><label for="fieldops-job">Job type</label><select id="fieldops-job" data-fieldops-job>{{ range $data.profiles }}<option value="{{ .id }}">{{ .title }}</option>{{ end }}</select></div>
+  <div class="fieldops-interactive" hidden><fieldset><legend>Include in my preparation plan</legend><div data-fieldops-items></div></fieldset><div class="tool-actions"><button class="button button-dark" type="button" data-fieldops-download>Download checklist</button><button class="button button-outline" type="button" data-fieldops-copy>Copy checklist</button><button class="text-button" type="button" data-fieldops-reset>Select all checks</button></div><p class="tool-status" role="status" aria-live="polite" data-fieldops-status></p></div>
+  <div class="fieldops-fallback"><h3>Start with the essentials</h3><ul>{{ range $data.common }}<li>{{ . }}</li>{{ end }}</ul><p>Choose the relevant playbook for the task-specific checks.</p></div>
+  <div class="fieldops-resources">{{ range $data.profiles }}<a class="text-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer" data-playbook="{{ .id }}">{{ .title }} playbook<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}</div>
+  <p class="tool-footnote">Selections define a plan, not completed work. Follow the client's approved procedure. Nothing is uploaded; refreshing resets your selections.</p>
+  <script type="application/json" data-fieldops-data>{{ $data | jsonify | safeJS }}</script>
+</section>

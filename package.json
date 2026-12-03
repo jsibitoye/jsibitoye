@@ -5,9 +5,9 @@
   "packageManager": "pnpm@11.25.0",
   "description": "Personal portfolio for Joshua Seyi Ibitoye, focused on cloud security, DevSecOps, AI systems, and cybersecurity research.",
   "scripts": {
-    "dev": "hugo server --disableFastRender",
+    "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "check": "python3 scripts/check-site.py"
+    "check": "node --test scripts/test-*.mjs && python3 scripts/check-site.py"
   },
   "devDependencies": {
     "hugo-extended": "0.150.1"

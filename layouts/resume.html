@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{ $resume := site.Data.resume }}
+<article class="container resume-page">
+  <header>
+    <p class="eyebrow">Public résumé</p>
+    <h1>{{ site.Params.name }}</h1>
+    <p class="resume-meta">{{ $resume.subtitle }}</p>
+    <div class="resume-contact">
+      <span>{{ site.Params.location }}</span>
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      <a href="{{ site.Params.linkedin }}">LinkedIn</a>
+      <a href="{{ site.Params.github }}">GitHub</a>
+    </div>
+    <div class="resume-actions"><a class="button button-dark" href="{{ "/downloads/josh-ibitoye-resume.pdf" | relURL }}" download>Download résumé (PDF) {{ partial "icon.html" "download" }}</a></div>
+  </header>
+
+  <div class="resume-intro">{{ with site.GetPage "/experience" }}{{ .Content }}{{ end }}</div>
+
+  <section class="resume-section" aria-labelledby="resume-experience">
+    <h2 id="resume-experience">Selected experience</h2>
+    {{ range first $resume.experience_count site.Data.career.experience }}
+    <article>
+      <h3>{{ .role }}</h3>
+      <p class="resume-meta">{{ .company }} · {{ .period }}{{ with .context }}<br>{{ . }}{{ end }}</p>
+      {{ range .contributions }}<p>{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+  </section>
+
+  <section class="resume-section" aria-labelledby="resume-projects">
+    <h2 id="resume-projects">Selected projects</h2>
+    {{ range $resume.projects }}
+    {{ with site.GetPage (printf "/projects/%s" .) }}
+    <article>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="resume-meta">{{ .Params.stage }}</p>
+      <p>{{ .Params.summary }}</p>
+    </article>
+    {{ end }}
+    {{ end }}
+  </section>
+
+  <section class="resume-section" aria-labelledby="resume-certifications">
+    <h2 id="resume-certifications">Certifications</h2>
+    {{ $credentials := site.Data.credentials.primary }}
+    {{ if $resume.include_additional_certifications }}{{ $credentials = $credentials | append site.Data.credentials.additional }}{{ end }}
+    <ul class="resume-certifications">
+      {{ range $credentials }}
+      <li>
+        <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <p class="resume-meta">{{ .issuer }}<br>Issued <time datetime="{{ .issued }}">{{ (time.AsTime .issued).Format "Jan 2, 2006" }}</time><br>Expires <time datetime="{{ .expires }}">{{ (time.AsTime .expires).Format "Jan 2, 2006" }}</time></p>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <section class="resume-section" aria-labelledby="resume-education">
+    <h2 id="resume-education">Education</h2>
+    {{ range site.Data.career.education }}
+    <article>
+      <h3>{{ .qualification }}</h3>
+      <p class="resume-meta">{{ .institution }} · {{ .period }}</p>
+    </article>
+    {{ end }}
+  </section>
+  <p class="resume-meta">Updated <time datetime="{{ $resume.updated }}">{{ (time.AsTime $resume.updated).Format "January 2, 2006" }}</time>.</p>
+</article>
+{{ end }}

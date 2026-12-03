@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "title": "The files came back. So did the context.",
+  "intro": "Two versions of a small task scheduler were recovered in a separate CI job. Compare the recorded results against the same latest requirement.",
+  "disclosure": "A replay of published evidence. No CLI commands run in your browser.",
+  "qualified_commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+  "evidence_commit": "a061ac81531ae43f2855d289ac6407c55fd6dd61",
+  "evidence_blob": "0c0a21ef8717d50ba645db13ffc8149e6c4bb269",
+  "report_blob": "fc07fe565963ed84a40487fbe88a02da096d3de8",
+  "workflow_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250",
+  "latest_requirement": {
+    "revision": 2,
+    "id": "R2",
+    "title": "Reject tasks that exceed capacity",
+    "summary": "Reject an oversized task before scheduling it, while preserving valid-input behavior.",
+    "source_text": "Reject a task whose duration exceeds bin capacity with ValueError before scheduling, while preserving the valid-input behavior required by R1.",
+    "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/blob/1d255a5b6cfd8080294e08ff132702ee68cb5ac6/examples/pilots/heuristic_scheduler/state_v2.json"
+  },
+  "scenario": {
+    "task_minutes": 21,
+    "capacity_minutes": 20
+  },
+  "compare_announcement": "Showing both recorded snapshots. Both restored correctly. Only the corrected version satisfies the recorded capacity check.",
+  "snapshots": [
+    {
+      "id": "baseline",
+      "label": "Original snapshot",
+      "control_label": "Original",
+      "sequence": "01",
+      "snapshot_state_revision": 1,
+      "latest_state_revision": 2,
+      "snapshot_is_stale": true,
+      "revision_label": "Earlier saved state",
+      "file_count": 8,
+      "bytes": 12397,
+      "bytes_display": "12,397",
+      "hashes_and_modes_match": true,
+      "tests_passed": 4,
+      "test_role": "characterization",
+      "capacity_contract_satisfied": false,
+      "oversized_task_rejected": false,
+      "workspace_freshness": "not_checked",
+      "outcome_title": "Capacity requirement not met",
+      "outcome": "The 21-minute task was placed in a bin with capacity 20. Recovery preserved this known bug.",
+      "checks_summary": "4 characterization checks passed",
+      "checks_explanation": "These checks confirm the original behavior, including the known bug. They do not establish that the newer requirement is met.",
+      "revision_explanation": "Source state 1 is older than the latest saved requirement revision, 2.",
+      "announcement": "Original snapshot selected. Files and permission modes matched. Source state revision 1 is older than saved requirement revision 2. Four characterization checks passed; the capacity requirement was not met."
+    },
+    {
+      "id": "corrected",
+      "label": "Corrected snapshot",
+      "control_label": "Corrected",
+      "sequence": "02",
+      "snapshot_state_revision": 2,
+      "latest_state_revision": 2,
+      "snapshot_is_stale": false,
+      "revision_label": "Current saved state",
+      "file_count": 8,
+      "bytes": 12547,
+      "bytes_display": "12,547",
+      "hashes_and_modes_match": true,
+      "tests_passed": 4,
+      "test_role": "acceptance",
+      "capacity_contract_satisfied": true,
+      "oversized_task_rejected": true,
+      "workspace_freshness": "not_checked",
+      "outcome_title": "Capacity check satisfied",
+      "outcome": "The same 21-minute task was rejected with ValueError. Valid-input behavior was preserved in the recorded checks.",
+      "checks_summary": "4 acceptance checks passed",
+      "checks_explanation": "These checks require oversized-task rejection, the expected valid schedule, empty-input handling, and the exact-capacity boundary.",
+      "revision_explanation": "Source state 2 matches the latest saved requirement revision, 2.",
+      "announcement": "Corrected snapshot selected. Files and permission modes matched. Source state revision 2 matches saved requirement revision 2. Four acceptance checks passed, including oversized-task rejection."
+    }
+  ],
+  "files": [
+    { "path": "can_place_MLA_task.py", "description": "Selected source file" },
+    { "path": "conflict_MLA_table.py", "description": "Selected source file" },
+    { "path": "main_MLA_Tasks.py", "description": "Selected source file" },
+    { "path": "print_Generated_conflicts.py", "description": "Selected source file" },
+    { "path": "schedule_MLA_measurment_taks.py", "description": "Scheduler; capacity guard added in corrected version" },
+    { "path": "task_MLA_Table.py", "description": "Selected source file" },
+    { "path": "acceptance.py", "description": "Four application checks; executable mode retained" },
+    { "path": "PILOT_SOURCE.json", "description": "Pinned source manifest" }
+  ],
+  "files_summary": "Both snapshots contain the same eight paths: six selected Python source files, the acceptance script, and the source manifest. Each version’s recovered hashes and permission modes matched its capture.",
+  "freshness_note": "Workspace freshness remained not_checked for both snapshots. Matching a saved revision does not verify uncaptured edits.",
+  "scope_note": "A controlled experiment on selected files. It does not establish production recovery, independent account or key recovery, or a recovery-time guarantee.",
+  "sources": [
+    {
+      "label": "Read the pilot report",
+      "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/blob/a061ac81531ae43f2855d289ac6407c55fd6dd61/docs/PILOT_REPORT.md"
+    },
+    {
+      "label": "Inspect the recorded evidence",
+      "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/blob/a061ac81531ae43f2855d289ac6407c55fd6dd61/docs/evidence/INDEPENDENT_PROJECT_PILOT.json"
+    },
+    {
+      "label": "View the four checks",
+      "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/blob/1d255a5b6cfd8080294e08ff132702ee68cb5ac6/examples/pilots/heuristic_scheduler/acceptance.py"
+    }
+  ]
+}

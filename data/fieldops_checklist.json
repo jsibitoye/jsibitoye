@@ -1,0 +1,22 @@
+{
+  "common": [
+    "Confirm the work scope, site contact, and change authorizer.",
+    "Identify the acceptance tests and evidence required by the client.",
+    "Prepare approved tools and a rollback or escalation plan.",
+    "Plan the final handoff, remaining-issue record, and equipment disposition."
+  ],
+  "profiles": [
+    {
+      "id": "network", "title": "Network outage", "url": "https://learnehow.com/playbooks/network-outage-first-30-minutes",
+      "items": ["Identify affected devices, services, and the last known working state.", "Check power, physical links, and the endpoint's current network settings.", "Prepare tests from the local endpoint to the gateway, permitted upstream target, and DNS.", "Record the evidence for each change and compare with a known-good endpoint."]
+    },
+    {
+      "id": "printer", "title": "Offline network printer", "url": "https://learnehow.com/playbooks/network-printer-offline",
+      "items": ["Confirm whether the fault affects the printer, one user, or one application.", "Compare the device's current address with its configured print-queue port.", "Prepare internal-page, workstation, and affected-application print tests.", "Check relevant trays and duplex output; document unresolved hardware or supply issues."]
+    },
+    {
+      "id": "pos", "title": "POS terminal replacement", "url": "https://learnehow.com/playbooks/replace-pos-terminal",
+      "items": ["Coordinate the lane outage and confirm the replacement's store and lane assignment.", "Map approved peripheral connections and required serial-number records.", "Prepare sign-in, network, scanner, display, receipt, and cash-drawer checks.", "Arrange the store representative's approved transaction test and acceptance."]
+    }
+  ]
+}

@@ -93,15 +93,6 @@
       "summary": "Contributed completed peer reviews to Computer Fraud & Security in 2025 and Multiverse Journal in 2026.",
       "url": null,
       "link_label": null
-    },
-    {
-      "icon": "code",
-      "kind": "Cybersecurity contribution",
-      "year": "2026",
-      "title": "Microsoft DevSkim",
-      "summary": "Submitted a tested fix for false positives in modern .NET framework detection. The pull request is open and has not been merged.",
-      "url": "https://github.com/microsoft/DevSkim/pull/802",
-      "link_label": "View pull request"
     }
   ]
 }

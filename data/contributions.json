@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "project": "Microsoft DevSkim",
+      "title": "Modern .NET target detection",
+      "summary": "Submitted a fix preventing modern .NET targets from being flagged as obsolete, with regression coverage.",
+      "status": "Open · not merged",
+      "url": "https://github.com/microsoft/DevSkim/pull/802",
+      "verified_as_of": "2026-12-03"
+    },
+    {
+      "project": "Microsoft Application Inspector",
+      "title": "Accurate report feature icons",
+      "summary": "Submitted a fix so tags-only HTML reports show detected features, with JavaScript regression tests.",
+      "status": "Open · not merged",
+      "url": "https://github.com/microsoft/ApplicationInspector/pull/669",
+      "verified_as_of": "2026-12-03"
+    },
+    {
+      "project": "Google deps.dev",
+      "title": "RubyGems version handling",
+      "summary": "Submitted a fix preserving interior zeros in RubyGems prerelease versions, with comparison and constraint tests.",
+      "status": "Open · not merged",
+      "url": "https://github.com/google/deps.dev/pull/426",
+      "verified_as_of": "2026-12-03"
+    }
+  ]
+}

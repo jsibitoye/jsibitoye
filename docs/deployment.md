@@ -48,7 +48,9 @@ pnpm build
 pnpm check
 ```
 
-The check requires Python 3 and uses its standard library. It verifies local links, fragments, images, CSS assets, page structure, and exclusions for legacy content. It does not fetch external links or run a browser.
+The check runs the focused Node tests for replay evidence and checklist behavior, followed by the Python 3 site-integrity checker. The Python checker uses only its standard library and verifies local links, fragments, images (including social metadata), CSS assets, page structure, and exclusions for legacy content. It does not fetch external links or run a browser.
+
+`scripts/dev.mjs` uses the pinned Hugo binary. Its default is `127.0.0.1:1313`; it translates preview-manager `--host` to Hugo's `--bind`, forwards a validated `--port`, and consumes the preview-specific `--strictPort` flag. Development output includes `noindex, nofollow` metadata.
 
 The build chooses its canonical base URL in this order:
 
@@ -63,7 +65,7 @@ SITE_URL=https://jsibitoye-portfolio.onrender.com/ pnpm build
 pnpm check
 ```
 
-The build validates the URL and adds a trailing slash. No environment files or credentials are required. `build.sh` performs the frozen dependency installation and builds the site. GitHub Actions builds and runs the integrity check; it does not publish to GitHub Pages.
+The build validates the URL and adds a trailing slash. No environment files or credentials are required. `build.sh` performs the frozen dependency installation, builds the site, and runs `pnpm check` before Render can publish. GitHub Actions runs the same build and checks; it does not publish to GitHub Pages.
 
 ## Release workflow
 
@@ -108,7 +110,9 @@ The same rules are recorded in `render.yaml`. Because this service is not Bluepr
 
 The old résumé is retained at `docs/archive/resume-legacy.pdf` for reconciliation. It contains conflicting details and is intentionally excluded from the built site. `scripts/check-site.py` checks that neither the archive path nor an identical PDF is published.
 
-Before restoring a résumé download, supply a reconciled current CV, place the approved document in the intended public assets path, add its link, and rerun the build, integrity check, and browser verification.
+The current public résumé is available in the source at `/resume/`, with a PDF at `/downloads/josh-ibitoye-resume.pdf`. The HTML and `scripts/build-resume.py` use the site's public career, credential, bio, and project records, with selection settings in `data/resume.json`.
+
+After a source-record change, regenerate the PDF, visually inspect it, and rerun the build and checks before release. The generator requires PyYAML, ReportLab, and Open Sans TTF fonts; see its `--help` for `--font-dir` and `--site-url`. Render consumes the checked-in PDF rather than generating it during deployment. The archived legacy résumé remains excluded.
 
 ## Connect a domain later
 
