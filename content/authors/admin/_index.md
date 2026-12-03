@@ -216,7 +216,7 @@ awards:
       Validates advanced enterprise security, risk management, and compliance capability.
 
   - title: Certified Cybersecurity Technician
-    url: /credentials/#learning
+    url: ''
     date: '2025-02-17'
     awarder: EC-Council
     icon: hero/shield-check
@@ -224,7 +224,7 @@ awards:
       Demonstrates hands-on competency across network defense, ethical hacking, digital forensics, and incident response.
 
   - title: Digital Forensics Essentials
-    url: /uploads/ECC-DFE-Certificate.pdf
+    url: ''
     date: '2024-01-01'
     awarder: EC-Council
     icon: hero/magnifying-glass
