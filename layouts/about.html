@@ -10,8 +10,9 @@
       {{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar.jpg" }}
       <img src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="600" height="770" fetchpriority="high">
       {{ end }}{{ end }}
-      <p>Joshua Seyi Ibitoye<span>St. Louis, Missouri</span></p>
+      <p>Joshua Seyi Ibitoye<span>{{ site.Params.location }}</span></p>
       <a class="button button-outline" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="text-link resume-link" href="{{ "/resume/" | relURL }}">View résumé & download</a>
     </div>
     <div class="about-story prose">
       {{ .Content }}
@@ -39,7 +40,7 @@
       {{ range site.Data.career.experience }}
       <article>
         <span>{{ .period }}</span>
-        <div><h3>{{ .role }}</h3><p>{{ .company }}{{ with .context }} · {{ . }}{{ end }}</p></div>
+        <div><h3>{{ .role }}</h3><p>{{ .company }}{{ with .context }} · {{ . }}{{ end }}</p>{{ range .contributions }}<p class="career-contribution">{{ . }}</p>{{ end }}</div>
       </article>
       {{ end }}
     </div>
@@ -56,6 +57,7 @@
       {{ end }}
     </div>
   </section>
+  {{ partial "contributions.html" . }}
 </div>
 {{ partial "contact.html" . }}
 {{ end }}

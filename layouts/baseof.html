@@ -9,5 +9,7 @@
     {{ with resources.Get "js/site.js" | minify | fingerprint }}
       <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
     {{ end }}
+    {{ if in .RelPermalink "continuity-checkpoint-cli" }}{{ with resources.Get "js/recovery-replay.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
+    {{ if in .RelPermalink "learnehow-fieldops" }}{{ with resources.Get "js/fieldops-checklist.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
   </body>
 </html>

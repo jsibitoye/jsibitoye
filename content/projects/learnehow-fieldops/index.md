@@ -13,7 +13,9 @@ tags:
   - Next.js
   - TypeScript
   - React
-  - AI tools
+  - Field operations
+related_notes:
+  - prepare-the-closeout-first
 links:
   - type: site
     label: Visit LearnEhow

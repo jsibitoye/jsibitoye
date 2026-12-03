@@ -19,6 +19,10 @@ from xml.etree import ElementTree
 UNOWNED_DOMAINS = {"jsibitoye.com", "www.jsibitoye.com"}
 EXCLUDED_PATHS = ("authors/admin/avatar.png", "events/ieee_2026_conference/", "docs/archive/")
 CSS_URL = re.compile(r"url\(\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s)]*))\s*\)", re.I)
+SOCIAL_IMAGE_META = {"og:image", "twitter:image"}
+INVALID_PERCENT_ESCAPE = re.compile(r"%(?![0-9a-fA-F]{2})")
+RAW_URL_CONTROL = re.compile(r"[\x00-\x20\x7f\\]")
+DECODED_PATH_CONTROL = re.compile(r"[\x00-\x1f\x7f\\]")
 
 
 @dataclass
@@ -53,7 +57,11 @@ class SiteCheck:
         for document in self.documents.values():
             for node in document.nodes:
                 if node.tag == "link" and "canonical" in (node.attrs.get("rel") or "").split():
-                    self.hosts.add(urlsplit(node.attrs.get("href") or "").netloc.lower())
+                    try:
+                        self.hosts.add(urlsplit(node.attrs.get("href") or "").netloc.lower())
+                    except ValueError:
+                        # check_url reports the malformed canonical with its source line.
+                        pass
 
     def fail(self, path: Path, line: int, message: str):
         self.errors.append(f"{path.relative_to(self.root.parent)}:{line}: {message}")
@@ -68,10 +76,24 @@ class SiteCheck:
         value = value.strip()
         if not value:
             return
-        url = urlsplit(urljoin(base_url or self.file_url(source), value))
+        try:
+            raw = urlsplit(value)
+            if raw.scheme in {"http", "https"} and not raw.netloc:
+                self.fail(source, line, f"HTTP URL lacks a hostname: {value!r}")
+                return
+            url = urlsplit(urljoin(base_url or self.file_url(source), value))
+            # urlsplit parses an authority without validating its port until read.
+            _ = url.port
+        except ValueError:
+            self.fail(source, line, f"malformed URL: {value!r}")
+            return
         if url.scheme not in {"http", "https"} or url.netloc.lower() not in self.hosts:
             return
-        target = (self.root / unquote(url.path).lstrip("/")).resolve()
+        decoded_path = unquote(url.path)
+        if RAW_URL_CONTROL.search(value) or INVALID_PERCENT_ESCAPE.search(value) or DECODED_PATH_CONTROL.search(decoded_path):
+            self.fail(source, line, f"malformed local URL: {value!r}")
+            return
+        target = (self.root / decoded_path.lstrip("/")).resolve()
         if not target.is_relative_to(self.root):
             self.fail(source, line, f"local URL escapes the published directory: {value}")
             return
@@ -114,7 +136,10 @@ class SiteCheck:
                 line = next(node.line for node in document.nodes if node.attrs.get("id") == identifier)
                 self.fail(path, line, f"duplicate id: {identifier}")
         base = next((node.attrs.get("href") for node in document.nodes if node.tag == "base"), None)
-        base_url = urljoin(self.file_url(path), base) if base else self.file_url(path)
+        try:
+            base_url = urljoin(self.file_url(path), base) if base else self.file_url(path)
+        except ValueError:
+            base_url = self.file_url(path)
         for node in document.nodes:
             attrs = node.attrs
             if node.tag == "img" and "alt" not in attrs:
@@ -123,8 +148,20 @@ class SiteCheck:
                 if "noopener" not in (attrs.get("rel") or "").lower().split():
                     self.fail(path, node.line, f"new-tab link lacks rel=noopener: {attrs.get('href', '')}")
             if node.tag == "link" and "canonical" in (attrs.get("rel") or "").split():
-                if urlsplit(attrs.get("href") or "").hostname in UNOWNED_DOMAINS:
+                try:
+                    hostname = urlsplit(attrs.get("href") or "").hostname
+                except ValueError:
+                    hostname = None
+                if hostname in UNOWNED_DOMAINS:
                     self.fail(path, node.line, "canonical points to the unowned domain")
+            if node.tag == "meta":
+                name = (attrs.get("property") or attrs.get("name") or "").lower()
+                if name in SOCIAL_IMAGE_META:
+                    image_url = (attrs.get("content") or "").strip()
+                    if image_url:
+                        self.check_url(path, node.line, image_url, base_url)
+                    else:
+                        self.fail(path, node.line, f"{name} metadata has no image URL")
             for attribute in ("href", "src", "poster"):
                 if attrs.get(attribute):
                     self.check_url(path, node.line, attrs[attribute], base_url)

@@ -5,3 +5,4 @@ set -euo pipefail
 corepack enable
 pnpm install --frozen-lockfile --prod=false
 pnpm run build
+pnpm run check

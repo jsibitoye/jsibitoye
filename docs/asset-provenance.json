@@ -96,7 +96,7 @@
       "issuer": "CompTIA",
       "credential": "CompTIA Security+ ce Certification",
       "source_url": "https://images.credly.com/images/80d8a06a-c384-42bf-ad36-db81bce5adce/blob",
-      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "modification": "None; original issuer artwork.",
       "sha256": "fe8aa2163761bbb93b53309f2c77b328a5f2c8a8abae5c2782729f5b83ffc4b2"
     },
     {
@@ -105,7 +105,7 @@
       "issuer": "Amazon Web Services",
       "credential": "AWS Certified DevOps Engineer - Professional",
       "source_url": "https://images.credly.com/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png",
-      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "modification": "None; original issuer artwork.",
       "sha256": "2779035ea8c9d0416ec29d101bf87efe56842c4e99c72b0126f5f2c4846cc7db"
     },
     {
@@ -114,7 +114,7 @@
       "issuer": "Amazon Web Services",
       "credential": "AWS Certified Solutions Architect - Associate",
       "source_url": "https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png",
-      "modification": "None; original issuer artwork. Microsoft artwork denotes Associate level and is paired with the specific credential title.",
+      "modification": "None; original issuer artwork.",
       "sha256": "db2ca6dfa2b3a449f4ce43a9f4f8ffce974227b0b16353dedf4014886fde69dc"
     },
     {
@@ -125,6 +125,128 @@
       "issued": "2021-12-11",
       "modification": "None; original single-page certificate with professional award information only.",
       "sha256": "58f5b1e5ec3be656d15fe16e68792a2a747c4312c92f26bf9b2b1bb3884b321f"
+    },
+    {
+      "file": "static/media/social/account-abuse-monitor.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/account-abuse-monitor/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 45927,
+      "sha256": "14fb5fd612bf67588ac9cbbadc069d5a8005e93f4e6de1919db61ae4a8b2a3c5"
+    },
+    {
+      "file": "static/media/social/cloud-security-landing-zone.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/cloud-security-landing-zone/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52668,
+      "sha256": "21fd8a7024845caefcfbae8fdb19cad049a68f8bfa767e930cd3d3371b889c1a"
+    },
+    {
+      "file": "static/media/social/continuity-checkpoint-cli.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/continuity-checkpoint-cli/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 43227,
+      "sha256": "5fb3e9eb7d9aaf4de0ef924fcb1bef15e615477342986ff4d6814f55c7462ecd"
+    },
+    {
+      "file": "static/media/social/david-medical-center.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/david-medical-center/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 48347,
+      "sha256": "7e7215ed1efefa89d221b68b129aa93251228cc9a682d7c5091b47f9cd931eed"
+    },
+    {
+      "file": "static/media/social/high-performance-remote-desktop.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/high-performance-remote-desktop/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 56974,
+      "sha256": "a9dc18ea65f3a2c40fbecec6caf621232bc5c0fb13b4da9fb2d94df901165fc5"
+    },
+    {
+      "file": "static/media/social/itechsvc-iam-app.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/itechsvc-iam-app/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 44788,
+      "sha256": "8d2add6ff64b4c667fd1c5eeb91eb4ea7be400b8b89e2053c598ee9153900ff7"
+    },
+    {
+      "file": "static/media/social/roleaxis.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/roleaxis/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 43754,
+      "sha256": "18f3dd464736d4f41603074ea2786b5884e4bb3e8b79e436163bd6703960764c"
+    },
+    {
+      "file": "static/media/social/self-healing-network-prototype.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/self-healing-network-prototype/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52572,
+      "sha256": "0b4e95184dcdffbcb8d82e1c220f73309ce8cd3374c36824803201c992a573b6"
+    },
+    {
+      "file": "static/media/social/zero-trust-policy-automation.png",
+      "type": "original_text_and_diagram",
+      "source_path": "content/projects/zero-trust-policy-automation/index.md",
+      "generator": "scripts/build-social-cards.py",
+      "scope": "Project title, stage, description and workflow or technology tags from the portfolio source. Original layout; no generated photography.",
+      "modification": "Rendered from vector text and shapes using ReportLab and Poppler. Open Sans embedded for consistent typography.",
+      "width": 1200,
+      "height": 630,
+      "bytes": 48712,
+      "sha256": "4534d54e482f1b4a0d7ff7185379c958a4b533b1796dd37d569553575c4ab1e1"
+    },
+    {
+      "file": "assets/credentials/ec-council-dfe.png",
+      "type": "issuer_badge",
+      "issuer": "EC-Council",
+      "credential": "Digital Forensics Essentials (DFE)",
+      "source": "Original badge artwork supplied by Joshua Ibitoye and matched to the named EC-Council DFE certificate.",
+      "scope": "Credential artwork accompanying the verified DFE qualification; the image alone is not a personal credential verifier.",
+      "modification": "None; original PNG bytes copied unchanged.",
+      "width": 1501,
+      "height": 1501,
+      "bytes": 536431,
+      "sha256": "de7d47b83839eb4a0584c6300001f090e5dfc12320272473c627188279e5b05b",
+      "delivery": "Hugo derives a 224px WebP for the displayed 112px badge. Original source bytes remain unchanged."
     }
   ],
   "rights": "Figures sourced from Joshua Ibitoye's repository for his portfolio under his request. No standalone license file was found in the repository at the source commit; this record does not grant a reuse license.",

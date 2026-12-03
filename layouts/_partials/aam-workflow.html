@@ -1,0 +1,11 @@
+<figure class="architecture-evidence" aria-labelledby="aam-flow-title">
+  <figcaption><p class="eyebrow">Inside the system</p><h2 id="aam-flow-title">From event to reviewable evidence.</h2><p>A simplified view of the supervised synthetic pilot.</p></figcaption>
+  <ol class="architecture-flow">
+    <li>{{ partial "icon.html" "code" }}<strong>Collect</strong><span>Authenticate collection requests.</span></li>
+    <li>{{ partial "icon.html" "database" }}<strong>Persist</strong><span>Record the event and pending delivery in PostgreSQL.</span></li>
+    <li>{{ partial "icon.html" "network" }}<strong>Deliver</strong><span>A separate worker sends events to Splunk.</span></li>
+    <li>{{ partial "icon.html" "search" }}<strong>Confirm</strong><span>Check that the recorded evidence is searchable.</span></li>
+    <li>{{ partial "icon.html" "shield" }}<strong>Review</strong><span>Apply role-controlled case review.</span></li>
+  </ol>
+  <p class="architecture-caption">Collection, delivery, and search confirmation are distinct states. Each answers a different question.</p>
+</figure>
