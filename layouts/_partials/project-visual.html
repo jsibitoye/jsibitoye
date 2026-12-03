@@ -1,4 +1,8 @@
-{{ if in .RelPermalink "self-healing" }}
+{{ if .Params.cover }}
+<div class="project-visual visual-screenshot"><img src="{{ .Params.cover | relURL }}" alt="{{ .Params.cover_alt | default (printf "%s website homepage" .Title) }}" width="1905" height="930" loading="lazy" decoding="async"><span class="screenshot-caption">{{ .Params.cover_caption | default "From the live website" }}</span></div>
+{{ else if .Params.visual }}
+<div class="project-visual visual-{{ .Params.visual }}" aria-hidden="true"><span class="diagram-label">{{ .Params.eyebrow }}</span><div class="project-emblem">{{ if eq .Params.visual "terminal" }}{{ partial "icon.html" "terminal" }}{{ else if eq .Params.visual "security" }}{{ partial "icon.html" "shield" }}{{ else }}{{ partial "icon.html" "window" }}{{ end }}<strong>{{ .Title }}</strong></div><span class="diagram-note">{{ .Params.stage }}</span></div>
+{{ else if in .RelPermalink "self-healing" }}
 <div class="project-visual visual-network" aria-hidden="true">
   <span class="diagram-label">Resilient network architecture</span>
   <svg viewBox="0 0 560 260" fill="none" focusable="false">

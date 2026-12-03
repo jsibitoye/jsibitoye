@@ -20,6 +20,10 @@ if (header && menuButton && navigation) {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
   });
   document.addEventListener('click', event => { if (!header.contains(event.target)) closeMenu(); });
+  header.addEventListener('focusout', () => {
+    requestAnimationFrame(() => { if (!header.contains(document.activeElement)) closeMenu(); });
+  });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', () => closeMenu());
 }
 
 document.querySelectorAll('[data-collection]').forEach(collection => {
@@ -28,24 +32,26 @@ document.querySelectorAll('[data-collection]').forEach(collection => {
   const buttons = [...collection.querySelectorAll('[data-filter]')];
   const status = collection.querySelector('.result-count');
   const emptyState = collection.querySelector('.empty-state');
+  const itemLabel = collection.dataset.itemLabel || (items[0]?.classList.contains('research-row') ? 'publications' : 'projects');
   if (!input || !items.length) return;
   collection.querySelectorAll('.collection-tools').forEach(element => { element.hidden = false; });
   let category = 'all';
   const filter = () => {
-    const query = input.value.trim().toLocaleLowerCase();
+    const terms = input.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
     for (const item of items) {
-      const match = (category === 'all' || item.dataset.category === category) && item.dataset.search.includes(query);
+      const match = (category === 'all' || item.dataset.category === category) && terms.every(term => item.dataset.search.includes(term));
       item.hidden = !match;
       if (match) count += 1;
     }
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-    if (status) { status.hidden = false; status.textContent = `${count} of ${items.length} ${items[0].classList.contains('research-row') ? 'publications' : 'projects'} shown`; }
+    if (status) { status.hidden = false; status.textContent = `${count} of ${items.length} ${itemLabel} shown`; }
     if (emptyState) emptyState.hidden = count > 0;
   };
   input.addEventListener('input', filter);
   buttons.forEach(button => button.addEventListener('click', () => { category = button.dataset.filter; filter(); }));
   collection.querySelector('[data-reset]')?.addEventListener('click', () => { input.value = ''; category = 'all'; filter(); input.focus(); });
+  filter();
 });
 
 document.querySelectorAll('.copy-email').forEach(button => {
@@ -65,7 +71,7 @@ document.querySelectorAll('.copy-email').forEach(button => {
 // Motion is enhancement only: never intercept scrolling, navigation, or focus.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let revealObserver;
-const revealTargets = [...document.querySelectorAll('.hero-copy > *, .portrait, .page-heading, .section-heading, .project-card, .research-row, .about-preview > *, .contact-grid > *, .about-portrait, .about-story, .expertise-list article, .education-list article')];
+const revealTargets = [...document.querySelectorAll('.hero-copy > *, .portrait, .page-heading, .section-heading, .project-card, .research-row, .about-preview > *, .contact-grid > *, .about-portrait, .about-story, .expertise-list article, .education-list article, .credential-card, .recognition-card, .community-card, .community-preview, .career-list article')];
 if (!motionPreference.matches && 'IntersectionObserver' in window) {
   revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {

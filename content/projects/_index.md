@@ -1,6 +1,6 @@
 ---
 title: Selected work
-description: Engineering projects and research prototypes spanning cloud security, resilient networks, applied machine learning, and secure systems integration.
+description: Websites, security tools, and research. Explore what I built, how it works, and where it stands.
 cascade:
   build:
     publishResources: false
