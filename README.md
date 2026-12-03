@@ -49,7 +49,7 @@ This repository contains my GitHub profile and personal website. The redesigned 
 
 The site uses Hugo Extended 0.150.1, custom templates, CSS, and JavaScript, with self-hosted assets. Render serves the generated static files. There is no application server or database.
 
-Render currently deploys **`feat/portfolio-redesign`** with automatic deployment on commits to that branch. Changes to `main` alone do not update this service. The current site operates independently of a custom domain.
+Render deploys **`feat/portfolio-redesign`** manually; **Auto-Deploy is off**. After pushing, wait for GitHub Actions to pass, then use **Manual Deploy → Deploy latest commit** in Render and verify the deployment is **Live**. A GitHub push alone does not update the site. Automatic deployment can be enabled later after the Render GitHub integration is authorized for this repository; see the deployment guide. The current site operates independently of a custom domain.
 
 ### Development
 

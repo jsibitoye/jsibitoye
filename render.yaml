@@ -5,7 +5,7 @@ services:
     runtime: static
     buildCommand: bash build.sh
     staticPublishPath: ./public
-    autoDeployTrigger: commit
+    autoDeployTrigger: 'off'
     envVars:
       - key: NODE_VERSION
         value: "22"

@@ -15,7 +15,7 @@ The following settings were verified on December 3, 2026:
 | Workspace ID | `tea-d8at9o1kh4rs73fklkp0` |
 | Repository | `https://github.com/jsibitoye/jsibitoye` |
 | Deployed branch | `feat/portfolio-redesign` |
-| Automatic deploys | On commit (`autoDeploy: yes`, `autoDeployTrigger: commit`) |
+| Automatic deploys | Off (`autoDeployTrigger: off`); release manually |
 | Build command | `bash build.sh` |
 | Publish directory | `public` |
 | Node.js | `22` |
@@ -69,13 +69,27 @@ The build validates the URL and adds a trailing slash. No environment files or c
 
 1. Make and verify changes on `feat/portfolio-redesign`.
 2. Run `pnpm build` and `pnpm check`, then inspect the affected pages in a browser.
-3. Commit and push to that branch. Render is configured to deploy on each commit.
-4. Confirm the intended commit appears in Render and the resulting deploy reaches **Live**.
-5. Check the live homepage, a project, a publication, navigation, project filtering, research search, mobile layout, reduced-motion behavior, and browser response headers.
+3. Commit and push to that branch, then wait for its GitHub Actions build and integrity check to pass.
+4. Open the Render service and choose **Manual Deploy → Deploy latest commit**.
+5. Confirm the deployment uses the intended commit and reaches **Live**.
+6. Check the live homepage, a project, a publication, navigation, project filtering, research search, mobile layout, reduced-motion behavior, and browser response headers.
 
-Render's deployment trigger is **On Commit**, so it does not wait for GitHub Actions checks to finish. A successful push or an accepted deploy request does not prove that the new version is live.
+**Auto-Deploy is off.** A push does not update the live site, and an accepted manual deploy request does not prove the new version is live.
 
 If a future change merges this branch into `main`, deliberately change the Render service's linked branch in its settings and verify the next deployment. Merging alone does not switch Render away from `feat/portfolio-redesign`.
+
+### Enable automatic deploys later
+
+The Render GitHub integration currently has access to six selected repositories and excludes `jsibitoye/jsibitoye`. A push to this repository did not trigger a deploy, so the live service was explicitly set to Auto-Deploy **Off**.
+
+To enable automatic releases:
+
+1. The account owner must reauthenticate with GitHub to edit Render installation `135841800`.
+2. Add **only `jsibitoye/jsibitoye`** to its selected repositories, preserving the six existing selections.
+3. Confirm the repository appears in Render's Git Provider list and connect this service to that authorized repository and the intended branch.
+4. Enable the desired automatic-deploy mode in Render and update `autoDeployTrigger` in `render.yaml` to match. Verify that a subsequent push actually triggers a successful deployment before relying on automatic releases.
+
+The current manual release workflow remains usable without changing GitHub installation permissions.
 
 ## Response headers
 
@@ -106,7 +120,7 @@ Once the domain is owned and accessible in the registrar account:
 2. Wait for Render domain verification and the HTTPS certificate. Verify that the apex and `www` addresses reach this site with the intended redirects.
 3. Update `UNOWNED_DOMAINS` in `scripts/check-site.py`. Remove only the hostname entries that have been verified as owned and connected. The current guard contains `jsibitoye.com` and `www.jsibitoye.com`; leaving the newly owned canonical hostname in that set will make the integrity check fail. Keep guards for any hostname that remains unowned.
 4. Build locally with `SITE_URL` set to the final HTTPS URL, run `pnpm check`, and inspect canonical links, social metadata, RSS, and the sitemap.
-5. Commit the reconciled guard change and set `SITE_URL` to the final HTTPS URL in this Render service's environment settings. Deploy the intended revision and wait for **Live**.
+5. Commit and push the reconciled guard change, wait for GitHub Actions to pass, and set `SITE_URL` to the final HTTPS URL in this Render service's environment settings. Use **Manual Deploy → Deploy latest commit**, confirm the intended revision, and wait for **Live**.
 6. Verify the custom domain, HTTPS, redirects, and generated metadata on the live service. Then update the portfolio links in `README.md` and other profiles.
 
 The guard must be updated only after ownership and connection have been verified. Do not remove it merely to silence a failed check while the domain is still unavailable.
