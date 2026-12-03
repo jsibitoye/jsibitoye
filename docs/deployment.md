@@ -1,8 +1,37 @@
 # Personal website deployment
 
+## Live service
+
+The redesigned portfolio is live at **https://jsibitoye-portfolio.onrender.com**.
+
+The following settings were verified on December 3, 2026:
+
+| Setting | Value |
+| --- | --- |
+| Service | `jsibitoye-portfolio` |
+| Service type | Render Static Site |
+| Service ID | `srv-dc8o51nlot8c73bc6mag` |
+| Workspace | iTechSVC LLC |
+| Workspace ID | `tea-d8at9o1kh4rs73fklkp0` |
+| Repository | `https://github.com/jsibitoye/jsibitoye` |
+| Deployed branch | `feat/portfolio-redesign` |
+| Automatic deploys | On commit (`autoDeploy: yes`, `autoDeployTrigger: commit`) |
+| Build command | `bash build.sh` |
+| Publish directory | `public` |
+| Node.js | `22` |
+| Pull-request previews | Off |
+| Render subdomain | Enabled |
+| Custom domain | Not connected |
+
+[Open the Render service](https://dashboard.render.com/static/srv-dc8o51nlot8c73bc6mag).
+
+The initial live deployment used commit `48376b699af5724ce5db4adb077fe251a022d01f`. This is a release record, not a claim that subsequent deployments remain on that commit.
+
+The service was created directly through the Render API. **It is not managed by a Blueprint sync.** `render.yaml` records equivalent settings, but editing that file alone does not update this service's configuration.
+
 ## Build and develop
 
-The site uses Hugo Extended 0.150.1 with custom templates, CSS, and JavaScript. Content stays in `content/`. There is no application server, database, or client framework.
+The site uses Hugo Extended 0.150.1 with custom templates, CSS, and JavaScript. Content stays in `content/`. Assets are self-hosted. There is no application server, database, or client framework.
 
 Use Node.js 22 and the pnpm version pinned in `package.json`:
 
@@ -12,11 +41,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Build the production output in `public/`:
+Build the production output in `public/` and check it:
 
 ```bash
 pnpm build
+pnpm check
 ```
+
+The check requires Python 3 and uses its standard library. It verifies local links, fragments, images, CSS assets, page structure, and exclusions for legacy content. It does not fetch external links or run a browser.
 
 The build chooses its canonical base URL in this order:
 
@@ -24,38 +56,60 @@ The build chooses its canonical base URL in this order:
 2. Render's `RENDER_EXTERNAL_URL`, automatically provided for static sites.
 3. `http://localhost:1313/` for local work.
 
-For a local production-equivalent build, set `SITE_URL` to the intended site's URL. The build validates it and adds a trailing slash. No environment files or credentials are required.
+To build locally with the current live canonical URL:
 
-## Render
+```bash
+SITE_URL=https://jsibitoye-portfolio.onrender.com/ pnpm build
+pnpm check
+```
 
-Create a **Static Site** from `https://github.com/jsibitoye/jsibitoye` and select the branch containing the redesign.
+The build validates the URL and adds a trailing slash. No environment files or credentials are required. `build.sh` performs the frozen dependency installation and builds the site. GitHub Actions builds and runs the integrity check; it does not publish to GitHub Pages.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `bash build.sh` |
-| Publish directory | `public` |
-| Node.js | `22` |
-| Custom domain | Omitted until ownership is confirmed |
+## Release workflow
 
-`render.yaml` contains the equivalent configuration. Static sites do not specify a compute plan, region, server start command, or health-check path. Render serves the built files through its CDN.
+1. Make and verify changes on `feat/portfolio-redesign`.
+2. Run `pnpm build` and `pnpm check`, then inspect the affected pages in a browser.
+3. Commit and push to that branch. Render is configured to deploy on each commit.
+4. Confirm the intended commit appears in Render and the resulting deploy reaches **Live**.
+5. Check the live homepage, a project, a publication, navigation, project filtering, research search, mobile layout, reduced-motion behavior, and browser response headers.
 
-The security headers in `render.yaml` apply when the service is managed by that Blueprint. If it is created directly through the Dashboard or MCP, add the same four header rules in the service's Headers settings. A `static/_headers` file does not configure Render's response headers.
+Render's deployment trigger is **On Commit**, so it does not wait for GitHub Actions checks to finish. A successful push or an accepted deploy request does not prove that the new version is live.
 
-Render's connected Git provider can deploy new commits automatically. A service created from only a public Git URL may require manual deploys; confirm the service's actual automatic-deploy setting after creation. GitHub Actions only builds the site; it does not publish to GitHub Pages.
+If a future change merges this branch into `main`, deliberately change the Render service's linked branch in its settings and verify the next deployment. Merging alone does not switch Render away from `feat/portfolio-redesign`.
 
-After each release, confirm the Render deploy is **Live**, then check the homepage, a project, a publication, navigation, project filtering, research search, mobile layout, reduced-motion behavior, and browser response headers.
+## Response headers
+
+These four rules were added in the live service's Render Dashboard Headers settings and saved:
+
+| Path | Header | Value |
+| --- | --- | --- |
+| `/*` | `X-Content-Type-Options` | `nosniff` |
+| `/*` | `X-Frame-Options` | `DENY` |
+| `/*` | `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `/*` | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
+
+The same rules are recorded in `render.yaml`. Because this service is not Blueprint-managed, change its Dashboard headers when changing those rules. A `static/_headers` file does not configure Render's response headers.
+
+## Resume publication
+
+The old résumé is retained at `docs/archive/resume-legacy.pdf` for reconciliation. It contains conflicting details and is intentionally excluded from the built site. `scripts/check-site.py` checks that neither the archive path nor an identical PDF is published.
+
+Before restoring a résumé download, supply a reconciled current CV, place the approved document in the intended public assets path, add its link, and rerun the build, integrity check, and browser verification.
 
 ## Connect a domain later
 
-Only proceed after the domain is owned and accessible in the registrar account:
+Keep using the Render address until domain ownership is confirmed. The redesign does not depend on obtaining any particular domain.
 
-1. Add the custom domain in this Render service and use the exact DNS records Render provides.
-2. Preserve any mail-related DNS records.
-3. Wait for domain verification and the HTTPS certificate; check both apex and `www` behavior.
-4. Set `SITE_URL` to the final HTTPS URL and deploy again so canonical links, social metadata, RSS, and the sitemap use it.
-5. Verify the custom domain and redirects before promoting its URL elsewhere.
+Once the domain is owned and accessible in the registrar account:
 
-The redesign does not depend on recovering or registering any particular domain. Its Render address remains usable.
+1. Add the custom domain to **this existing Render service** and use the exact DNS records Render provides. Preserve mail-related DNS records.
+2. Wait for Render domain verification and the HTTPS certificate. Verify that the apex and `www` addresses reach this site with the intended redirects.
+3. Update `UNOWNED_DOMAINS` in `scripts/check-site.py`. Remove only the hostname entries that have been verified as owned and connected. The current guard contains `jsibitoye.com` and `www.jsibitoye.com`; leaving the newly owned canonical hostname in that set will make the integrity check fail. Keep guards for any hostname that remains unowned.
+4. Build locally with `SITE_URL` set to the final HTTPS URL, run `pnpm check`, and inspect canonical links, social metadata, RSS, and the sitemap.
+5. Commit the reconciled guard change and set `SITE_URL` to the final HTTPS URL in this Render service's environment settings. Deploy the intended revision and wait for **Live**.
+6. Verify the custom domain, HTTPS, redirects, and generated metadata on the live service. Then update the portfolio links in `README.md` and other profiles.
+
+The guard must be updated only after ownership and connection have been verified. Do not remove it merely to silence a failed check while the domain is still unavailable.
 
 ## References
 
