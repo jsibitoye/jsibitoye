@@ -18,6 +18,20 @@ from xml.etree import ElementTree
 # Remove this guard only when the domain has been reacquired and connected.
 UNOWNED_DOMAINS = {"jsibitoye.com", "www.jsibitoye.com"}
 EXCLUDED_PATHS = ("authors/admin/avatar.png", "events/ieee_2026_conference/", "docs/archive/")
+PRIVATE_DOCUMENT_PATHS = {
+    "downloads/josh-ibitoye-resume.pdf",
+    "uploads/resume.pdf",
+    "uploads/ecc-dfe-certificate.pdf",
+    "media/recognition/nita-award-original.pdf",
+}
+# These fingerprints keep removed personal PDFs blocked even after a rename.
+PRIVATE_DOCUMENT_HASHES = {
+    "ac4a9826c4845f405f4d506cc15e03479e4823f8b1b907c49b0a0cec7c4aaf11",
+    "3c37090cc5922109a3b3dc8b15966aed24a63cbefb6eed2ffedab07ab0c700e7",
+    "333416782082ae538d159eb5ba5bcdaa1540a4d392dac2a9f9ebef49098e274b",
+    "182cd151c644d4ad68c031411f636b369e6dc6687e11ae228e08cfffd34b5fef",
+    "58f5b1e5ec3be656d15fe16e68792a2a747c4312c92f26bf9b2b1bb3884b321f",
+}
 CSS_URL = re.compile(r"url\(\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s)]*))\s*\)", re.I)
 SOCIAL_IMAGE_META = {"og:image", "twitter:image"}
 INVALID_PERCENT_ESCAPE = re.compile(r"%(?![0-9a-fA-F]{2})")
@@ -180,12 +194,10 @@ class SiteCheck:
             relative = path.relative_to(self.root).as_posix()
             if any(relative.startswith(rule) if rule.endswith("/") else relative == rule for rule in EXCLUDED_PATHS):
                 self.fail(path, 1, "excluded legacy content was published")
-        archive = self.root.parent / "docs/archive/resume-legacy.pdf"
-        if archive.is_file():
-            archived_hash = hashlib.sha256(archive.read_bytes()).digest()
-            for path in self.root.rglob("*.pdf"):
-                if hashlib.sha256(path.read_bytes()).digest() == archived_hash:
-                    self.fail(path, 1, "archived, unreconciled résumé was published")
+            if relative.lower() in PRIVATE_DOCUMENT_PATHS:
+                self.fail(path, 1, "private document path was published")
+            if path.suffix.lower() == ".pdf" and hashlib.sha256(path.read_bytes()).hexdigest() in PRIVATE_DOCUMENT_HASHES:
+                self.fail(path, 1, "private document content was published")
 
     def run(self):
         if not self.documents:
@@ -200,7 +212,7 @@ class SiteCheck:
             for error in self.errors:
                 print(f"  {error}", file=sys.stderr)
             return 1
-        print(f"Site integrity passed: {len(self.documents)} HTML pages, {self.links_checked} local references, CSS assets, and legacy-content guards.")
+        print(f"Site integrity passed: {len(self.documents)} HTML pages, {self.links_checked} local references, CSS assets, and publication guards.")
         return 0
 
 

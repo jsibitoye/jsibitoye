@@ -115,21 +115,12 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .notes-list h2 a:hover { text-decoration: underline; }
 .notes-list p:not(.eyebrow) { color: var(--muted); margin-bottom: 10px; }
 .notes-footer { display: flex; flex-wrap: wrap; gap: 15px 30px; padding-top: 24px; }
-.resume-page { max-width: 1000px; padding-top: 55px; padding-bottom: 75px; }
-.resume-page h1 { font-size: clamp(2.3rem, 4.5vw, 3.5rem); }
-.resume-page .resume-contact { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9375rem; }
-.resume-contact a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
-.resume-actions { margin: 20px 0 35px; }
-.resume-intro { max-width: 780px; color: var(--muted); }
-.resume-section { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 32px; }
-.resume-section h2 { font-size: 1.55rem; margin-bottom: 20px; }
-.resume-section article { margin-bottom: 22px; }
-.resume-section h3 { font-size: 1.05rem; line-height: 1.55; margin-bottom: 6px; }
-.resume-section p { font-size: .9375rem; margin-bottom: 7px; }
-.resume-meta { color: var(--muted); }
-.resume-certifications { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; }
-.resume-certifications li { padding-left: 0; font-size: .9375rem; }
-.resume-page a:hover { text-decoration: underline; }
+.resume-page { max-width: 920px; padding-top: 55px; padding-bottom: 80px; }
+.resume-page .page-heading { padding-top: 0; padding-bottom: 36px; }
+.resume-request { padding-block: 30px 20px; margin-bottom: 18px; border-block: 1px solid var(--line); }
+.resume-request .resume-request-note { margin: 18px 0 15px; max-width: 520px; color: var(--muted); font-size: 1rem; }
+.resume-email-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; }
+.resume-email-options > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; text-decoration: underline; overflow-wrap: anywhere; }
 .additional-credential .credential-badge { flex: 0 0 90px; width: 90px; height: 90px; }
 .training-feature { display: flex; align-items: center; justify-content: space-between; gap: 24px 35px; padding: 27px 30px; margin: 28px 0 65px; border-block: 1px solid var(--line); }
 .training-feature .eyebrow { margin-bottom: 10px; }
@@ -192,7 +183,6 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   .contribution-list article { grid-template-columns: 1fr; gap: 12px; }
   .contribution-state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; text-align: left; padding: 0; }
   .contribution-state small { margin: 0; }
-  .resume-certifications { grid-template-columns: 1fr; }
   .resume-page { padding-top: 38px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -200,12 +190,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   @keyframes detail-enter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 @media print {
-  .resume-actions, .resume-page .breadcrumb, .case-jumps, .tool-actions, .fieldops-controls { display: none; }
-  .resume-page { padding: 0; max-width: none; }
-  .resume-section { break-inside: avoid; margin-top: 16px; padding-top: 15px; }
-  .resume-page h1 { font-size: 25pt; }
-  .resume-section h2 { font-size: 15pt; }
-  .resume-section p, .resume-section h3, .resume-certifications li { font-size: 10pt; }
+  .case-jumps, .tool-actions, .fieldops-controls { display: none; }
   .project-tool, .architecture-evidence { background: white; border-color: #999; }
   .contact-routes, .explore-line { display: none; }
 }

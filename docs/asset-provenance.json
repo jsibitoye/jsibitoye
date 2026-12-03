@@ -118,15 +118,6 @@
       "sha256": "db2ca6dfa2b3a449f4ce43a9f4f8ffce974227b0b16353dedf4014886fde69dc"
     },
     {
-      "file": "static/media/recognition/nita-award-original.pdf",
-      "type": "original_award_certificate",
-      "issuer": "Nigeria Technology Awards / Beta Media",
-      "award": "Most Promising Network System Engineer of the Year",
-      "issued": "2021-12-11",
-      "modification": "None; original single-page certificate with professional award information only.",
-      "sha256": "58f5b1e5ec3be656d15fe16e68792a2a747c4312c92f26bf9b2b1bb3884b321f"
-    },
-    {
       "file": "static/media/social/account-abuse-monitor.png",
       "type": "original_text_and_diagram",
       "source_path": "content/projects/account-abuse-monitor/index.md",

@@ -106,13 +106,13 @@ These four rules were added in the live service's Render Dashboard Headers setti
 
 The same rules are recorded in `render.yaml`. Because this service is not Blueprint-managed, change its Dashboard headers when changing those rules. A `static/_headers` file does not configure Render's response headers.
 
-## Resume publication
+## Résumé requests and private documents
 
-The old résumé is retained at `docs/archive/resume-legacy.pdf` for reconciliation. It contains conflicting details and is intentionally excluded from the built site. `scripts/check-site.py` checks that neither the archive path nor an identical PDF is published.
+`/resume/` is an email-request page. It contains no full résumé and provides no automatic document delivery. The primary link opens a prefilled email; a visible address and copy control support visitors without a configured email app.
 
-The current public résumé is available in the source at `/resume/`, with a PDF at `/downloads/josh-ibitoye-resume.pdf`. The HTML and `scripts/build-resume.py` use the site's public career, credential, bio, and project records, with selection settings in `data/resume.json`.
+Keep résumé files and original personal certificates outside every public branch. Public qualifications and badge verification links remain in the portfolio, while documents are shared directly after reviewing a request.
 
-After a source-record change, regenerate the PDF, visually inspect it, and rerun the build and checks before release. The generator requires PyYAML, ReportLab, and Open Sans TTF fonts; see its `--help` for `--font-dir` and `--site-url`. Render consumes the checked-in PDF rather than generating it during deployment. The archived legacy résumé remains excluded.
+`scripts/check-site.py` blocks the removed document paths and known PDF fingerprints, including renamed copies. The normal build clears stale destination files before generating the site. After a document-removal release, verify that the previous document URLs no longer serve a PDF. Deleting a tracked file does not erase its Git history or previously downloaded copies.
 
 ## Connect a domain later
 
