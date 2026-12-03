@@ -12,8 +12,8 @@ sections:
       username: admin
       text: ''
       button:
-        text: Download CV
-        url: uploads/resume.pdf
+        text: Request résumé
+        url: https://jsibitoye-portfolio.onrender.com/resume/
       headings:
         about: Professional Summary
         education: Education
