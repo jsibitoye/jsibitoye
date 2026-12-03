@@ -1,0 +1,25 @@
+{{ if in .RelPermalink "self-healing" }}
+<div class="project-visual visual-network" aria-hidden="true">
+  <span class="diagram-label">Resilient network architecture</span>
+  <svg viewBox="0 0 560 260" fill="none" focusable="false">
+    <path class="diagram-line" d="M96 80h120m128 0h120M96 180h120m128 0h120M280 112v36M96 100v60M464 100v60"/>
+    <rect x="40" y="57" width="112" height="46" rx="6"/><rect x="216" y="48" width="128" height="64" rx="6"/><rect x="408" y="57" width="112" height="46" rx="6"/>
+    <rect x="40" y="157" width="112" height="46" rx="6"/><rect x="216" y="148" width="128" height="64" rx="6"/><rect x="408" y="157" width="112" height="46" rx="6"/>
+    <text x="96" y="85">TELEMETRY</text><text x="280" y="76">ANOMALY</text><text x="280" y="95">DETECTION</text><text x="464" y="85">DIAGNOSIS</text><text x="96" y="185">FEEDBACK</text><text x="280" y="176">RECOVERY</text><text x="280" y="195">WORKFLOW</text><text x="464" y="185">REVIEW</text>
+    <circle class="diagram-accent" cx="183" cy="80" r="4"/><circle class="diagram-accent" cx="376" cy="180" r="4"/>
+  </svg>
+  <span class="diagram-note">Research concept / Prototype</span>
+</div>
+{{ else if in .RelPermalink "cloud-security-landing" }}
+<div class="project-visual visual-cloud" aria-hidden="true">
+  <span class="diagram-label">Security through every layer</span>
+  <div class="cloud-layers"><div><span>IDENTITY</span><strong>Least privilege</strong><i></i></div><div><span>NETWORK</span><strong>Defined boundaries</strong><i></i></div><div><span>DELIVERY</span><strong>Repeatable infrastructure</strong><i></i></div></div>
+  <span class="diagram-note">AWS / IAM / Terraform / CI/CD</span>
+</div>
+{{ else if in .RelPermalink "credit-card" }}
+<div class="project-visual visual-figure" aria-hidden="true"><span class="diagram-label">Inside the research</span><img src="{{ "/media/projects/fraud-threshold-validation.png" | relURL }}" width="3300" height="2100" alt="" loading="lazy" decoding="async"><span class="diagram-note">Model evaluation / Synthetic research data</span></div>
+{{ else if in .RelPermalink "zero-trust" }}
+<div class="project-visual visual-trust" aria-hidden="true"><span class="diagram-label">Identity-aware access</span><div class="trust-flow"><span>Identity</span><b>+</b><span>Context</span><b>=</b><strong>Policy</strong></div><span class="diagram-note">Verify / Enforce / Observe</span></div>
+{{ else }}
+<div class="project-visual visual-remote" aria-hidden="true"><span class="diagram-label">Secure remote operations</span><div class="remote-diagram"><span class="remote-device"></span><span class="remote-line"></span>{{ partial "icon.html" "shield" }}<span class="remote-line"></span><span class="remote-device remote-server"></span></div><span class="diagram-note">Controlled access / Operational visibility</span></div>
+{{ end }}

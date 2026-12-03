@@ -1,0 +1,51 @@
+{
+  "assets": [
+    {
+      "file": "fraud-dataset-versions.png",
+      "source_repository": "https://github.com/jsibitoye/cc_fraud_detection",
+      "source_commit": "c8de58f03753418936eaef76bb43bf24f27dd02c",
+      "source_path": "publication_package/final/figures/figure2_dataset_version_progression.png",
+      "source_url": "https://github.com/jsibitoye/cc_fraud_detection/blob/c8de58f03753418936eaef76bb43bf24f27dd02c/publication_package/final/figures/figure2_dataset_version_progression.png",
+      "sha256": "c507f8ca20927b284724948253bdeb0541de2dd9f00685c43482cdd232654358",
+      "width": 2817,
+      "height": 1350,
+      "bytes": 89444,
+      "caption": "Feature development across five versions of the synthetic research dataset.",
+      "alt": "Bar chart showing the progression from 8 columns in dataset v1 to 23 columns in v5, adding indicators, proxy risk, amount and time features, and composite risk.",
+      "scope": "Original project research figure. Synthetic/researcher-generated dataset; no external validation is claimed.",
+      "modification": "None; original PNG bytes copied unchanged."
+    },
+    {
+      "file": "fraud-f1-comparison.png",
+      "source_repository": "https://github.com/jsibitoye/cc_fraud_detection",
+      "source_commit": "c8de58f03753418936eaef76bb43bf24f27dd02c",
+      "source_path": "publication_package/final/figures/figure4_fraud_f1_comparison.png",
+      "source_url": "https://github.com/jsibitoye/cc_fraud_detection/blob/c8de58f03753418936eaef76bb43bf24f27dd02c/publication_package/final/figures/figure4_fraud_f1_comparison.png",
+      "sha256": "3c152cd4993a68076de0a71892d999b86018dc5ed3512b79c1d677beec479c66",
+      "width": 2426,
+      "height": 1410,
+      "bytes": 78390,
+      "caption": "Default-threshold fraud-class F1, with and without SMOTE, across five synthetic dataset versions.",
+      "alt": "Grouped bar chart comparing fraud-class F1 with and without SMOTE across synthetic dataset versions v1 to v5.",
+      "scope": "Original project research figure. Synthetic/researcher-generated dataset; no external validation is claimed.",
+      "modification": "None; original PNG bytes copied unchanged."
+    },
+    {
+      "file": "fraud-threshold-validation.png",
+      "source_repository": "https://github.com/jsibitoye/cc_fraud_detection",
+      "source_commit": "c8de58f03753418936eaef76bb43bf24f27dd02c",
+      "source_path": "publication_package/final/figures/figure8_threshold_optimization_curve.png",
+      "source_url": "https://github.com/jsibitoye/cc_fraud_detection/blob/c8de58f03753418936eaef76bb43bf24f27dd02c/publication_package/final/figures/figure8_threshold_optimization_curve.png",
+      "sha256": "6d8f53105cca7b773081f897f75c534996fc13fe997c4db99832d4c34a470c31",
+      "width": 3300,
+      "height": 2100,
+      "bytes": 173554,
+      "caption": "Precision, recall, and F1 as the Random Forest threshold changes on the v5 synthetic validation set.",
+      "alt": "Line chart showing precision rising, recall declining, and F1 changing as the Random Forest classification threshold increases on the v5 validation set.",
+      "scope": "Original project research figure. Synthetic/researcher-generated dataset; no external validation is claimed.",
+      "modification": "None; original PNG bytes copied unchanged."
+    }
+  ],
+  "rights": "Figures sourced from Joshua Ibitoye's repository for his portfolio under his request. No standalone license file was found in the repository at the source commit; this record does not grant a reuse license.",
+  "scope_source": "https://github.com/jsibitoye/cc_fraud_detection/blob/c8de58f03753418936eaef76bb43bf24f27dd02c/publication_package/final/final_editorial_qc_report.md"
+}

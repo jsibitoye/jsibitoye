@@ -1,0 +1,26 @@
+{{ $title := .Title }}
+{{ if not .IsHome }}{{ $title = printf "%s | Josh Ibitoye" .Title }}{{ end }}
+{{ $description := .Description | default .Params.summary | default site.Params.description | plainify }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="Joshua Seyi Ibitoye">
+<meta name="theme-color" content="#163c35">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/manrope-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="Josh Ibitoye">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar.jpg" }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:alt" content="Portrait of Joshua Seyi Ibitoye">
+{{ end }}{{ end }}
+<meta name="twitter:card" content="summary">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Title }}" href="{{ .Permalink }}">{{ end }}

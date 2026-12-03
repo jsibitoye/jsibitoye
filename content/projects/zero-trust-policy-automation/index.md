@@ -1,10 +1,10 @@
 ---
 title: Zero-Trust Policy Automation
 date: 2023-12-01
-summary: AI-assisted policy orchestration pattern for adaptive access control and cloud workload containment.
-links:
-  - type: code
-    url: https://github.com/jsibitoye/ai-zero-trust-architecture
+summary: A research architecture for identity-aware controls, adaptive access decisions, and cloud workload containment.
+eyebrow: Identity and access
+stage: Architecture
+weight: 40
 tags:
   - Zero Trust
   - Cloud Security
@@ -13,8 +13,14 @@ tags:
   - Critical Infrastructure
 ---
 
-Designed a zero-trust security pattern that continuously evaluates behavior, applies adaptive controls, and improves containment across cloud workloads.
+## Context
 
-The project focuses on identity-aware boundaries, least-privilege access, telemetry-driven policy updates, and automated response paths for reducing lateral movement.
+Explore how access policy can respond to changing identity, workload, and behavioral context in cloud environments.
 
-<!--more-->
+## Approach
+
+The design combines least-privilege access, identity-aware boundaries, telemetry-driven policy decisions, and response paths for containing suspicious activity.
+
+## Scope
+
+An architecture study associated with the [zero-trust cloud security publication](/publications/zero-trust-cloud-security/), covering adaptive policy enforcement and the boundaries between cloud workloads.

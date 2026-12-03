@@ -1,10 +1,13 @@
 ---
 title: AI Credit Card Fraud Detection
 date: 2025-06-01
-summary: Machine-learning pipeline for identifying fraudulent transactions in highly imbalanced financial datasets.
+summary: Transaction modeling with class-imbalance handling, model comparison, and precision-recall evaluation.
+eyebrow: Applied machine learning
+stage: Applied ML
+weight: 30
 links:
   - type: code
-    url: https://github.com/jsibitoye/credit-fraud-detection-system
+    url: https://github.com/jsibitoye/cc_fraud_detection
 tags:
   - Machine Learning
   - Fraud Detection
@@ -13,8 +16,14 @@ tags:
   - XGBoost
 ---
 
-Built an applied fraud-detection workflow for anonymized card transaction data, with preprocessing, class-imbalance correction, model comparison, and security-focused evaluation metrics.
+## Context
 
-The project compares logistic regression, random forest, XGBoost, and neural models using recall, precision, F1 score, and ROC-AUC so the result is judged by fraud-catching usefulness instead of accuracy alone.
+Investigate how supervised models distinguish suspicious transaction patterns when fraud examples are less common than ordinary activity.
 
-<!--more-->
+## Approach
+
+The public research repository includes data preprocessing, class-imbalance handling, and classifier comparison. Evaluation reports cover precision, recall, F1, ROC-AUC, precision-recall performance, and confusion matrices.
+
+## Scope
+
+A research workflow using synthetic transaction data, with code, evaluation figures, and a manuscript package. The results describe offline experiments; no external or live banking validation is claimed.

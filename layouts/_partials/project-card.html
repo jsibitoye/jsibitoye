@@ -1,0 +1,4 @@
+<article class="project-card" data-item data-search="{{ printf "%s %s %s" .Title .Params.summary (delimit .Params.tags " ") | lower }}" data-category="{{ if or (in .RelPermalink "self-healing") (in .RelPermalink "credit-card") }}ai{{ else }}cloud{{ end }}">
+  <a class="project-visual-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "project-visual.html" . }}</a>
+  <div class="project-card-content"><p class="eyebrow">{{ .Params.eyebrow | default .Params.stage | default "Engineering project" }}</p><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.summary }}</p><a class="text-link" href="{{ .RelPermalink }}">Explore project {{ partial "icon.html" "arrow" }}<span class="sr-only">: {{ .Title }}</span></a></div>
+</article>
