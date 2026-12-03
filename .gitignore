@@ -54,6 +54,13 @@ __pycache__/
 # Generated Content
 # ============================================================================
 
+# Personal documents are shared directly, never committed or published.
+static/downloads/*resume*.pdf
+static/uploads/*resume*.pdf
+static/uploads/*Certificate*.pdf
+static/media/recognition/*original*.pdf
+docs/archive/*resume*.pdf
+
 # ============================================================================
 # Operating System
 # ============================================================================

@@ -21,7 +21,7 @@ Each case study explains my contribution, an implementation decision, the eviden
 - **Recovery replay:** compare two recorded Continuity snapshots against the latest saved requirement. The interface presents published experiment results; it does not execute the CLI. Both snapshots remain readable without JavaScript.
 - **FieldOps checklist:** select preparation checks for a network outage, offline printer, or POS replacement, then download or copy an unfinished Markdown plan. Selections stay in the browser for the current page session.
 - **Engineering notes:** short observations from actual projects, with an [RSS feed](https://jsibitoye-portfolio.onrender.com/notes/index.xml).
-- **Public résumé:** an [HTML page](https://jsibitoye-portfolio.onrender.com/resume/) and [PDF download](https://jsibitoye-portfolio.onrender.com/downloads/josh-ibitoye-resume.pdf), generated from the site's public profile records.
+- **Résumé by request:** a concise [email-request page](https://jsibitoye-portfolio.onrender.com/resume/). Visitors introduce themselves and describe the opportunity; documents are shared directly after review.
 - **Evidence and discovery:** inspectable contribution links, project filters, publication search, real website captures, research figures, and project-specific social cards.
 
 The live site updates only after a verified manual release; a change in this branch is not itself a deployment.
@@ -80,18 +80,17 @@ Release in this order: **push → wait for GitHub Actions to pass → Render Man
 | Profile, career, credentials, and contributions | `content/experience.md`, `data/`, and `config/_default/params.yaml` |
 | Recovery replay evidence | `data/recovery_replay.json` with pinned public source links |
 | FieldOps preparation profiles | `data/fieldops_checklist.json` |
-| Public résumé selection and metadata | `data/resume.json`; shared career, credential, bio, and project records |
-| Published downloads and social images | `static/downloads/` and `static/media/social/` |
+| Résumé request page | `content/resume.md` and `layouts/resume.html` |
+| Published social images | `static/media/social/` |
 
 Publication updates are maintained in the current `content/publications/` schema. The obsolete Hugo Blox importer and owner-only updater are preserved in [the workflow archive](docs/archive/workflows/README.md), outside the active Actions directory.
 
-After changing résumé source records or project social-card text, regenerate the corresponding checked-in asset:
+After changing project social-card text, regenerate the corresponding checked-in asset:
 
 ```bash
-python3 scripts/build-resume.py
 python3 scripts/build-social-cards.py
 ```
 
-These maintenance generators require PyYAML, ReportLab, and Open Sans Regular/Semibold TTF fonts; social-card generation also requires Poppler's `pdftoppm`. The résumé generator supports `--font-dir` and `--site-url`. Normal site builds use the checked-in PDF and images, so these generation dependencies are not needed by Render's static build.
+The social-card generator requires PyYAML, ReportLab, Open Sans Regular/Semibold TTF fonts, and Poppler's `pdftoppm`. Normal site builds use the checked-in images, so these generation dependencies are not needed by Render's static build.
 
-Inspect regenerated PDFs and images, then rebuild and rerun checks. The old, inconsistent résumé remains in `docs/archive/resume-legacy.pdf`; neither that archive nor an identical PDF may be published. Keep project stages and image provenance accurate, and update the custom-domain guard only after ownership and connection are verified.
+Inspect regenerated images, then rebuild and rerun checks. Keep résumés, transcripts and original personal certificates outside this public repository. The build blocks known private-document paths and PDF fingerprints, including renamed copies. Keep project stages and image provenance accurate, and update the custom-domain guard only after ownership and connection are verified.

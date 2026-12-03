@@ -1,5 +1,5 @@
 ---
-title: Résumé
+title: Request my résumé
 layout: resume
-description: Joshua Seyi Ibitoye’s public résumé, with experience, selected engineering projects, certifications, and education. Download the one-page PDF.
+description: Request Joshua Seyi Ibitoye’s résumé by email for a role or collaboration.
 ---

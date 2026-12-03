@@ -9,7 +9,7 @@ import test from 'node:test';
 const checker = fileURLToPath(new URL('./check-site.py', import.meta.url));
 const page = (head = '', body = '') => `<!doctype html><html><head><title>Fixture</title><link rel="canonical" href="https://portfolio.test/">${head}</head><body><main><h1>Fixture</h1>${body}</main></body></html>`;
 
-function check({ head = '', body = '', files = {} } = {}) {
+function check({ head = '', body = '', files = {}, privateFixture = false } = {}) {
   const temporary = mkdtempSync(join(tmpdir(), 'portfolio-integrity-'));
   const root = join(temporary, 'public');
   try {
@@ -20,7 +20,10 @@ function check({ head = '', body = '', files = {} } = {}) {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, content);
     }
-    return spawnSync('python3', [checker, root], { encoding: 'utf8' });
+    const args = privateFixture ? ['-c',
+      'import hashlib, pathlib, runpy, sys; scope = runpy.run_path(sys.argv[1]); scope["PRIVATE_DOCUMENT_HASHES"].add(hashlib.sha256(b"%PDF-private test fixture").hexdigest()); sys.exit(scope["SiteCheck"](pathlib.Path(sys.argv[2])).run())',
+      checker, root] : [checker, root];
+    return spawnSync('python3', args, { encoding: 'utf8' });
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
@@ -62,4 +65,21 @@ test('malformed URL authorities produce a diagnostic without crashing the checke
 test('external image references remain outside the local-file check', () => {
   const result = check({ head: '<meta property="og:image" content="https://images.example.invalid/external.png">' });
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('unlinked personal-document files block publication', () => {
+  const result = check({ files: {
+    'downloads/josh-ibitoye-resume.pdf': '%PDF-fixture',
+    'uploads/resume.pdf': '%PDF-fixture',
+    'uploads/ECC-DFE-Certificate.pdf': '%PDF-fixture',
+    'media/recognition/nita-award-original.pdf': '%PDF-fixture'
+  } });
+  assert.equal(result.status, 1);
+  assert.equal((result.stderr.match(/private document path was published/g) || []).length, 4);
+});
+
+test('a renamed private PDF is blocked without keeping the original in the repository', () => {
+  const result = check({ privateFixture: true, files: { 'media/renamed.PDF': '%PDF-private test fixture' } });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /private document content was published/);
 });
