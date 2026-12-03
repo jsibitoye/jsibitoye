@@ -13,9 +13,6 @@
   src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
 }
 
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
-
 :root {
   --paper: #f8f8f2;
   --white: #fff;
@@ -531,11 +528,9 @@ li { padding-left: .15em; }
   .about-portrait .button { font-size: .67rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 @media print {
   .reveal { opacity: 1; transform: none; }
