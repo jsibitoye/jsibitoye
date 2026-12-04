@@ -1,0 +1,237 @@
+name: Remove retired personal documents from history
+
+on:
+  push:
+    branches: [feat/portfolio-redesign]
+    paths: [.github/workflows/retired-document-cleanup.yml]
+
+permissions: {}
+
+concurrency:
+  group: retired-document-history-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: >-
+      github.repository_id == '1079491153' &&
+      github.ref == 'refs/heads/feat/portfolio-redesign' &&
+      github.event.before == '337f63b5bd8509d8a9fa91c98e5015a0ea0cdf98'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Install the pinned history-filtering tool
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/portfolio-cleanup-tools"
+          "$RUNNER_TEMP/portfolio-cleanup-tools/bin/pip" install --disable-pip-version-check --no-deps git-filter-repo==2.47.0
+          echo "$RUNNER_TEMP/portfolio-cleanup-tools/bin" >> "$GITHUB_PATH"
+      - name: Prepare and verify a fresh history rewrite
+        shell: bash
+        run: |
+          python3 - --destination "$RUNNER_TEMP/portfolio-history-cleanup/history.git" --feature-head "$GITHUB_SHA" --check-feature-parent <<'PY'
+          #!/usr/bin/env python3
+          """Remove retired personal documents in a fresh mirror; never push here."""
+          import argparse
+          import json
+          import pathlib
+          import re
+          import subprocess
+
+          REMOTE = 'https://github.com/jsibitoye/jsibitoye.git'
+          FEATURE = 'refs/heads/feat/portfolio-redesign'
+          OLD_FEATURE = '337f63b5bd8509d8a9fa91c98e5015a0ea0cdf98'
+          EXPECTED_OTHER = {
+              'refs/heads/main': '103f1051fb6cd03af6dc53167ec463883214a901',
+              'refs/heads/gh-pages': '85eb737cbd3a33f75a4f7ba5fdec8a1c584d1172',
+          }
+          PRIVATE_PATHS = [
+              'static/downloads/josh-ibitoye-resume.pdf',
+              'docs/archive/resume-legacy.pdf',
+              'static/uploads/resume.pdf',
+              'uploads/resume.pdf',
+              'static/uploads/ECC-DFE-Certificate.pdf',
+              'uploads/ECC-DFE-Certificate.pdf',
+              'static/media/recognition/nita-award-original.pdf',
+          ]
+          PRIVATE_BLOBS = {
+              '4412e378b256944e488e5982b098eb85dbdf98d6',
+              'a006004ca288cc5b7d3db5ba5649d42ba96492c9',
+              '18b1ac9fcabc60c53a778b90580316da7e0fd8c3',
+              '7f63a8ceff73e2e452030edfaa82d2b5fbfe3dfa',
+              '4b32800b1609adbcd97edc32d12f3f617ba3d1ed',
+          }
+          CERTIFICATE_PATTERN = rb'https://learn\.eccouncil\.org/certificate/[0-9a-fA-F-]{36}(?:\?[^\s"\x27<>)]*)?'
+
+
+          def run(*args, cwd=None):
+              return subprocess.check_output(args, cwd=cwd)
+
+
+          def git(repo, *args):
+              return run('git', *args, cwd=repo)
+
+
+          def refs(repo):
+              lines = git(repo, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads', 'refs/tags').decode().splitlines()
+              return dict(line.split() for line in lines)
+
+
+          def objects(repo, identifiers):
+              data = run('git', 'cat-file', '--batch', cwd=repo) if not identifiers else subprocess.check_output(
+                  ['git', 'cat-file', '--batch'], cwd=repo, input=('\n'.join(identifiers) + '\n').encode())
+              offset = 0
+              while offset < len(data):
+                  end = data.index(b'\n', offset)
+                  oid, kind, size = data[offset:end].split()
+                  start = end + 1
+                  offset = start + int(size) + 1
+                  yield oid.decode(), kind.decode(), data[start:offset - 1]
+
+
+          def commits(repo):
+              ids = git(repo, 'rev-list', '--all').decode().splitlines()
+              result = {}
+              for oid, kind, content in objects(repo, ids):
+                  assert kind == 'commit'
+                  header = content.split(b'\n\n', 1)[0].splitlines()
+                  result[oid] = {
+                      'identity': [line for line in header if line.startswith((b'author ', b'committer '))],
+                      'parents': [line[7:].decode() for line in header if line.startswith(b'parent ')],
+                  }
+              return result
+
+
+          def main():
+              parser = argparse.ArgumentParser()
+              parser.add_argument('--source', default=REMOTE)
+              parser.add_argument('--destination', required=True)
+              parser.add_argument('--feature-head', required=True)
+              parser.add_argument('--check-feature-parent', action='store_true')
+              args = parser.parse_args()
+              assert re.fullmatch('[0-9a-f]{40}', args.feature_head)
+              repo = pathlib.Path(args.destination).resolve()
+              assert not repo.exists(), 'Use a fresh destination.'
+              repo.parent.mkdir(parents=True, exist_ok=True)
+              subprocess.run(['git', 'clone', '--mirror', '--no-local', args.source, str(repo)], check=True)
+              before = {FEATURE: args.feature_head, **EXPECTED_OTHER}
+              assert refs(repo) == before, 'Branches or tags changed; stop for review.'
+              if args.check_feature_parent:
+                  assert git(repo, 'rev-parse', FEATURE + '^').decode().strip() == OLD_FEATURE
+              before_trees = {ref: git(repo, 'rev-parse', ref + '^{tree}').decode().strip() for ref in before}
+              before_commits = commits(repo)
+              all_before = git(repo, 'rev-list', '--objects', '--all').decode().splitlines()
+              assert PRIVATE_BLOBS.issubset({line.split()[0] for line in all_before})
+              blob_list = repo.parent / 'private-blob-ids.txt'
+              replacements = repo.parent / 'private-certificate-replacements.txt'
+              blob_list.write_text('\n'.join(sorted(PRIVATE_BLOBS)) + '\n')
+              replacements.write_bytes(b'regex:' + CERTIFICATE_PATTERN + b'==>/credentials/#learning\n')
+              command = ['git', 'filter-repo', '--sensitive-data-removal',
+                         '--prune-empty', 'never', '--prune-degenerate', 'never',
+                         '--preserve-commit-encoding', '--invert-paths',
+                         '--strip-blobs-with-ids', str(blob_list),
+                         '--replace-text', str(replacements), '--replace-message', str(replacements)]
+              for path in PRIVATE_PATHS:
+                  command.extend(['--path', path])
+              subprocess.run(command, cwd=repo, check=True)
+              after = refs(repo)
+              assert set(after) == set(before), 'Unexpected branch or tag change.'
+              after_trees = {ref: git(repo, 'rev-parse', ref + '^{tree}').decode().strip() for ref in after}
+              assert after_trees == before_trees, 'Current site trees must remain identical.'
+              mapping = dict(line.split() for line in (repo / 'filter-repo' / 'commit-map').read_text().splitlines()[1:])
+              after_commits = commits(repo)
+              assert len(after_commits) == len(before_commits), 'Commit count changed.'
+              for old, meta in before_commits.items():
+                  new = mapping[old]
+                  assert new in after_commits
+                  assert after_commits[new]['identity'] == meta['identity'], 'Author, committer, or timestamp changed.'
+                  assert after_commits[new]['parents'] == [mapping[p] for p in meta['parents']], 'History graph changed.'
+              all_after = git(repo, 'rev-list', '--objects', '--all').decode().splitlines()
+              identifiers = [line.split()[0] for line in all_after]
+              assert PRIVATE_BLOBS.isdisjoint(identifiers), 'A personal document remains reachable.'
+              historical_paths = git(repo, 'log', '--all', '--format=', '--name-only', '--', *PRIVATE_PATHS).strip()
+              assert not historical_paths, 'A retired document path remains.'
+              certificate = re.compile(CERTIFICATE_PATTERN)
+              for _, kind, content in objects(repo, identifiers):
+                  if kind in ('blob', 'commit'):
+                      assert not certificate.search(content), 'A direct certificate-document URL remains.'
+              subprocess.run(['git', 'fsck', '--full', '--no-reflogs'], cwd=repo, check=True, stdout=subprocess.DEVNULL)
+              report = {
+                  'repository': REMOTE,
+                  'mirror': str(repo),
+                  'before': before,
+                  'after': after,
+                  'current_trees': after_trees,
+                  'commits_verified': len(before_commits),
+                  'identities_dates_and_graph_preserved': True,
+                  'current_branch_trees_preserved': True,
+                  'personal_document_blobs_removed': len(PRIVATE_BLOBS),
+                  'retired_document_paths_removed': len(PRIVATE_PATHS),
+                  'direct_certificate_links_removed': True,
+              }
+              for name in ['first-changed-commits', 'changed-refs', 'orphaned_lfs_objects']:
+                  path = repo / 'filter-repo' / name
+                  if path.exists():
+                      report[name] = path.read_text().splitlines()
+              (repo.parent / 'history-cleanup-report.json').write_text(json.dumps(report, indent=2) + '\n')
+              print(json.dumps(report, indent=2))
+
+
+          if __name__ == '__main__':
+              main()
+          PY
+      - name: Publish the verified three-branch rewrite
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Publish the validated three-head rewrite with explicit atomic leases."""
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'portfolio-history-cleanup'
+          report = json.loads((root / 'history-cleanup-report.json').read_text())
+          remote = 'https://github.com/jsibitoye/jsibitoye.git'
+          assert report['repository'] == remote
+          assert report['identities_dates_and_graph_preserved']
+          assert report['current_branch_trees_preserved']
+          assert report['before']['refs/heads/feat/portfolio-redesign'] == os.environ['GITHUB_SHA']
+          assert set(report['before']) == {
+              'refs/heads/main', 'refs/heads/gh-pages', 'refs/heads/feat/portfolio-redesign'
+          }
+          mirror = pathlib.Path(report['mirror']).resolve()
+          assert mirror == (root / 'history.git').resolve()
+
+
+          def remote_heads():
+              rows = subprocess.check_output(['git', 'ls-remote', '--heads', '--tags', remote], text=True).splitlines()
+              return {ref: sha for sha, ref in (row.split() for row in rows)}
+
+
+          assert remote_heads() == report['before'], 'Remote history changed; refusing to overwrite it.'
+          subprocess.run(['gh', 'auth', 'setup-git', '--hostname', 'github.com'], check=True)
+          command = ['git', '-c', 'push.followTags=false', 'push', '--atomic', '--porcelain']
+          command += [f'--force-with-lease={ref}:{sha}' for ref, sha in sorted(report['before'].items())]
+          command += [remote]
+          command += [f'{ref}:{ref}' for ref in sorted(report['after'])]
+          subprocess.run(command, cwd=mirror, check=True)
+          assert remote_heads() == report['after'], 'Published head verification failed.'
+          report['remote_heads_verified'] = True
+          (root / 'history-cleanup-report.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          with pathlib.Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary:
+              summary.write('## Historical personal documents removed\n\n')
+              summary.write(f"Verified {report['commits_verified']} commits with preserved authors, dates, and parent relationships.\n\n")
+              summary.write('All three current branch trees are unchanged by the rewrite.\n\n')
+              summary.write('Five personal-document blobs and seven retired paths are absent from rewritten history.\n\n')
+              summary.write('GitHub-controlled pull-request refs and cached old commit views require separate Support review.\n\n')
+              for ref, sha in sorted(report['after'].items()):
+                  summary.write(f'- `{ref}`: `{sha}`\n')
+          PY
