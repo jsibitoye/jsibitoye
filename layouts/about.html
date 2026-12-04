@@ -7,8 +7,8 @@
 
   <div class="about-layout">
     <div class="about-portrait">
-      {{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar.jpg" }}
-      <img src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="600" height="770" fetchpriority="high">
+      {{ with resources.Get "portraits/josh-retouched.png" }}{{ with .Resize "900x jpeg q90" }}
+      <img src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
       {{ end }}{{ end }}
       <p>Joshua Seyi Ibitoye<span>{{ site.Params.location }}</span></p>
       <a class="button button-outline" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a>

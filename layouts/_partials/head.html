@@ -20,7 +20,7 @@
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 {{ $imageURL := "" }}{{ $imageAlt := "Portrait of Joshua Seyi Ibitoye" }}{{ $imageWidth := 600 }}{{ $imageHeight := 770 }}{{ $card := "summary" }}
-{{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar.jpg" }}{{ $imageURL = .Permalink }}{{ end }}{{ end }}
+{{ with resources.Get "portraits/josh-retouched.png" }}{{ with .Resize "900x jpeg q90" }}{{ $imageURL = .Permalink }}{{ $imageWidth = .Width }}{{ $imageHeight = .Height }}{{ end }}{{ end }}
 {{ if eq .Section "projects" }}
   {{ if .Params.cover }}{{ $imageURL = (.Params.cover | absURL) }}{{ $imageAlt = .Params.cover_alt }}{{ $imageWidth = 1905 }}{{ $imageHeight = 930 }}{{ $card = "summary_large_image" }}
   {{ else if in .RelPermalink "credit-card" }}{{ $imageURL = ("/media/projects/fraud-threshold-validation.png" | absURL) }}{{ $imageAlt = "Precision, recall, and F1 across decision thresholds on synthetic research data" }}{{ $imageWidth = 3300 }}{{ $imageHeight = 2100 }}{{ $card = "summary_large_image" }}
