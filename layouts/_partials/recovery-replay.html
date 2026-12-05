@@ -1,0 +1,55 @@
+{{- $data := site.Data.recovery_replay -}}
+{{- $id := .id | default "continuity-replay" -}}
+<section class="recovery-replay" id="{{ $id }}" data-recovery-replay aria-labelledby="{{ $id }}-title">
+  <header class="recovery-heading">
+    <p class="eyebrow">Recorded experiment · Recovery replay</p>
+    <h2 id="{{ $id }}-title">{{ $data.title }}</h2>
+    <p class="recovery-intro">{{ $data.intro }}</p>
+    <p class="recovery-disclosure" id="{{ $id }}-disclosure">{{ $data.disclosure }}</p>
+  </header>
+
+  <div class="recovery-requirement">
+    <div><span class="recovery-label">Latest saved requirement</span><strong>Revision {{ $data.latest_requirement.revision }}</strong></div>
+    <div><h3>{{ $data.latest_requirement.title }}</h3><p>{{ $data.latest_requirement.summary }}</p></div>
+    <p class="recovery-scenario"><strong>{{ $data.scenario.task_minutes }}<span> min task</span></strong><span>Capacity: {{ $data.scenario.capacity_minutes }} min</span></p>
+  </div>
+
+  <fieldset class="recovery-controls" data-recovery-controls aria-describedby="{{ $id }}-disclosure" hidden>
+    <legend>Inspect a recovered snapshot</legend>
+    <div class="recovery-options">
+      {{ range $data.snapshots }}
+      <label><input type="radio" name="{{ $id }}-view" value="{{ .id }}" data-recovery-choice data-announcement="{{ .announcement }}" aria-controls="{{ $id }}-panels"><span>{{ .control_label }}</span></label>
+      {{ end }}
+      <label><input type="radio" name="{{ $id }}-view" value="compare" data-recovery-choice data-announcement="{{ $data.compare_announcement }}" aria-controls="{{ $id }}-panels" checked><span>Compare both</span></label>
+    </div>
+  </fieldset>
+  <p class="sr-only" data-recovery-status role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+  <div class="recovery-panels" id="{{ $id }}-panels">
+    {{ range $data.snapshots }}
+    <article class="recovery-snapshot" data-recovery-panel="{{ .id }}" aria-labelledby="{{ $id }}-{{ .id }}-title">
+      <header class="recovery-snapshot-heading"><h3 id="{{ $id }}-{{ .id }}-title">{{ .label }}</h3></header>
+      <p class="recovery-revision"><strong>{{ .file_count }} files recovered.</strong> {{ .revision_explanation }}</p>
+      <div class="recovery-outcome{{ if .capacity_contract_satisfied }} recovery-outcome-satisfied{{ end }}">
+        <h4>{{ .outcome_title }}</h4><p>{{ .outcome }}</p>
+      </div>
+      <div class="recovery-checks"><h4>{{ .checks_summary }}</h4><p>{{ .checks_explanation }}</p></div>
+    </article>
+    {{ end }}
+  </div>
+
+  <div class="recovery-evidence">
+    <p class="recovery-integrity"><strong>Both snapshots restored correctly.</strong> The recorded file hashes and permission modes matched their respective captures.</p>
+    <details class="recovery-files">
+      <summary>See the eight recovered files</summary>
+      <p>{{ $data.files_summary }}</p>
+      <dl class="recovery-sizes">{{ range $data.snapshots }}<div><dt>{{ .label }}</dt><dd>{{ .bytes_display }} selected bytes</dd></div>{{ end }}</dl>
+      <ul>{{ range $data.files }}<li><code>{{ .path }}</code><span>{{ .description }}</span></li>{{ end }}</ul>
+    </details>
+    <p class="recovery-limit"><strong>Workspace freshness:</strong> <code>not_checked</code> for both snapshots. Matching a saved revision does not verify uncaptured edits.</p>
+    <p class="recovery-scope">{{ $data.scope_note }}</p>
+    <nav class="recovery-sources" aria-label="Recovery experiment evidence">
+      {{ range $data.sources }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}
+    </nav>
+  </div>
+</section>

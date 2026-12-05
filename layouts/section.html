@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="container section-page" data-collection>
+  <header class="page-heading"><p class="eyebrow">{{ if eq .Section "publications" }}An ongoing inquiry{{ else }}Engineering & exploration{{ end }}</p><h1>{{ .Title }}<span class="heading-dot">.</span></h1><p>{{ .Description }}</p></header>
+  {{ if eq .Section "projects" }}
+  <div class="collection-tools" hidden><div class="filter-buttons" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="web" aria-pressed="false">Web platforms</button><button type="button" data-filter="security" aria-pressed="false">Security & cloud</button><button type="button" data-filter="ai" aria-pressed="false">AI & research</button><button type="button" data-filter="tools" aria-pressed="false">Developer tools</button></div><label class="search-box"><span class="sr-only">Search projects</span>{{ partial "icon.html" "search" }}<input type="search" data-search-input placeholder="Search projects" autocomplete="off"></label></div>
+  <p class="result-count" role="status" aria-live="polite" hidden></p>
+  <div class="projects-grid project-index">{{ range .RegularPages.ByWeight }}{{ partial "project-card.html" (dict "page" . "heading" "h2") }}{{ end }}</div>
+  {{ else if eq .Section "publications" }}
+  <div class="research-toolbar"><div class="collection-tools" hidden><label class="search-box"><span class="sr-only">Search research</span>{{ partial "icon.html" "search" }}<input type="search" data-search-input placeholder="Search topics or titles" autocomplete="off"></label></div></div><p class="result-count" role="status" aria-live="polite" hidden></p>
+  <div class="research-list light-research">{{ range .RegularPages.ByDate.Reverse }}{{ partial "research-row.html" (dict "page" . "heading" "h2") }}{{ end }}</div>
+  <div class="research-profiles"><p>Find more of my research</p><a class="text-link" href="{{ site.Params.scholar }}" target="_blank" rel="noopener noreferrer">Google Scholar {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a><a class="text-link" href="{{ site.Params.orcid }}" target="_blank" rel="noopener noreferrer">ORCID {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a></div>
+  {{ else }}<div class="prose">{{ .Content }}{{ range .Pages }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}</div>{{ end }}
+  <div class="empty-state" hidden><h2>No matches found.</h2><p>Try a different term or reset the filters to see everything.</p><button class="button button-dark" type="button" data-reset>Reset search</button></div>
+</div>
+{{ partial "contact.html" . }}
+{{ end }}

@@ -1,19 +1,22 @@
 ---
 title: "Zero-Trust Cloud Security Architectures with AI-Orchestrated Policy Enforcement for U.S. Critical Sectors"
+short_title: "Zero-trust cloud architecture"
 authors:
   - admin
 date: "2023-12-01T00:00:00Z"
 publishDate: "2023-12-05T00:00:00Z"
 
-publication_types: ["article"]
-publication: "International Journal of Science and Engineering Applications (IJSEA)"
+publication_types: ["article-journal"]
+publication: "International Journal of Science and Engineering Applications, 12(12), 88-100"
 publication_short: "IJSEA"
+doi: "10.7753/IJSEA1212.1019"
+reference_url: "https://ijsea.com/archive/volume12/issue12/IJSEA12121019.pdf"
 
 abstract: |
-  Modern cloud infrastructures that support critical sectors face growing risks from misconfiguration, lateral movement, and adaptive adversaries. This research introduces a zero-trust cloud security architecture integrated with AI-driven policy orchestration to enforce adaptive trust boundaries, verify transactions, and automate incident containment.
+  Examines how identity-centric security, microsegmentation, and AI-assisted policy decisions can be combined in cloud environments. The architecture focuses on access boundaries and containment across workloads serving critical sectors.
 
 summary: |
-  Presents an AI-orchestrated zero-trust framework for securing cloud infrastructures in critical sectors.
+  Identity-aware access and adaptive policy enforcement for cloud infrastructure.
 
 tags:
   - Zero Trust
@@ -26,9 +29,7 @@ featured: true
 
 links:
   - type: publication
-    url: https://www.researchgate.net/publication/396216002_Zero-Trust_Cloud_Security_Architectures_with_AI-Orchestrated_Policy_Enforcement_for_US_Critical_Sectors
-  - type: code
-    url: https://github.com/jsibitoye/ai-zero-trust-architecture
+    url: https://ijsea.com/archive/volume12/issue12/IJSEA12121019.pdf
   - type: custom
     label: iTechSVC
     url: https://itechsvc.com
@@ -40,4 +41,4 @@ slides: ""
 
 This work proposes a zero-trust cloud security model enhanced by AI-based policy orchestration for reducing lateral movement and improving incident containment.
 
-[Read the full publication on ResearchGate](https://www.researchgate.net/publication/396216002_Zero-Trust_Cloud_Security_Architectures_with_AI-Orchestrated_Policy_Enforcement_for_US_Critical_Sectors)
+[Read the published paper](https://ijsea.com/archive/volume12/issue12/IJSEA12121019.pdf)

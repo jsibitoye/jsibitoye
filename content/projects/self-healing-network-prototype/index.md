@@ -1,7 +1,10 @@
 ---
 title: Self-Healing Network Prototype
 date: 2025-08-07
-summary: AI-assisted detection, diagnosis, and recovery workflow for cyber-resilient network operations.
+summary: A modular research prototype connecting telemetry, anomaly detection, and simulated recovery stages.
+eyebrow: Cyber resilience
+stage: Prototype
+weight: 10
 links:
   - type: code
     url: https://github.com/jsibitoye/ai-self-healing-networks
@@ -12,8 +15,14 @@ tags:
   - Automation
 ---
 
-Developed a prototype architecture for networks that can detect disruptions, identify likely root causes, and trigger recovery workflows with less manual triage.
+## Context
 
-The design combines telemetry, root-cause analysis, anomaly detection, and automated remediation patterns to make recovery faster and more consistent during cyber incidents.
+Explore how network telemetry can support a repeatable path from detecting unusual behavior to diagnosing an incident and planning recovery.
 
-<!--more-->
+## Approach
+
+The public Python prototype separates telemetry collection, anomaly detection, root-cause analysis, and recovery into individual modules. Its detector uses CPU usage, memory usage, packet loss, and latency as input features.
+
+## Scope
+
+The published implementation streams sample telemetry and loads a trained anomaly model. Root-cause analysis and recovery are simulated stages. The project provides a starting point for investigating the complete detection-to-recovery workflow.

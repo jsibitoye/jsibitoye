@@ -1,7 +1,10 @@
 ---
 title: Cloud Security Landing Zone
 date: 2024-01-01
-summary: AWS foundation for secure workloads, identity boundaries, CI/CD automation, and repeatable infrastructure delivery.
+summary: An AWS architecture pattern for identity boundaries, network segmentation, and repeatable infrastructure delivery.
+eyebrow: Cloud foundations
+stage: Architecture
+weight: 20
 tags:
   - AWS
   - DevSecOps
@@ -10,8 +13,14 @@ tags:
   - CI/CD
 ---
 
-Architected secure AWS foundations that combine network segmentation, IAM boundaries, logging, and automated deployment paths for production workloads.
+## Context
 
-The implementation pattern brings together infrastructure as code, repeatable CI/CD, and security guardrails so teams can ship without rebuilding the same cloud foundation for every engagement.
+Give cloud workloads a consistent foundation for access control, network isolation, operational visibility, and deployment.
 
-<!--more-->
+## Approach
+
+The architecture brings together AWS networking, IAM boundaries, centralized logging, and infrastructure as code. Repeatable CI/CD workflows connect the foundation to application delivery.
+
+## Scope
+
+A cloud design pattern focused on Terraform, deployment automation, and security guardrails that can be adapted to the requirements of an individual environment.

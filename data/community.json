@@ -1,0 +1,98 @@
+{
+  "recognition": [
+    {
+      "icon": "award",
+      "kind": "Industry award",
+      "year": "2021",
+      "title": "Most Promising Network System Engineer of the Year",
+      "summary": "Winner at the 2021 Nigeria Technology Awards, organized by Beta Media.",
+      "url": null,
+      "link_label": null
+    },
+    {
+      "icon": "globe",
+      "kind": "Fellowship",
+      "year": "2026",
+      "title": "ICANN85 Fellow",
+      "summary": "Participated in the ICANN85 Fellowship, exploring DNS security, abuse mitigation and the resilience of global Internet infrastructure.",
+      "url": "https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf",
+      "link_label": "View fellowship report"
+    },
+    {
+      "icon": "mic",
+      "kind": "Distinguished lecture",
+      "year": "2025",
+      "title": "Keynote speaker, GARI",
+      "summary": "Delivered GARI’s September 2025 distinguished lecture on real-time threat detection and recovery, connecting AI research with network resilience.",
+      "url": "https://gariwenjibra.org/global-association-for-research-and-innovation-gari/",
+      "link_label": "View event"
+    }
+  ],
+  "memberships": [
+    {
+      "icon": "globe",
+      "kind": "Policy participation",
+      "year": "2026",
+      "title": "ICANN Internet governance",
+      "summary": "Contributed recommendations on compromised credentials, audit integrity and incident response to ICANN’s SSAD consultation, followed by CPWG discussion.",
+      "url": "https://www.icann.org/en/public-comment/proceeding/system-for-standardized-accessdisclosure-ssad-supplemental-recommendations-10-11-2026/submissions/ibitoye-joshua-seyi-02-12-2026",
+      "link_label": "Read public contribution"
+    },
+    {
+      "icon": "users",
+      "kind": "Membership history",
+      "year": "2024",
+      "title": "IEEE professional communities",
+      "summary": "IEEE and IEEE Computer Society Graduate Student Member, alongside membership in IEEE Young Professionals.",
+      "url": null,
+      "link_label": null
+    },
+    {
+      "icon": "shield",
+      "kind": "Professional community",
+      "year": "2025",
+      "title": "Security & Privacy Technical Community",
+      "summary": "Member of the IEEE Computer Society’s Technical Community on Security and Privacy in 2025.",
+      "url": null,
+      "link_label": null
+    }
+  ],
+  "service": [
+    {
+      "icon": "book",
+      "kind": "Editorial service",
+      "year": "2026",
+      "title": "Algora (IJBDS)",
+      "summary": "Editorial member of Algora (IJBDS), joining researchers and practitioners across computing, data analytics, network security and software engineering.",
+      "url": "https://ijbds.com/index.php/journal/about/editorialTeam",
+      "link_label": "View editorial team"
+    },
+    {
+      "icon": "book",
+      "kind": "Editorial service",
+      "year": "2026",
+      "title": "CogNexus",
+      "summary": "Serves on CogNexus’s editorial board and contributed a completed cybersecurity peer review in April 2026.",
+      "url": "https://cognexus.wenjibrapress.org/index.php/cn/about/editorialTeam",
+      "link_label": "View editorial team"
+    },
+    {
+      "icon": "book",
+      "kind": "Peer review",
+      "year": "2026",
+      "title": "RSIS International Journals",
+      "summary": "Selected as an RSIS International Journals reviewer in January 2026, contributing multiple completed reviews during the year.",
+      "url": "https://rsis.international/reviewers/mr-joshua-ibitoye/",
+      "link_label": "View reviewer profile"
+    },
+    {
+      "icon": "book",
+      "kind": "Peer review",
+      "year": "2025–2026",
+      "title": "Computer Fraud & Security · Multiverse Journal",
+      "summary": "Contributed completed peer reviews to Computer Fraud & Security in 2025 and Multiverse Journal in 2026.",
+      "url": null,
+      "link_label": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{{ $title := .Title }}
+{{ if not .IsHome }}{{ $title = printf "%s | Josh Ibitoye" .Title }}{{ end }}
+{{ $description := .Description | default .Params.summary | default site.Params.description | plainify }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="Joshua Seyi Ibitoye">
+<meta name="theme-color" content="#163c35">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/manrope-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with slice (resources.Get "css/site.css") (resources.Get "css/refinements.css") (resources.Get "css/mobile-polish.css") | resources.Concat "css/portfolio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+{{ if in .RelPermalink "continuity-checkpoint-cli" }}{{ with resources.Get "css/recovery-replay.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
+<meta property="og:type" content="{{ if and .IsPage (in (slice "projects" "publications" "notes") .Section) }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="Josh Ibitoye">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ $imageURL := "" }}{{ $imageAlt := "Portrait of Joshua Seyi Ibitoye" }}{{ $imageWidth := 600 }}{{ $imageHeight := 770 }}{{ $card := "summary" }}
+{{ with resources.Get "portraits/josh-retouched.png" }}{{ with .Resize "900x jpeg q90" }}{{ $imageURL = .Permalink }}{{ $imageWidth = .Width }}{{ $imageHeight = .Height }}{{ end }}{{ end }}
+{{ if eq .Section "projects" }}
+  {{ if .Params.cover }}{{ $imageURL = (.Params.cover | absURL) }}{{ $imageAlt = .Params.cover_alt }}{{ $imageWidth = 1905 }}{{ $imageHeight = 930 }}{{ $card = "summary_large_image" }}
+  {{ else if in .RelPermalink "credit-card" }}{{ $imageURL = ("/media/projects/fraud-threshold-validation.png" | absURL) }}{{ $imageAlt = "Precision, recall, and F1 across decision thresholds on synthetic research data" }}{{ $imageWidth = 3300 }}{{ $imageHeight = 2100 }}{{ $card = "summary_large_image" }}
+  {{ else if .File }}{{ $slug := path.Base (path.Dir .File.Path) }}{{ $image := printf "/media/social/%s.png" $slug }}{{ if fileExists (printf "static%s" $image) }}{{ $imageURL = ($image | absURL) }}{{ $imageAlt = printf "%s — %s" .Title (.Params.stage | default "Engineering project") }}{{ $imageWidth = 1200 }}{{ $imageHeight = 630 }}{{ $card = "summary_large_image" }}{{ end }}
+  {{ end }}
+{{ end }}
+<meta property="og:image" content="{{ $imageURL }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
+<meta property="og:image:width" content="{{ $imageWidth }}">
+<meta property="og:image:height" content="{{ $imageHeight }}">
+<meta name="twitter:card" content="{{ $card }}">
+<meta name="twitter:image" content="{{ $imageURL }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
+{{ if hugo.IsDevelopment }}<meta name="robots" content="noindex, nofollow">{{ end }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Title }}" href="{{ .Permalink }}">{{ end }}
