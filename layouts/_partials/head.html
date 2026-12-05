@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="preload" href="{{ "fonts/manrope-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{ with slice (resources.Get "css/site.css") (resources.Get "css/refinements.css") | resources.Concat "css/portfolio.css" | minify | fingerprint }}
+{{ with slice (resources.Get "css/site.css") (resources.Get "css/refinements.css") (resources.Get "css/mobile-polish.css") | resources.Concat "css/portfolio.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end }}
 {{ if in .RelPermalink "continuity-checkpoint-cli" }}{{ with resources.Get "css/recovery-replay.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
