@@ -194,3 +194,15 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   .project-tool, .architecture-evidence { background: white; border-color: #999; }
   .contact-routes, .explore-line { display: none; }
 }
+
+/* C|CT programme mark: supportive visual, not a claim of exam-issued certification. */
+.training-feature-cct { justify-content: flex-start; }
+.training-feature-cct .cct-programme-mark { flex: 0 0 96px; width: 96px; height: 96px; object-fit: contain; border-radius: 14px; background: #fff; padding: 8px; border: 1px solid var(--line); }
+.training-feature-cct .training-feature-copy { flex: 1; min-width: 0; }
+.training-feature-cct .training-feature-copy p:last-child { max-width: 57ch; }
+@media (max-width: 640px) {
+  .training-feature-cct { display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: start; gap: 12px 15px; }
+  .training-feature-cct .cct-programme-mark { grid-column: 1; width: 68px; height: 68px; flex-basis: 68px; padding: 5px; }
+  .training-feature-cct .training-feature-copy { grid-column: 2; }
+  .training-feature-cct .text-link { grid-column: 2; justify-self: start; }
+}
