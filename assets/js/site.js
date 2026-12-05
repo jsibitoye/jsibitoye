@@ -2,17 +2,20 @@
 const header = document.querySelector('[data-header]');
 const menuButton = header?.querySelector('.menu-toggle');
 const navigation = header?.querySelector('.site-nav');
+const menuLabel = menuButton?.querySelector('[data-menu-label]');
 if (header && menuButton && navigation) {
   header.dataset.enhanced = 'true';
   menuButton.hidden = false;
   const closeMenu = (returnFocus = false) => {
     menuButton.setAttribute('aria-expanded', 'false');
+    if (menuLabel) menuLabel.textContent = 'Menu';
     header.classList.remove('menu-open');
     if (returnFocus) menuButton.focus();
   };
   menuButton.addEventListener('click', () => {
     const opening = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(opening));
+    if (menuLabel) menuLabel.textContent = opening ? 'Close' : 'Menu';
     header.classList.toggle('menu-open', opening);
   });
   navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
@@ -45,7 +48,12 @@ document.querySelectorAll('[data-collection]').forEach(collection => {
       if (match) count += 1;
     }
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-    if (status) { status.hidden = false; status.textContent = `${count} of ${items.length} ${itemLabel} shown`; }
+    if (status) {
+      status.hidden = false;
+      status.textContent = terms.length === 0 && category === 'all'
+        ? `${items.length} ${itemLabel}`
+        : `${count} of ${items.length} ${itemLabel} shown`;
+    }
     if (emptyState) emptyState.hidden = count > 0;
   };
   input.addEventListener('input', filter);
