@@ -1,0 +1,40 @@
+name: Research Center verification
+on:
+  push:
+    branches:
+      - main
+      - 'feature/research-center-*'
+    paths:
+      - 'static/research/**'
+      - 'static/css/site-polish.css'
+      - 'config/_default/menus.yaml'
+      - 'content/_index.md'
+      - 'scripts/research-center-check.cjs'
+      - '.github/workflows/research-center-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check script syntax
+        run: node --check static/research/research.js
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/research-test" --no-save playwright@1.64.1
+          "$RUNNER_TEMP/research-test/node_modules/.bin/playwright" install chromium --with-deps
+      - name: Test public research experience
+        run: |
+          RESEARCH_PLAYWRIGHT="$RUNNER_TEMP/research-test/node_modules/playwright" node scripts/research-center-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-center-screenshots
+          path: research-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

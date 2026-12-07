@@ -2,7 +2,7 @@
 
 Static public entry at /research/ with two research pathways and a scholarly library. The existing Hugo portfolio and research applications remain separate. The notebook is a browser-only, reviewer-controlled draft: no backend, no automatic submission, no persistent local storage, no identity verification, and no automatic access. Export Markdown or JSON, then send voluntarily through your own email client. Restricted material is granted independently by the owner; no direct Trail production URLs or credentials are exposed.
 
-Public links in the library are drawn from the existing portfolio's publication records. Full ResearchGate, Scholar and ORCID profiles are linked. No dates, citation counts or unverified institutional claims have been added. One DOI is included from the public record. The visual diagrams are conceptual illustrations, not results. Do not publish private review records or restricted artifacts.
+Public links in the library are drawn from the existing portfolio and the ResearchGate profile. The catalog includes eleven named works, including coauthored work and a clearly identified preprint. A profile entry whose authorship could not be established is not individually advertised. Full ResearchGate, Scholar and ORCID profiles are linked. No dates, citation counts or unverified institutional claims have been added. One DOI is included from the public record. The visual diagrams are conceptual illustrations, not results. Do not publish private review records or restricted artifacts.
 
 ## Verify
 - Build using existing pnpm/Hugo commands; ensure public/research/index.html, research.css and research.js are copied.
