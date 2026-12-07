@@ -70,3 +70,10 @@ footer .powered-by:has([data-hbx="poweredby_brand"]) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Research Center entry on the existing home page */
+.research-entry { max-width: 760px; margin: 0 auto; text-align: center; }
+.research-entry p { line-height: 1.7; }
+.research-entry-link { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; border-radius: 12px; background: #0f766e; color: white !important; padding: .75rem 1.25rem; font-weight: 650; text-decoration: none !important; }
+.research-entry-link:focus-visible { outline: 3px solid #38bdf8; outline-offset: 4px; }
+.research-entry-link:hover { background: #115e59; }

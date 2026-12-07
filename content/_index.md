@@ -47,6 +47,16 @@ sections:
     design:
       columns: '1'
 
+  - block: markdown
+    id: research-center
+    content:
+      title: Research & Evaluation Center
+      subtitle: Explore active research, publications, and independent technical evaluation.
+      text: |-
+        <div class="research-entry"><p>Explore Trail, Fraud Intelligence Lab, and the scholarly research behind the projects. Review the work independently, request an authorized sandbox, or prepare a reproducibility assessment.</p><a href="/research/" class="research-entry-link">Explore the Research Center <span aria-hidden="true">↗</span></a></div>
+    design:
+      columns: '1'
+
   - block: collection
     id: papers
     content:
