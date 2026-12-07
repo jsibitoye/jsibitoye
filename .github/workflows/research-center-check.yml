@@ -1,0 +1,65 @@
+name: Research Center verification
+on:
+  push:
+    branches:
+      - 'feat/portfolio-redesign'
+      - 'feature/research-center-redesign-*'
+    paths:
+      - 'static/research/**'
+      - 'layouts/**'
+      - 'content/research.md'
+      - 'scripts/research-center-check.cjs'
+      - '.github/workflows/research-center-check.yml'
+  pull_request:
+    branches: [feat/portfolio-redesign]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+      - name: Build actual portfolio
+        run: |
+          pnpm install --frozen-lockfile --prod=false
+          pnpm run build
+          pnpm run check
+        env:
+          SITE_URL: https://portfolio-build.invalid/
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/research-test" --no-save playwright@1.64.1
+          "$RUNNER_TEMP/research-test/node_modules/.bin/playwright" install chromium --with-deps
+      - name: Test rendered portfolio
+        run: |
+          RESEARCH_WEB_ROOT=public RESEARCH_PLAYWRIGHT="$RUNNER_TEMP/research-test/node_modules/playwright" node scripts/research-center-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-center-screenshots
+          path: research-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: research-center-implementation
+          path: |
+            content/research.md
+            layouts/research-center.html
+            layouts/home.html
+            layouts/page.html
+            layouts/section.html
+            layouts/_partials/header.html
+            layouts/_partials/footer.html
+            static/research/
+            scripts/research-center-check.cjs
+            docs/research-center.md
+            .github/workflows/research-center-check.yml
+            public/research/
+          retention-days: 7

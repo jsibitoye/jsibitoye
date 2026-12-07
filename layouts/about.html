@@ -1,0 +1,63 @@
+{{ define "main" }}
+<div class="container about-page">
+  <header class="page-heading">
+    <p class="eyebrow">About the engineer</p>
+    <h1>Curiosity, with<br>a practical purpose<span class="heading-dot">.</span></h1>
+  </header>
+
+  <div class="about-layout">
+    <div class="about-portrait">
+      {{ with resources.Get "portraits/josh-retouched.png" }}{{ with .Resize "900x jpeg q90" }}
+      <img src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
+      {{ end }}{{ end }}
+      <p>Joshua Seyi Ibitoye<span>{{ site.Params.location }}</span></p>
+      <a class="button button-outline" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="text-link resume-link" href="{{ "/resume/" | relURL }}">Request my résumé</a>
+    </div>
+    <div class="about-story prose">
+      {{ .Content }}
+      <p><a class="text-link" href="{{ "/credentials/" | relURL }}">Credentials & community {{ partial "icon.html" "arrow" }}</a></p>
+      <div class="about-socials">
+        <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="{{ site.Params.orcid }}" target="_blank" rel="noopener noreferrer">ORCID<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="about-expertise section" aria-labelledby="expertise-title">
+    <div><p class="eyebrow">How I contribute</p><h2 id="expertise-title">A connected view<br>of engineering.</h2></div>
+    <div class="expertise-list">
+      <article><h3>Cloud & delivery</h3><p>AWS foundations, identity boundaries, infrastructure as code, and delivery pipelines.</p><span>AWS · Terraform · Docker · Kubernetes</span></article>
+      <article><h3>Security & applied AI</h3><p>Threat detection, digital forensics, fraud modeling, and resilient-network research.</p><span>Python · Machine learning · Zero trust</span></article>
+      <article><h3>Systems & integration</h3><p>Network operations, endpoint support, APIs, and practical troubleshooting.</p><span>Linux · Windows · Networking · REST APIs</span></article>
+    </div>
+  </section>
+
+  <section class="career-section section" aria-labelledby="career-title">
+    <div><p class="eyebrow">Professional background</p><h2 id="career-title">Experience.</h2></div>
+    <div class="career-list">
+      {{ range site.Data.career.experience }}
+      <article>
+        <span>{{ .period }}</span>
+        <div><h3>{{ .role }}</h3><p>{{ .company }}{{ with .context }} · {{ . }}{{ end }}</p>{{ range .contributions }}<p class="career-contribution">{{ . }}</p>{{ end }}</div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="education-section" aria-labelledby="education-title">
+    <div><p class="eyebrow">Academic foundation</p><h2 id="education-title">Education.</h2></div>
+    <div class="education-list">
+      {{ range site.Data.career.education }}
+      <article>
+        <span>{{ .period }}</span>
+        <div><h3>{{ .qualification }}</h3><p>{{ .institution }}</p></div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ partial "contributions.html" . }}
+</div>
+{{ partial "contact.html" . }}
+{{ end }}

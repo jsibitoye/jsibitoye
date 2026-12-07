@@ -1,13 +1,12 @@
 ---
-title: Talks and Presentations
-cms_exclude: true
-#url: talk
-
-# View
-view: card
-
-# Optional cover image (relative to `assets/media/` folder).
-image:
-  caption: ''
-  filename: ''
+title: Talks and presentations
+build:
+  render: never
+  list: never
+  publishResources: false
+cascade:
+  build:
+    render: never
+    list: never
+    publishResources: false
 ---

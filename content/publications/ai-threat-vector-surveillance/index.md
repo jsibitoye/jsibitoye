@@ -1,19 +1,22 @@
 ---
 title: "Modeling Threat Vectors in Real Time Using AI-Enhanced Surveillance Analytics Across Cyber, Land, Air, and Maritime Domains"
+short_title: "AI-assisted threat modeling"
 authors:
   - admin
 date: "2025-06-01T00:00:00Z"
 publishDate: "2025-06-05T00:00:00Z"
 
 publication_types: ["article-journal"]
-publication: "International Journal of Research Publication and Reviews (IJRPR)"
-publication_short: "IJRPR"
+publication: "International Journal of Advance Research Publication and Reviews, 2(6), 440-463"
+publication_short: "IJARPR"
+doi: "10.55248/gengpi.6.0625.22102"
+reference_url: "https://ijarpr.com/uploads/V2ISSUE6/IJARPR0625.pdf"
 
 abstract: |
-  The convergence of digital, physical, and autonomous systems has introduced new complexity in threat detection and response. This paper presents an AI-enhanced threat modeling framework for identifying, classifying, and prioritizing risk across cyber, land, air, and maritime domains in real time. The framework uses deep neural networks, multi-sensor data fusion, and reinforcement learning agents to support adaptive situational awareness.
+  Proposes a framework that combines machine learning and sensor data to analyze threats across cyber, land, air, and maritime environments. The work considers how information from separate domains can inform a shared view of risk.
 
 summary: |
-  Proposes a unified AI framework for modeling and detecting threat vectors across cyber, land, air, and maritime environments.
+  A research framework for combining security signals across digital and physical environments.
 
 tags:
   - Threat Intelligence
@@ -26,10 +29,8 @@ tags:
 featured: true
 
 links:
-  - type: pdf
-    url: https://www.researchgate.net/publication/396216007_Modeling_Threat_Vectors_in_Real-Time_Using_AI-Enhanced_Surveillance_Analytics_Across_Cyber_Land_Air_and_Maritime_Domains
-  - type: code
-    url: https://github.com/jsibitoye/ai-threat-modeling-framework
+  - type: publication
+    url: https://ijarpr.com/uploads/V2ISSUE6/IJARPR0625.pdf
   - type: custom
     label: iTechSVC
     url: https://itechsvc.com
@@ -40,4 +41,4 @@ slides: ""
 
 This paper introduces an AI-driven, multi-domain surveillance framework that unifies analytics across cyber, land, air, and maritime systems.
 
-[Read the full publication on ResearchGate](https://www.researchgate.net/publication/396216007_Modeling_Threat_Vectors_in_Real-Time_Using_AI-Enhanced_Surveillance_Analytics_Across_Cyber_Land_Air_and_Maritime_Domains)
+[Read the published paper](https://ijarpr.com/uploads/V2ISSUE6/IJARPR0625.pdf)

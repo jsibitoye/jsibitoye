@@ -1,19 +1,22 @@
 ---
 title: "Self-Healing AI-Driven Networks for Automated Cyber Threat Detection and Recovery"
+short_title: "Self-healing networks"
 authors:
   - admin
-date: "2025-08-07T00:00:00Z"
-publishDate: "2025-08-01T00:00:00Z"
+date: "2021-12-01T00:00:00Z"
+publishDate: "2021-12-01T00:00:00Z"
 
-publication_types: ["article"]
-publication: "Preprint"
-publication_short: "Preprint"
+publication_types: ["article-journal"]
+publication: "Global Journal of Engineering and Technology Advances, 9(3), 154-169"
+publication_short: "GJETA"
+doi: "10.30574/gjeta.2021.9.3.0169"
+reference_url: "https://gjeta.com/sites/default/files/fulltext_pdf/GJETA-2021-0169.pdf"
 
 abstract: |
-  Modern networked systems are increasingly vulnerable to sophisticated cyberattacks that compromise operational integrity, disrupt services, and create economic and reputational losses. Traditional recovery approaches are often manual, slow, and insufficient for the scale of cloud and edge environments. This paper presents an architecture for self-healing networks that detect, diagnose, and recover from cyber-induced disruptions using AI-driven root-cause analysis and automated remediation workflows.
+  Examines an architecture that connects anomaly detection, root-cause analysis, adaptive routing, and recovery. The paper explores how these components could support resilience during cyber incidents.
 
 summary: |
-  Introduces an AI-assisted framework for autonomous detection, diagnosis, and recovery across distributed cloud-edge environments.
+  An architecture for connecting threat detection, diagnosis, and recovery in resilient networks.
 
 tags:
   - Cyber Recovery
@@ -24,8 +27,8 @@ tags:
 featured: true
 
 links:
-  - type: preprint
-    url: https://www.researchgate.net/publication/396216006_Self-healing_AI-driven_networks_for_automated_cyber_threat_detection_and_recovery
+  - type: publication
+    url: https://gjeta.com/sites/default/files/fulltext_pdf/GJETA-2021-0169.pdf
   - type: code
     url: https://github.com/jsibitoye/ai-self-healing-networks
   - type: custom
@@ -39,4 +42,4 @@ slides: ""
 
 This work explores how telemetry, anomaly detection, root-cause analysis, and automated remediation can support cyber-resilient network operations.
 
-[Read the full text on ResearchGate](https://www.researchgate.net/publication/396216006_Self-healing_AI-driven_networks_for_automated_cyber_threat_detection_and_recovery)
+[Read the published paper](https://gjeta.com/sites/default/files/fulltext_pdf/GJETA-2021-0169.pdf)

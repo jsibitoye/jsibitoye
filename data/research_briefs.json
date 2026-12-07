@@ -1,0 +1,27 @@
+{
+  "self-healing-network": {
+    "question": "How can detection, diagnosis, and recovery work as one feedback loop?",
+    "next": "Evaluate each stage separately, including false alarms and the consequences of a wrong recovery action.",
+    "boundary": "The related implementation is a research prototype. Its diagnosis and recovery stages are simulated."
+  },
+  "zero-trust-cloud-security": {
+    "question": "How should cloud access respond when identity or workload context changes?",
+    "next": "Test policy changes against explicit access requirements and record both intended and unintended denials.",
+    "boundary": "This is an architectural proposal. The related project page describes a design study."
+  },
+  "multi-agent-ai-fintech-fraud-surveillance": {
+    "question": "How can cooperating agents make fraud investigation more traceable?",
+    "next": "Evaluate the contribution of each agent and the reliability of the evidence passed between them.",
+    "boundary": "The related classifier experiments use synthetic data; they do not validate the full multi-agent framework in a bank."
+  },
+  "ai-threat-vector-surveillance": {
+    "question": "How can signals from different environments inform a shared view of risk?",
+    "next": "Test whether combining signals improves a clearly defined task over a simpler single-source baseline.",
+    "boundary": "Presented here as a research framework, without a claim of operational deployment."
+  },
+  "privacy-preserving-pandemic-response": {
+    "question": "How can institutions collaborate on analysis while limiting exposure of personal data?",
+    "next": "Measure the trade-off between privacy protection, useful model output, and access-control reliability.",
+    "boundary": "Presented here as an architecture study, without a claim of clinical or public-health deployment."
+  }
+}

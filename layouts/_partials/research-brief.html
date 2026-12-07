@@ -1,0 +1,4 @@
+{{ $slug := path.Base (path.Dir .File.Path) }}
+{{ with index site.Data.research_briefs $slug }}
+<div class="research-brief"><section><h2>The question</h2><p>{{ .question }}</p></section><section><h2>The contribution</h2><p>{{ $.Params.abstract }}</p></section><section><h2>What I would test next</h2><p>{{ .next }}</p><p class="research-boundary">{{ .boundary }}</p></section></div>
+{{ end }}

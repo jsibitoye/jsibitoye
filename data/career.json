@@ -1,0 +1,62 @@
+{
+  "experience": [
+    {
+      "period": "Current",
+      "company": "INTECK INNOVATIONS",
+      "role": "Support Engineer II",
+      "contributions": [
+        "Troubleshoots client network systems and supports secure configuration, issue diagnosis, and technical documentation."
+      ]
+    },
+    {
+      "period": "2022–2024",
+      "company": "Southeast Missouri State University",
+      "role": "Graduate / Research Assistant",
+      "contributions": [
+        "Supported cybersecurity laboratory environments and documented technical procedures."
+      ]
+    },
+    {
+      "period": "2020–2022",
+      "company": "RGS Worldwide Limited",
+      "role": "System Integration Engineer",
+      "context": "Client work: Huawei projects",
+      "contributions": [
+        "Contributed to Huawei platform rollout validation, log analysis, and monitoring tools."
+      ]
+    },
+    {
+      "period": "2019–2020",
+      "company": "Macroware",
+      "role": "Software Engineer",
+      "contributions": [
+        "Developed desktop and web applications and troubleshot software issues."
+      ]
+    },
+    {
+      "period": "2016–2017",
+      "company": "NNPC PPMC",
+      "role": "Network Engineering Intern",
+      "contributions": [
+        "Supported end users with computer setup, software installation, remote troubleshooting, and issue documentation."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2024",
+      "qualification": "M.Sc. Cybersecurity",
+      "institution": "Southeast Missouri State University"
+    },
+    {
+      "period": "2020–2021",
+      "qualification": "Graduate study, Networking & Information Security",
+      "institution": "University of Ibadan"
+    },
+    {
+      "period": "2018",
+      "qualification": "B.Tech. (Honours), Computer Engineering",
+      "institution": "Ladoke Akintola University of Technology"
+    }
+  ]
+}

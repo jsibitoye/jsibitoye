@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="container notes-page section-page">
+  <header class="page-heading"><p class="eyebrow">From the workbench</p><h1>Engineering <span class="serif-accent">notes.</span></h1><p>{{ .Description }}</p></header>
+  <div class="notes-list">{{ range .RegularPages.ByDate.Reverse }}<article><p class="eyebrow">{{ .Date.Format "2 January 2006" }}</p><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Params.summary }}</p><a class="text-link" href="{{ .RelPermalink }}">Read note<span class="sr-only">: {{ .Title }}</span></a></article>{{ end }}</div>
+  <div class="notes-footer"><a class="text-link" href="{{ "/projects/" | relURL }}">Explore the projects</a>{{ with .OutputFormats.Get "rss" }}<a class="text-link" href="{{ .RelPermalink }}">Subscribe with RSS</a>{{ end }}</div>
+</div>
+{{ end }}

@@ -1,7 +1,10 @@
 ---
 title: High-Performance Remote Desktop Access
 date: 2024-01-01
-summary: Secure remote access design for reliable operations across distributed technical teams and support environments.
+summary: Remote-access architecture focused on responsiveness, controlled access, and technical support workflows.
+eyebrow: Systems engineering
+stage: Architecture
+weight: 50
 tags:
   - Cloud Security
   - Networking
@@ -9,8 +12,14 @@ tags:
   - Systems Integration
 ---
 
-Designed a remote-access architecture focused on performance, reliability, and controlled access for technical support workflows.
+## Context
 
-The work emphasized secure connectivity, user access boundaries, endpoint visibility, and operational documentation so support teams could reach critical systems without weakening the overall security posture.
+Support technical teams that need to investigate and operate distributed endpoints remotely.
 
-<!--more-->
+## Approach
+
+The design considers responsive interaction alongside connectivity, user access boundaries, endpoint visibility, and operational documentation.
+
+## Scope
+
+A systems architecture exploration across remote access, networking, and support operations. Performance and reliability are design goals for the work.
