@@ -1,0 +1,53 @@
+name: Hosted Research Center verification
+on:
+  push:
+    branches:
+      - 'verify/research-center-hosted-20261207'
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1da9cdb34b08d7a0c89993d2496ea216bbfe3a66
+          path: release
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: verifier
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: release/package.json
+      - name: Rebuild the exact deployed revision
+        working-directory: release
+        env:
+          SITE_URL: https://jsibitoye-portfolio.onrender.com/
+        run: |
+          pnpm install --frozen-lockfile --prod=false
+          pnpm run build
+          pnpm run check
+      - name: Verify live routes and compare assets
+        working-directory: release
+        run: node ../verifier/scripts/verify-research-hosted.mjs
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/research-test" --no-save playwright@1.64.1
+          "$RUNNER_TEMP/research-test/node_modules/.bin/playwright" install chromium --with-deps
+      - name: Run actual hosted browser interactions
+        working-directory: release
+        run: |
+          RESEARCH_PLAYWRIGHT="$RUNNER_TEMP/research-test/node_modules/playwright" node ../verifier/scripts/research-hosted-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-research-center-screenshots
+          path: release/research-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

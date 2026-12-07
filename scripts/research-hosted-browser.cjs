@@ -1,0 +1,68 @@
+const { chromium } = require(process.env.RESEARCH_PLAYWRIGHT || "playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+(async()=>{
+const browser=await chromium.launch({headless:true});
+try{
+const page=await browser.newPage({viewport:{width:1440,height:960},colorScheme:"dark",reducedMotion:"reduce",acceptDownloads:true});
+const errors=[];page.on("pageerror",e=>errors.push(e.message));
+const root=process.env.RESEARCH_WEB_ROOT||"public";
+assert.equal((await page.goto("https://jsibitoye-portfolio.onrender.com/research/")).status(),200);
+await page.locator("#task-list input").first().waitFor();
+assert.equal(await page.locator(".paper").count(),11);
+assert.equal(await page.locator(".paper:visible").count(),5);
+await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),11);await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),5);
+assert.equal(await page.locator("#task-list input").count(),6);
+await fs.mkdir("research-screenshots",{recursive:true});
+for(const theme of ["dark","light"]){
+ if(await page.locator("html").getAttribute("data-theme")!==theme)await page.locator("#theme").click();
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:960});
+  await page.evaluate(()=>window.scrollTo(0,0));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),"horizontal overflow: "+theme+" "+width);
+  if(width<=760){assert.equal(await page.locator(".hero h1 em").evaluate(el=>getComputedStyle(el).display),"block");}
+  assert.ok(await page.locator("h1").isVisible());
+  if(width===390||width===1440)await page.screenshot({path:"research-screenshots/"+theme+"-"+width+".png",fullPage:true});
+  console.log("Layout passes",theme,width);
+ }
+}
+await page.locator("[data-filter=finance]").click();
+assert.equal(await page.locator(".paper:visible").count(),1);
+await page.locator("[data-filter=all]").click();
+await page.locator("#pub-search").fill("Smart Grid");
+assert.equal(await page.locator(".paper:visible").count(),1);
+await page.locator("#pub-search").fill("");
+await page.locator("[data-depth=\"Research reproduction\"]").click();assert.equal(await page.locator("#depth").inputValue(),"Research reproduction");
+await page.locator("#fraud [data-project]").click();
+assert.equal(await page.locator("#subject").inputValue(),"Fraud Intelligence Lab");
+await page.locator("#task-list input").first().check();
+assert.match(await page.locator("#task-progress").innerText(),/1 of 6/);
+await page.locator(".review-fields").last().locator("summary").click();
+await page.locator("textarea[name=conclusion]").fill("Independent test record: limitations remain.");
+const promise=page.waitForEvent("download");
+await page.locator("#json-export").click();
+const d=await promise;const record=JSON.parse(await fs.readFile(await d.path(),"utf8"));
+assert.equal(record.values.subject,"Fraud Intelligence Lab");assert.deepEqual(record.checklists["Fraud Intelligence Lab"],[0]);assert.match(record.values.conclusion,/limitations remain/);
+const popupPromise=page.waitForEvent("popup");await page.locator("#print-review").click();const printPage=await popupPromise;await printPage.locator("pre").waitFor();assert.match(await printPage.locator("pre").innerText(),/Independent test record/);await printPage.close();
+const mdPromise=page.waitForEvent("download");await page.locator("#export").click();const md=await mdPromise;assert.match(await fs.readFile(await md.path(),"utf8"),/Independent test record/);
+await page.locator("#subject").selectOption("Both systems");assert.equal(await page.locator("#task-list input").count(),12);
+page.on("dialog",d=>d.accept());
+await page.locator("#import").setInputFiles({name:"review.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(record))});
+await page.locator("#form-status").filter({hasText:"Saved review loaded"}).waitFor();
+assert.equal(await page.locator("#subject").inputValue(),"Fraud Intelligence Lab");assert.match(await page.locator("#task-progress").innerText(),/1 of 6/);
+await page.locator("#import").setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from('{"schema":"bad"}')});
+await page.locator("#form-status").filter({hasText:"Could not load review"}).waitFor();
+assert.equal(await page.locator("#subject").inputValue(),"Fraud Intelligence Lab");
+await page.locator(".paper [data-paper]").first().click();assert.equal(await page.locator("#subject").inputValue(),"Scholarly publication");assert.ok(await page.locator("#paper-name").inputValue());
+await page.locator("#clear").click();assert.equal(await page.locator("#subject").inputValue(),"Trail / Daybreak");assert.equal(await page.locator("textarea[name=conclusion]").inputValue(),"");
+assert.equal((await page.goto("https://jsibitoye-portfolio.onrender.com/research/")).status(),200);
+await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+assert.ok((await page.locator("link[rel=canonical]").getAttribute("href")).startsWith("https://jsibitoye-portfolio.onrender.com/research/"));
+assert.ok(await page.locator("a[href=\"../publications/\"]").count()>0);
+console.log("Hosted canonical and publication navigation verified.");
+assert.deepEqual(errors,[]);
+console.log("PASS: responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
