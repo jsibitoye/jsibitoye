@@ -56,6 +56,7 @@
     if(link.dataset.paper)form.elements.paper.value=link.dataset.paper;
     renderTasks();
   }));
+  document.querySelectorAll("[data-depth]").forEach(link=>link.addEventListener("click",()=>{form.elements.depth.value=link.dataset.depth;}));
   const status = message => {$("form-status").textContent=message};
   function record(){
     const values={};
@@ -81,6 +82,20 @@
   }
   $("export").addEventListener("click",()=>download(asMarkdown(record()),"text/markdown;charset=utf-8","independent-research-review.md"));
   $("json-export").addEventListener("click",()=>download(JSON.stringify(record(),null,2),"application/json","independent-research-review.json"));
+  $("print-review").addEventListener("click",()=>{
+    const content=asMarkdown(record());
+    const win=window.open("","_blank");
+    if(!win){status("Allow the print window or use the Markdown download.");return;}
+    win.opener=null;
+    const doc=win.document;doc.title="Independent research evaluation — reviewer draft";
+    const charset=doc.createElement("meta");charset.setAttribute("charset","utf-8");doc.head.append(charset);
+    const style=doc.createElement("style");style.textContent="body{max-width:760px;margin:40px auto;padding:24px;color:#172a32;font:15px/1.6 system-ui,sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h1{font-size:24px}button{padding:10px 16px;font:inherit} @media print{body{margin:0;padding:0}button{display:none}}";doc.head.append(style);
+    const title=doc.createElement("h1");title.textContent="Independent evaluation record";
+    const note=doc.createElement("p");note.textContent="Reviewer-prepared draft · Print or save as PDF using your browser.";
+    const button=doc.createElement("button");button.textContent="Print / Save as PDF";button.addEventListener("click",()=>win.print());
+    const pre=doc.createElement("pre");pre.textContent=content;doc.body.append(title,note,button,pre);
+    status("Print-friendly review opened. No information has been sent.");
+  });
   $("clear").addEventListener("click",()=>{if(!window.confirm("Clear your unsaved evaluation notes from this page?"))return;form.reset();state.clear();renderTasks();status("Notebook cleared.");});
   $("import").addEventListener("change",async e=>{
     const file=e.target.files[0];if(!file)return;
@@ -105,17 +120,20 @@
     const body="Hello Joshua,\n\nI am interested in independently evaluating "+subject+".\n\n"+(note||"Please let me know how to access the relevant materials or reviewer environment.")+"\n\nThank you.";
     window.location.href="mailto:jsibitoye@outlook.com?subject="+encodeURIComponent("Independent research evaluation — "+subject)+"&body="+encodeURIComponent(body);
   });
-  let filter="all";
+  let filter="all",showAll=false;
   function filterPapers(){
     const q=$("pub-search").value.trim().toLowerCase();let count=0;
-    document.querySelectorAll(".paper").forEach(p=>{p.hidden=!(filter==="all"||p.dataset.topic===filter)||!p.textContent.toLowerCase().includes(q);if(!p.hidden)count++});
-    $("publication-status").textContent=count?count+" selected "+(count===1?"work":"works")+" shown. Visit the full profile for other publications.":"No selected works match. Try another search or open the ResearchGate profile.";
+    const constrained=filter!=="all"||q.length>0;let matched=0;
+    document.querySelectorAll(".paper").forEach(p=>{const matches=(filter==="all"||p.dataset.topic===filter)&&p.textContent.toLowerCase().includes(q);if(matches)matched++;p.hidden=!matches||(!constrained&&!showAll&&matched>5);if(!p.hidden)count++});
+    const more=$("show-papers");more.hidden=constrained||matched<=5;more.textContent=showAll?"Show fewer publications":"Show all "+matched+" publications";more.setAttribute("aria-expanded",String(showAll));
+    $("publication-status").textContent=count?count+" of "+matched+" matching "+(matched===1?"work":"works")+" shown. Visit the full profile for other publications.":"No selected works match. Try another search or open the ResearchGate profile.";
   }
+  $("show-papers").addEventListener("click",()=>{showAll=!showAll;filterPapers()});
   $("pub-search").addEventListener("input",filterPapers);
   document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));filterPapers()}));
   const theme=$("theme");
   function setTheme(mode){document.documentElement.dataset.theme=mode;theme.setAttribute("aria-label","Switch to "+(mode==="dark"?"light":"dark")+" theme")}
   setTheme(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
   theme.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-  renderTasks();
+  renderTasks();filterPapers();
 })();
