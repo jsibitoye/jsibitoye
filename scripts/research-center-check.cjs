@@ -22,6 +22,8 @@ for(const theme of ["dark","light"]){
   await page.setViewportSize({width,height:960});
   await page.evaluate(()=>window.scrollTo(0,0));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),"horizontal overflow: "+theme+" "+width);
+  if(width<=760){assert.equal(await page.locator(".hero h1 em").evaluate(el=>getComputedStyle(el).display),"block");}
+  assert.ok(await page.locator("h1").isVisible());
   if(width===390||width===1440)await page.screenshot({path:"research-screenshots/"+theme+"-"+width+".png",fullPage:true});
   console.log("Layout passes",theme,width);
  }

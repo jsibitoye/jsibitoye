@@ -60,5 +60,6 @@ jobs:
             static/research/
             scripts/research-center-check.cjs
             docs/research-center.md
+            .github/workflows/research-center-check.yml
             public/research/
           retention-days: 7

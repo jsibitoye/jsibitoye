@@ -18,3 +18,6 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6f2;--surface:#fff;--surface2
 @media(max-width:700px){.hero-art svg{max-height:238px}.hero{padding-top:36px}.hero .meta{margin-top:16px;gap:5px 10px}.hero-copy>.muted{font-size:15px}.hero .lead{font-size:19px}.paths article>span:nth-of-type(2),.paths article>.text-link{grid-column:2}.paths article>.text-link{margin:0}.workspace{scroll-margin-top:14px}.library-bottom{gap:12px}.library-bottom .button{width:100%}.project-body .resource-row{gap:3px 13px}.project-body .resource-row a{font-size:13px}.project-body>.scope-caption{min-height:0}.project-body .actions{margin-top:0}.export-panel .button{width:100%}}
 
 .monogram{font-family:Manrope,ui-sans-serif,sans-serif;font-size:23px;font-weight:750;letter-spacing:-.12em;padding-right:6px}.monogram span{right:6px;bottom:8px;font-family:Manrope,sans-serif;font-size:21px}.hero h1 em{font-family:'Instrument Serif',Georgia,serif;letter-spacing:-.02em}
+
+/* Keep the headline words distinct after Hugo minification on narrow screens. */
+@media(max-width:760px){.hero h1 em{display:block;margin-top:.03em}.hero h1 .desktop-break{display:none}}
