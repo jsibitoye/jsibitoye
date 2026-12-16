@@ -21,15 +21,17 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 [Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [18 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
-## Tools I built
+## Try my projects
 
-**[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/)** · Verifies account events in Splunk. I tested a relay outage and confirmed delivery after restart.
+**[Fraud Intelligence Lab](https://github.com/jsibitoye/cc_fraud_detection)** · With 209 reviews, CatBoost found **42 of 52** fraud labels in a historical sample. [Raise the budget to 422](https://fraud-intelligence-lab.onrender.com/#compare) and see which model catches up.
 
-**[Fraud Intelligence Lab](https://fraud-intelligence-lab.onrender.com/)** · With a budget of 209 reviews, CatBoost flagged **42 of 52** fraud cases in a [historical test](https://github.com/jsibitoye/cc_fraud_detection/blob/main/reports/independent_ulb_2026_12_05/evaluation.md).
+**[Continuity Checkpoint CLI](https://github.com/jsibitoye/continuity-checkpoint-cli)** · Both snapshots restored the files and permissions. Only one met the latest requirement. [Compare the recoveries](https://jsibitoye-portfolio.onrender.com/projects/continuity-checkpoint-cli/#continuity-replay) or [run the Linux demo](https://github.com/jsibitoye/continuity-checkpoint-cli#try-a-recovery-without-installing).
 
-**[Evidence Handoff](https://evidence-handoff.onrender.com/)** · Six browser tools for checking files, comparing invoices, spotting suspicious messages and inspecting links or QR codes before opening them.
+**[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/)** · I interrupted a relay and verified that account events reached Splunk after restart.
 
-[All projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md) &nbsp; · &nbsp; [Continuity Checkpoint CLI](https://github.com/jsibitoye/continuity-checkpoint-cli)
+**[Evidence Handoff](https://evidence-handoff.onrender.com/)** · Check files, compare invoices and inspect suspicious links or QR codes before opening them.
+
+[All projects and case studies](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md)
 
 ## Research and internet policy
 
