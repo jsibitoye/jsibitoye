@@ -2,15 +2,15 @@
 
 # Engineering and research
 
-[Security tools](#security-tools) · [Fraud research](#fraud-research) · [Applications](#applications) · [Papers](#papers) · [Public service](#public-service) · [Background](#background)
+[Security tools](#security-tools) · [Fraud research](#fraud-research) · [Applications](#applications) · [Papers](#papers) · [Public service](#public-service) · [Background](#background) · [Certifications](#certifications)
 
 ## Security tools
 
 **[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/) · Account investigations**  
 I built an event collector and a separate check that searches Splunk for the full event. In a supervised pilot, I traced 20 synthetic operations through the system. I also stopped the relay and verified that a queued event reached Splunk after restart. [Evaluation guide](https://jsibitoye-portfolio.onrender.com/research/trail-evaluation-guide.md) · [Design note](https://jsibitoye-portfolio.onrender.com/notes/delivery-is-not-confirmation/)
 
-**[Evidence Handoff](https://evidence-handoff.onrender.com/) · File integrity**  
-I built a browser tool that compares files with a separate SHA-256 manifest. Try the sample files to see how the tool distinguishes altered and missing evidence. The checks run locally in your browser.
+**[Evidence Handoff](https://evidence-handoff.onrender.com/) · Everyday security and file integrity**  
+I built six browser tools to inspect a file, compare two copies, check a message, inspect a link or QR code, look up an IP address and verify evidence packages. Try the sample invoices to see what changed. Advanced verification supports SHA-256 manifests and BagIt packages.
 
 **[Continuity Checkpoint CLI](https://github.com/jsibitoye/continuity-checkpoint-cli) · Recovery**  
 This Linux utility preserves files, permissions and the decisions that explain them. I recovered two versions of a Python scheduler on a separate runner and checked that each retained its original behavior. [Pilot report](https://github.com/jsibitoye/continuity-checkpoint-cli/blob/main/docs/PILOT_REPORT.md) · [Recovery walkthrough](https://jsibitoye-portfolio.onrender.com/projects/continuity-checkpoint-cli/#continuity-replay)
@@ -95,9 +95,15 @@ I gave a [GARI keynote](https://gariwenjibra.org/global-association-for-research
 
 I began in network support at NNPC PPMC and software development at Macroware. At RGS Worldwide I worked on Huawei platform rollouts, monitoring and log analysis. I later supported cybersecurity labs at Southeast Missouri State University and client networks at INTECK Innovations.
 
-- **Education** · M.S. in Cybersecurity at Southeast Missouri State University, graduate study in Networking and Information Security at the University of Ibadan and a B.Tech. from Ladoke Akintola University of Technology.
-- **Cloud and identity** · AWS Certified DevOps Engineer – Professional, AWS Certified Solutions Architect – Associate and Microsoft Identity and Access Administrator Associate.
-- **Security** · CompTIA Security+ and EC-Council Digital Forensics Essentials.
+**Education** · M.S. in Cybersecurity at Southeast Missouri State University, graduate study in Networking and Information Security at the University of Ibadan and a B.Tech. from Ladoke Akintola University of Technology.
+
+### Certifications
+
+- [AWS Certified DevOps Engineer – Professional](https://www.credly.com/badges/09df11d0-fec2-46ad-be31-797fd8b5ccaf)
+- [AWS Certified Solutions Architect – Associate](https://www.credly.com/badges/467b2669-b096-4073-ac99-c4a13462bba7)
+- [Microsoft Certified Identity and Access Administrator Associate](https://jsibitoye-portfolio.onrender.com/credentials/#microsoft-identity-access-associate)
+- [CompTIA Security+](https://www.credly.com/badges/4a0c19bd-5765-4d8b-a73c-dae68d91436c)
+- [EC-Council Digital Forensics Essentials](https://jsibitoye-portfolio.onrender.com/credentials/#digital-forensics-essentials)
 
 [Experience](https://jsibitoye-portfolio.onrender.com/experience/) · [Credential records](https://jsibitoye-portfolio.onrender.com/credentials/) · [Technical notes](https://jsibitoye-portfolio.onrender.com/notes/) · [Get in touch](https://jsibitoye-portfolio.onrender.com/#contact)
 

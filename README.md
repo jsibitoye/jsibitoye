@@ -15,9 +15,9 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
-**CISA** · The CSAF team credited me in [two merged fixes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#cisa) for missing CVSS scores and sector names containing commas.
+**CISA and CERT/CC** · CISA credited me in [two CSAF fixes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#cisa). CERT/CC merged my [timestamp validation](https://github.com/CERTCC/SSVC/pull/1285) and [Python packaging](https://github.com/CERTCC/SSVC/pull/1290) fixes.
 
-**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I also have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer approved my Component Detection change.
+**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I also have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
 [Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [18 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
@@ -27,7 +27,7 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **[Fraud Intelligence Lab](https://fraud-intelligence-lab.onrender.com/)** · With a budget of 209 reviews, CatBoost flagged **42 of 52** fraud cases in a [historical test](https://github.com/jsibitoye/cc_fraud_detection/blob/main/reports/independent_ulb_2026_12_05/evaluation.md).
 
-**[Evidence Handoff](https://evidence-handoff.onrender.com/)** · Checks file integrity in your browser. Try the samples to identify altered or missing files.
+**[Evidence Handoff](https://evidence-handoff.onrender.com/)** · Six browser tools for checking files, comparing invoices, spotting suspicious messages and inspecting links or QR codes before opening them.
 
 [All projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md) &nbsp; · &nbsp; [Continuity Checkpoint CLI](https://github.com/jsibitoye/continuity-checkpoint-cli)
 
@@ -35,7 +35,19 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **ICANN85 Fellow** · [ICANN’s DNS root key report](https://itp.cdn.icann.org/en/files/domain-name-system-dns-engineering/summary-report-proposed-root-ksk-algorithm-rollover-04-05-2026-en.pdf#page=9) cites my recommendation to monitor validation failures and fallback behavior during the transition between signing algorithms.
 
-[11 papers and preprints](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#papers) · [6 ICANN consultations](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#internet-governance) · [Credentials](https://jsibitoye-portfolio.onrender.com/credentials/)
+[11 papers and preprints](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#papers) · [6 ICANN consultations](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#internet-governance)
+
+## Professional certifications
+
+<p align="center">
+  <a href="https://www.credly.com/badges/09df11d0-fec2-46ad-be31-797fd8b5ccaf"><img src="./profile/credentials/aws-devops-professional.png" width="68" alt="AWS Certified DevOps Engineer – Professional" title="AWS Certified DevOps Engineer – Professional on Credly" /></a>
+  <a href="https://www.credly.com/badges/467b2669-b096-4073-ac99-c4a13462bba7"><img src="./profile/credentials/aws-solutions-architect-associate.png" width="68" alt="AWS Certified Solutions Architect – Associate" title="AWS Certified Solutions Architect – Associate on Credly" /></a>
+  <a href="https://www.credly.com/badges/4a0c19bd-5765-4d8b-a73c-dae68d91436c"><img src="./profile/credentials/comptia-security-plus.png" width="68" alt="CompTIA Security+" title="CompTIA Security+ on Credly" /></a>
+</p>
+
+<p align="center">
+  <a href="https://www.credly.com/users/jsibitoye">Credly profile</a> · <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#certifications">All 5 certifications</a>
+</p>
 
 ---
 

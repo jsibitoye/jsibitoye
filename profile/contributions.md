@@ -34,6 +34,10 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing source package](https://github.com/CERTCC/SSVC/issues/1288), corrected the upload path and made the build fail if the package is missing.
 - **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter recognizes v2 onion service names with a wildcard or subdomain.
 
+### Open follow-up
+
+**[CERT/CC SSVC #1292](https://github.com/CERTCC/SSVC/pull/1292)** · Two builds six commits apart produced different packages with identical version numbers. I changed the build to preserve version information from Git history. A [reviewer approved the change](https://github.com/CERTCC/SSVC/pull/1292#pullrequestreview-6356968389).
+
 ## CISA
 
 The Common Security Advisory Framework team credited my contributions in two fixes they merged.
@@ -43,7 +47,7 @@ The Common Security Advisory Framework team credited my contributions in two fix
 
 ## Microsoft
 
-I authored **seven open pull requests across five Microsoft projects**. A reviewer [approved the Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+I authored **seven open pull requests across five Microsoft projects**. The Component Detection change has [an approving review](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
 - **[Component Detection #1915](https://github.com/microsoft/component-detection/pull/1915)** · Trace packages in nested vcpkg installations to the correct source manifest.
 - **[DevSkim #802](https://github.com/microsoft/DevSkim/pull/802)** · Distinguish .NET 11 from the obsolete .NET Framework 1.1.
