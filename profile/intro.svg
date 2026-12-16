@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="title">
+<title id="title">Josh Ibitoye — Cloud security and applied AI</title>
+<defs>
+  <clipPath id="frame"><rect width="960" height="200" rx="15"/></clipPath>
+  <linearGradient id="bg" x2="1" y2=".14"><stop stop-color="#0a2329"/><stop offset=".42" stop-color="#0a3034"/><stop offset="1" stop-color="#092737"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#119b91" stop-opacity=".54"/><stop offset="1" stop-color="#067874" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glass" x2=".9" y2=".3"><stop stop-color="#177e77"/><stop offset=".4" stop-color="#0e494f"/><stop offset="1" stop-color="#146578"/></linearGradient>
+  <linearGradient id="edge" x2=".95" y2=".4"><stop stop-color="#cdffa4"/><stop offset=".6" stop-color="#5ac8ad"/><stop offset="1" stop-color="#57bfde"/></linearGradient>
+  <linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#d8ff98" stop-opacity=".45"/><stop offset=".74" stop-color="#6df5d0" stop-opacity=".03"/><stop offset="1" stop-color="#9afcd3" stop-opacity=".28"/></linearGradient>
+  <pattern id="net" width="60" height="32" patternUnits="userSpaceOnUse"><path d="M0 0L60 32M0 32L60 0" stroke="#70dccb" stroke-width=".6" opacity=".22"/><circle cx="30" cy="16" r="1.2" fill="#77d9c1" opacity=".48"/></pattern>
+  <linearGradient id="fade"><stop offset="0.44" stop-color="white" stop-opacity="0"/><stop offset="0.72" stop-color="white"/></linearGradient>
+  <mask id="field"><rect width="960" height="200" fill="url(#fade)"/></mask>
+  <path id="tile" d="M-89 -5L-10 -47Q0 -52 10 -47L89 -5Q98 0 89 5L10 47Q0 52 -10 47L-89 5Q-98 0 -89 -5Z"/>
+  <g id="point"><circle r="7" fill="#bcffb9" opacity=".16"/><circle r="3" fill="#d4ffac"/></g>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="960" height="200" fill="url(#bg)"/>
+<g mask="url(#field)">
+<g transform="translate(752 101) scale(1)">
+<ellipse rx="302" ry="189" fill="url(#haze)"/>
+<rect x="-450" y="-176" width="820" height="352" fill="url(#net)"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+<path stroke="#7bd8b0" opacity=".74" d="M-340 80L-210 10H-164L-114 -17L-251 -90H-315M-450 40L-295 -43H-232L-196 -62L-285 -110M-60 30L-231 121"/>
+<path stroke="#69d6da" opacity=".75" d="M-360 140L-181 44H-137L-79 13M0 -23L158 -107M60 46L195 118M118 16L260 -60M67 0L164 52H212L320 -6"/>
+<path stroke="#caf599" opacity=".76" d="M0 0L-169 -90H-211L-275 -124M42 22L109 58L204 58L268 93M80 -19L170 -67H230L293 -101"/>
+<path d="M0 -88V100M-166 1L0 -88L166 1L0 90Z" stroke="#a1efd4" stroke-dasharray="2 5" opacity=".65"/>
+</g>
+<g>
+<use href="#point" x="-210" y="10"/>
+<use href="#point" x="-137" y="44"/>
+<use href="#point" x="-196" y="-62"/>
+<use href="#point" x="170" y="-67"/>
+<use href="#point" x="164" y="52"/>
+<use href="#point" x="144" y="2"/>
+<use href="#point" x="-169" y="-90"/>
+<use href="#point" x="-114" y="-17"/>
+<use href="#point" x="109" y="58"/>
+<use href="#point" x="-94" y="48"/>
+</g>
+<g transform="translate(0 32)">
+<use href="#tile" y="7" fill="#08252b" stroke="#55d9c3" stroke-opacity=".6"/>
+<path d="M-93 0V7L-10 51Q0 56 10 51L93 7V0" fill="url(#glass)"/>
+<use href="#tile" fill="url(#glass)" fill-opacity=".93" stroke="url(#edge)" stroke-width="1.45"/>
+<use href="#tile" fill="url(#shine)" opacity="0.38"/>
+<use href="#tile" transform="scale(.89)" fill="none" stroke="#afffe0" stroke-width=".85" stroke-opacity=".6" stroke-dasharray="3 4"/>
+<path d="M-72 17L-64 21M-59 24L-50 29M-45 32L-38 36" stroke="#daffab" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+<g transform="translate(0 0)">
+<use href="#tile" y="7" fill="#08252b" stroke="#55d9c3" stroke-opacity=".6"/>
+<path d="M-93 0V7L-10 51Q0 56 10 51L93 7V0" fill="url(#glass)"/>
+<use href="#tile" fill="url(#glass)" fill-opacity=".93" stroke="url(#edge)" stroke-width="1.45"/>
+<use href="#tile" fill="url(#shine)" opacity="0.38"/>
+<use href="#tile" transform="scale(.89)" fill="none" stroke="#afffe0" stroke-width=".85" stroke-opacity=".6" stroke-dasharray="3 4"/>
+<path d="M-72 17L-64 21M-59 24L-50 29M-45 32L-38 36" stroke="#daffab" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+<g transform="translate(0 -32)">
+<use href="#tile" y="7" fill="#08252b" stroke="#55d9c3" stroke-opacity=".6"/>
+<path d="M-93 0V7L-10 51Q0 56 10 51L93 7V0" fill="url(#glass)"/>
+<use href="#tile" fill="url(#glass)" fill-opacity=".93" stroke="url(#edge)" stroke-width="1.45"/>
+<use href="#tile" fill="url(#shine)" opacity="1"/>
+<use href="#tile" transform="scale(.89)" fill="none" stroke="#afffe0" stroke-width=".85" stroke-opacity=".6" stroke-dasharray="3 4"/>
+<path d="M-72 17L-64 21M-59 24L-50 29M-45 32L-38 36" stroke="#daffab" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+<g transform="translate(0 -32)">
+<g transform="scale(1 .535)" fill="none" stroke="#e3ffbe">
+<circle r="46" stroke-dasharray="1.2 4" stroke-width="2"/>
+<circle r="38" stroke-width="1.8" opacity=".8"/>
+<circle r="30" stroke-width="2.6" stroke-dasharray="56 7" transform="rotate(-25)"/>
+<circle r="21" fill="#b2ffb4" fill-opacity=".24" stroke-width="1.5"/>
+<circle r="10" fill="#daff9a"/>
+</g>
+<use href="#point" x="-38"/><use href="#point" x="32" y="-11"/>
+<path d="M0 0V-33" stroke="#edffbd" stroke-width="1.6"/>
+<circle cy="-33" r="12" fill="#d6ffa8" opacity=".13"/>
+<circle cy="-33" r="5" fill="#dfff99"/>
+</g></g></g>
+<g font-family="Inter, Arial, 'Helvetica Neue', sans-serif">
+<text x="44" y="106" font-weight="700" font-size="68" letter-spacing="-3" fill="#f7faf2">Josh Ibitoye<tspan fill="#d4f690">.</tspan></text>
+<text x="46" y="150" font-size="25" font-weight="400" letter-spacing="-.4" fill="#c6e9dd">Cloud security &amp; applied AI</text>
+</g></g>
+</svg>

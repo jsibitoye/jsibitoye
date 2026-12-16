@@ -1,68 +1,44 @@
-# Josh Ibitoye
+<picture>
+  <source media="(max-width: 600px)" srcset="./profile/intro-compact.svg" />
+  <img src="./profile/intro.svg" width="100%" alt="Josh Ibitoye — Cloud security and applied AI" />
+</picture>
 
-Cloud Security Engineer | DevSecOps | AI Systems | Cybersecurity Researcher
+**[Portfolio](https://jsibitoye-portfolio.onrender.com/)** &nbsp;·&nbsp; **[Projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md)** &nbsp;·&nbsp; **[Open source](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/jsibitoye/)**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-jsibitoye.com-0A66C2?style=for-the-badge)](https://jsibitoye.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-jsibitoye-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/jsibitoye)
-[![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Publications-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?hl=en&user=1iou2DEAAAAJ)
-[![ResearchGate](https://img.shields.io/badge/ResearchGate-Joshua%20Ibitoye-00CCBB?style=for-the-badge&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Joshua-Ibitoye-2)
+I build tools for investigating account abuse and verifying digital evidence. My research asks which payments a fraud analyst should review first.
 
-I build secure, reliable systems at the intersection of cloud architecture, cybersecurity, DevSecOps, and applied AI. My work focuses on infrastructure that is harder to break, easier to observe, and capable of recovering faster when things go wrong.
+## Selected projects
 
-I am especially interested in AI-assisted threat detection, self-healing networks, digital forensics, zero-trust cloud systems, and secure automation for real operational environments.
+**[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/)**  
+Traces account activity from the original application log to a matching event in Splunk and a human review.
 
-## What I Work On
+**[Fraud Intelligence Lab](https://fraud-intelligence-lab.onrender.com/)**  
+In a [historical benchmark](https://github.com/jsibitoye/cc_fraud_detection/blob/main/reports/independent_ulb_2026_12_05/evaluation.md), CatBoost flagged **42 of 52** fraud cases and logistic regression flagged 40, with 209 reviews each.
 
-- Secure AWS foundations with IAM boundaries, network segmentation, logging, and repeatable deployment patterns.
-- DevSecOps pipelines that combine CI/CD, infrastructure as code, container delivery, and security controls.
-- AI-assisted security systems for fraud detection, threat modeling, incident response, and cyber recovery.
-- Applied cybersecurity research across cloud security, FinTech surveillance, digital forensics, and critical infrastructure.
-- Technical consulting through iTechSVC, with a focus on secure systems integration and operational reliability.
+**[Evidence Handoff](https://evidence-handoff.onrender.com/)**  
+Checks files against a SHA-256 manifest in your browser. Try the intact and altered samples.
 
-## Featured Projects
+**[Continuity Checkpoint CLI](https://github.com/jsibitoye/continuity-checkpoint-cli)**  
+Restores files, permissions and the decisions behind a change. I [tested recovery](https://github.com/jsibitoye/continuity-checkpoint-cli/blob/main/docs/PILOT_REPORT.md) on a separate Linux runner.
 
-| Project | Focus |
-| --- | --- |
-| [Self-Healing Network Prototype](https://jsibitoye.com/projects/self-healing-network-prototype/) | AI-assisted detection, root-cause analysis, and automated recovery for resilient networks. |
-| [AI Credit Card Fraud Detection](https://jsibitoye.com/projects/credit-card-fraud-detection/) | Machine-learning pipeline for fraud detection in imbalanced financial datasets. |
-| [Zero-Trust Policy Automation](https://jsibitoye.com/projects/zero-trust-policy-automation/) | Adaptive access control, policy orchestration, and cloud workload containment. |
-| [Cloud Security Landing Zone](https://jsibitoye.com/projects/cloud-security-landing-zone/) | Secure AWS foundation with CI/CD, identity guardrails, and infrastructure automation. |
+[More projects and case studies →](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md)
 
-## Research
+## Open-source contributions
 
-- Multi-agent AI systems for transparent and compliant fraud surveillance in cross-border FinTech operations.
-- AI-enhanced threat-vector modeling across cyber, land, air, and maritime domains.
-- Zero-trust cloud security architectures with AI-orchestrated policy enforcement.
-- Self-healing AI-driven networks for automated cyber threat detection and recovery.
-- Privacy-preserving pandemic response systems using federated learning and zero-trust architecture.
+- **[pySigma](https://github.com/SigmaHQ/pySigma/pull/686)** · Fixed a case where an earlier login hid a later failed attempt followed by a success.
+- **[Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee)** · Co-authored a fix so running processes no longer show a fictitious end date.
+- **[PyMISP](https://github.com/MISP/PyMISP/pull/1529)** · Fixed email delivery for CSV reports containing names with accented characters.
 
-## Technical Toolbox
+[Full contribution record →](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp;·&nbsp; [All merged pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)
 
-**Cloud and DevOps:** AWS, Terraform, Docker, Kubernetes, CodePipeline, CodeBuild, CI/CD, Linux, Windows Server  
-**Security:** Zero Trust, IAM, SIEM, IDS/IPS, digital forensics, incident response, threat intelligence, secure networking  
-**AI and Data:** Python, PyTorch, TensorFlow, XGBoost, scikit-learn, SageMaker, anomaly detection, generative AI  
-**Software:** Go, Java, TypeScript, JavaScript, FastAPI, REST APIs, GitHub Actions, Hugo
+## Research and service
 
-## Current Focus
+I study [self-healing networks](https://gjeta.com/content/self-healing-ai-driven-networks-automated-cyber-threat-detection-and-recovery) and [fraud detection across payment systems](https://jsibitoye-portfolio.onrender.com/publications/multi-agent-ai-fintech-fraud-surveillance/). As an [ICANN85 Fellow](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=30), I focused on DNS security. I later [proposed a time limit for enforcing emergency credential revocations](https://www.icann.org/en/public-comment/proceeding/system-for-standardized-accessdisclosure-ssad-supplemental-recommendations-10-11-2026/submissions/ibitoye-joshua-seyi-02-12-2026).
 
-- Building practical AI systems that help security teams detect, explain, and recover from attacks faster.
-- Designing secure cloud environments for real workloads rather than slide-deck architecture.
-- Translating cybersecurity research into tools, prototypes, and deployable engineering patterns.
+[Publications](https://jsibitoye-portfolio.onrender.com/research/#publications) &nbsp;·&nbsp; [Experience](https://jsibitoye-portfolio.onrender.com/experience/) &nbsp;·&nbsp; [Certifications](https://jsibitoye-portfolio.onrender.com/credentials/) &nbsp;·&nbsp; [Contact](https://jsibitoye-portfolio.onrender.com/#contact)
 
-## About This Repository
-
-This `jsibitoye` repository powers my GitHub profile README and my personal website at [jsibitoye.com](https://jsibitoye.com). The site is built with Hugo Blox, Hugo Modules, pnpm, Pagefind, and Netlify continuous deployment.
-
-For site development:
-
-```bash
-pnpm install
-pnpm dev
-```
-
-For production checks:
-
-```bash
-pnpm build
-pnpm run search:index
-```
+<!--
+This repository also contains the Hugo portfolio.
+Local development: pnpm install, then pnpm dev
+Production checks: pnpm build, then pnpm run search:index
+-->
