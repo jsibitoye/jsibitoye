@@ -42,3 +42,14 @@ The Microsoft section contains seven authored submissions across five projects p
 ## Selection and privacy
 
 The audit covered GitHub repository and pull-request history, reviews on others' code, Drive engineering and professional records, and relevant email correspondence. Older coursework, empty or duplicate repositories, generic invitations and unacknowledged private proposals do not displace the strongest demonstrated work. Public descriptions use short outcomes and direct source links. Private supporting records and the résumé stay outside the build.
+
+## Subsequent application updates
+
+A fresh check after the earlier portfolio release found two substantial merges in the applications I build. Both application deployments were independently verified before updating their public case studies:
+
+- **Trail:** the deployed investigation workspace adds evidence-linked guidance, verified source-fact exports and checks on search attempts and review-history continuity.
+- **Evidence Handoff:** the [public toolkit](https://evidence-handoff.onrender.com/) now presents six on-device workflows for files, messages, links, QR codes, IP addresses and advanced evidence verification. The current public page was checked against its deployed revision.
+
+These updates appear as two compact application rows on Contributions and in the existing case studies. They do not increase the ten-change external-security contribution count. The public authored-merge search still returned 26, and direct checks of the seven Microsoft code submissions and SARIF-Tools review still found open pull requests. Private application repository and deployment records remain outside this public audit.
+
+The existing rendered-portfolio browser workflow now covers changes to all content, data, styles, assets and build inputs, so future contribution-only edits also receive the mobile/navigation checks before release.

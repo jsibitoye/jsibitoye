@@ -10,6 +10,7 @@
     <a href="#microsoft">Microsoft work</a>
     <a href="#reviews">Technical reviews</a>
     <a href="#maintainer">Maintainer credits</a>
+    <a href="#applications">Applications I build</a>
     <a href="#policy">Internet governance</a>
   </nav>
   <section class="contribution-stories" id="merged" aria-label="Merged code">
@@ -57,7 +58,15 @@
     <p>My reports led to fixes for missing CVSSv3 scores and valid sector names containing commas. A merged change also incorporated part of my proposed validation fix.</p>
     <div class="evidence-links"><a href="https://github.com/cisagov/CSAF/pull/541" target="_blank" rel="noopener noreferrer">Patch incorporated<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/cisagov/CSAF/commit/bda02e141f7f3b2bd1b6c491f37a681cfde0ae43" target="_blank" rel="noopener noreferrer">CVSS validation fix<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/cisagov/CSAF/pull/543" target="_blank" rel="noopener noreferrer">Sector-name fix & credit<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/cisagov/CSAF/pull/537#issuecomment-7714005560" target="_blank" rel="noopener noreferrer">Maintainer acknowledgement<span class="sr-only"> (opens in a new tab)</span></a></div>
   </section>
-  <div class="contribution-paths" aria-label="Explore more engineering"><a href="{{ "/projects/" | relURL }}">Applications I build {{ partial "icon.html" "arrow" }}</a><a href="https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests" target="_blank" rel="noopener noreferrer">Merged PRs I authored {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a></div>
+  <section class="contribution-section" id="applications" aria-labelledby="applications-title">
+    <div class="section-heading"><div><p class="eyebrow">Recent application work</p><h2 id="applications-title">Systems I build and improve.</h2></div><a class="text-link" href="{{ "/projects/" | relURL }}">All projects</a></div>
+    <div class="contribution-rows">
+      {{ range site.Data.contributions.applications }}
+      <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status }}</p></div><p>{{ .summary }}</p><div class="evidence-links"><a href="{{ .url | relURL }}">Explore the work<span class="sr-only">: {{ .project }}</span></a></div></article>
+      {{ end }}
+    </div>
+  </section>
+  <div class="contribution-paths" aria-label="Explore more engineering"><a href="https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests" target="_blank" rel="noopener noreferrer">Merged PRs I authored {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a></div>
   <section class="policy-contributions section" id="policy" aria-labelledby="policy-title">
     <div class="section-heading"><div><p class="eyebrow">Internet governance</p><h2 id="policy-title">Security beyond the code.</h2></div><a class="text-link" href="{{ "/credentials/#recognition" | relURL }}">ICANN85 Fellowship</a></div>
     <p class="contribution-intro">Contributions to six ICANN public consultations on security, access, and accountable governance.</p>

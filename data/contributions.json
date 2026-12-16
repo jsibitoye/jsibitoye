@@ -112,6 +112,20 @@
   ],
   "merged_count": 10,
   "project_count": 9,
+  "applications": [
+    {
+      "project": "Trail",
+      "summary": "Deployed an investigation workspace with evidence-linked guidance, verified exports and stronger checks on review history.",
+      "status": "Deployed · Dec 16, 2026",
+      "url": "/projects/account-abuse-monitor/"
+    },
+    {
+      "project": "Evidence Handoff",
+      "summary": "Expanded into six on-device tools for checking messages, links, QR codes, IP addresses and files.",
+      "status": "Live toolkit · Dec 16, 2026",
+      "url": "/projects/evidence-handoff/"
+    }
+  ],
   "microsoft": [
     {
       "project": "Component Detection",

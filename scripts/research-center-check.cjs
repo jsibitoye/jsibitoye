@@ -110,6 +110,11 @@ assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
 assert.equal(await page.locator("#reviews .contribution-row:visible").count(),5);
+assert.equal(await page.locator("#applications .contribution-row:visible").count(),2);
+for(const projectPath of ["account-abuse-monitor","evidence-handoff"]){
+  const link=page.locator('#applications a[href="/projects/'+projectPath+'/"]');
+  assert.ok(await link.isVisible(),"Missing application case study: "+projectPath);
+}
 for(const [section,project,status,...paths] of [
   ["#microsoft","SARIF-Tools","Open PR","microsoft/sarif-tools/pull/119","microsoft/sarif-tools/pull/119#issuecomment-7685977695"],
   ["#reviews","CycloneDX","Merged","CycloneDX/specification/pull/1231#issuecomment-7683327675"],
@@ -153,7 +158,12 @@ for(const width of [320,390,1440]){
   await page.waitForURL(handoff);
   await checkLayout(width);
   assert.ok(await page.getByRole("heading",{level:1,name:"Evidence Handoff"}).isVisible());
-  assert.equal(await page.getByRole("link",{name:/Try the sample handoff/}).getAttribute("href"),"https://evidence-handoff.onrender.com/");
+  assert.equal(await page.getByRole("link",{name:/Try the security tools/}).getAttribute("href"),"https://evidence-handoff.onrender.com/");
+  assert.equal(await page.locator('main a[href*="github.com/jsibitoye/evidence-handoff"]').count(),0);
+  await page.goto(origin+"/projects/account-abuse-monitor/");
+  await checkLayout(width);
+  assert.ok(await page.getByRole("heading",{name:"The latest release",exact:true}).isVisible());
+  assert.equal(await page.locator('main a[href*="github.com/jsibitoye/enterprise-account-abuse-monitor"]').count(),0);
   await page.goto(origin+"/credentials/");
   await checkLayout(width);
   const press=page.locator('#recognition [aria-label="Selected press"]').getByRole("link",{name:/Read coverage/});
@@ -162,7 +172,7 @@ for(const width of [320,390,1440]){
   await page.goto(origin+"/experience/");
   await checkLayout(width);
   assert.match(await page.locator(".about-story").innerText(),/February 2025[^.]*527 field-service jobs for 114 clients/);
-  console.log("Evidence Handoff, credentials and About layout pass",width);
+  console.log("Evidence Handoff, Trail, credentials and About layout pass",width);
 }
 await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
 await page.waitForURL(origin+"/resume/");

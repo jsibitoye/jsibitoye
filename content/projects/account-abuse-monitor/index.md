@@ -1,8 +1,8 @@
 ---
 title: Trail — Account-Abuse Monitor
-summary: Trace an application event from durable collection to verified Splunk evidence and an accountable review decision.
+summary: Investigate account-abuse findings, trace their source events, and export evidence with a verifiable review history.
 eyebrow: Security engineering
-stage: Supervised synthetic pilot
+stage: Deployed workspace
 weight: 4
 category: security
 visual: security
@@ -26,6 +26,12 @@ An audit event can be recorded by an application, accepted by a transport servic
 ## My role
 
 I developed the collection and investigation workflow: an authenticated collector, PostgreSQL event storage and outbox, an independent delivery worker, Splunk search verification, role-controlled case review, and bounded recovery actions.
+
+## The latest release
+
+The deployed workspace brings findings, events and review decisions together. Ask Trail explains the selected record and links back to its evidence.
+
+Verified exports check the underlying source facts before download. Offline verification also checks search attempts and the sequence of review decisions, catching contradictions that a file hash alone would miss.
 
 ## The decision
 
