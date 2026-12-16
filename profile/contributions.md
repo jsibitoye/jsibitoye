@@ -1,43 +1,67 @@
-[← Josh Ibitoye](https://github.com/jsibitoye) &nbsp; / &nbsp; [Projects and research](./work.md)
+[← Profile](https://github.com/jsibitoye) · [Code reviews](./reviews.md) · [Projects and research](./work.md)
 
 # Open-source contributions
 
-My work on security tools often starts with a small detail that changes what an investigator sees. A repeated event can hide a login sequence. An empty timestamp can look like a real date.
+I authored **[26 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. Sixteen went into other people’s repositories and ten into my own. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
-**[Merged pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)** &nbsp; · &nbsp; **[Open proposals](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Aopen+-user%3Ajsibitoye&type=pullrequests)** &nbsp; · &nbsp; **[Issue reports](https://github.com/search?q=author%3Ajsibitoye+is%3Aissue+is%3Apublic+-user%3Ajsibitoye&type=issues)**
+[Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
-## Merged into security tools
+## Security tools
 
-### Detection and threat intelligence
+**10 changes merged across 9 projects**. I authored nine pull requests and co-authored the Velociraptor change.
 
-- **[SigmaHQ / pySigma #686](https://github.com/SigmaHQ/pySigma/pull/686)** · A successful login early in a time window could hide a later failed login followed by a success. I changed ordered matching to consider later occurrences.
-- **[MISP / PyMISP #1529](https://github.com/MISP/PyMISP/pull/1529)** · Encoded CSV attachments so names with accents and other Unicode characters no longer interrupt delivery of emailed statistics.
+### In public releases
 
-### Digital forensics
+**[EVTX · Windows event logs](https://github.com/EricZimmerman/evtx/pull/282)** · [2026.12.0](https://github.com/EricZimmerman/evtx/releases/tag/2026.12.0)<br>
+The parser read only the first byte of a four-byte Boolean. I changed it to read all four. When the [maintainer compared 852 logs](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784), exactly 341 values changed from false to true. The Rust parser agreed on all 341.
 
-- **[Velocidex / evtx #46](https://github.com/Velocidex/evtx/pull/46)** · Added JSON Lines output so tools can read Windows event logs one record at a time.
-- **[Eric Zimmerman / evtx #282](https://github.com/EricZimmerman/evtx/pull/282)** · Corrected the Windows event parser to read all four bytes of a Boolean. A zero in the first byte alone could turn a true value into false.
-- **[Forensic Artifacts #694](https://github.com/ForensicArtifacts/artifacts/pull/694)** · Added a separate definition for collecting managed macOS privacy permission overrides.
+**[pySigma · Detection rules](https://github.com/SigmaHQ/pySigma/pull/686)** · [v2.4.1](https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.1)<br>
+A successful login could hide a later failed login followed by a success. I corrected how pySigma matches repeated events and added 23 tests. Eight failed before the fix. All 23 passed afterward.
 
-### Vulnerability management and software supply chains
+**[Protobom Storage · Software inventory](https://github.com/protobom/storage/pull/146)** · [v0.2.2 history](https://github.com/protobom/storage/commits/v0.2.2/)<br>
+Large software bills of materials could exceed SQLite’s limit on parameters in a single statement. I split the writes into smaller batches and tested that a failure rolls back the entire transaction.
 
-- **[CERT/CC SSVC #1285](https://github.com/CERTCC/SSVC/pull/1285)** · Rejected timestamps without a time zone offset so consumers can determine the intended instant.
-- **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing build artifact](https://github.com/CERTCC/SSVC/issues/1288), fixed the upload path and made the workflow fail if it cannot find the Python source package.
-- **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter identifies v2 onion service names with a wildcard or subdomain.
-- **[protobom / storage #146](https://github.com/protobom/storage/pull/146)** · Batched component inserts so large software bills of materials fit within SQLite’s per-statement limit.
+### Forensics and threat intelligence
 
-## Co-authorship and reports
+- **[Velociraptor #5226](https://github.com/Velocidex/velociraptor/pull/5226)** · A running process could appear to have ended in the year 1. The maintainer built on [my original PR](https://github.com/Velocidex/velociraptor/pull/5225) and [credited me as co-author](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee). The interface now leaves the end time blank while preserving the raw value.
+- **[Velocidex EVTX #46](https://github.com/Velocidex/evtx/pull/46)** · Added JSON Lines output so tools can process Windows event logs one record at a time.
+- **[Forensic Artifacts #694](https://github.com/ForensicArtifacts/artifacts/pull/694)** · Added a collection definition for managed macOS privacy permission overrides.
+- **[PyMISP #1529](https://github.com/MISP/PyMISP/pull/1529)** · Fixed CSV attachments so names with accented characters no longer interrupt delivery of emailed statistics.
 
-**[Velociraptor · co-authored commit](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee)**  
-A running process could appear to have ended in the year 1. The interface now leaves an unset end time blank and retains the raw value for inspection. The maintainer continued [my original change](https://github.com/Velocidex/velociraptor/pull/5225) in [the merged follow-up](https://github.com/Velocidex/velociraptor/pull/5226).
+### Vulnerability management and certificates
 
-**CISA · Common Security Advisory Framework**  
-I reported two validation problems. The maintainers implemented the fixes.
+- **[CERT/CC SSVC #1285](https://github.com/CERTCC/SSVC/pull/1285)** · Required explicit time zone offsets on supplied timestamps so systems agree on the instant a record describes.
+- **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing source package](https://github.com/CERTCC/SSVC/issues/1288), corrected the upload path and made the build fail if the package is missing.
+- **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter recognizes v2 onion service names with a wildcard or subdomain.
 
-- A valid sector name containing commas was split into separate names. [Report #531](https://github.com/cisagov/CSAF/issues/531) · [Maintainer fix #543](https://github.com/cisagov/CSAF/pull/543)
-- A missing mandatory CVSSv3 entry could pass validation. [Maintainer acknowledgment](https://github.com/cisagov/CSAF/pull/537#issuecomment-7714005560) · [Published fix](https://github.com/cisagov/CSAF/commit/bda02e141f7f3b2bd1b6c491f37a681cfde0ae43)
+## CISA
 
-## Changes in my own repositories
+The Common Security Advisory Framework team credited my contributions in two fixes they merged.
+
+- **Mandatory severity scores** · The validator could accept a record missing a required CVSSv3 entry. The maintainers incorporated part of [my proposed fix](https://github.com/cisagov/CSAF/pull/537) into [CSAF #541](https://github.com/cisagov/CSAF/pull/541).
+- **Sector names** · A valid name containing commas was split into separate sectors. The maintainers credited [my report](https://github.com/cisagov/CSAF/issues/531) in [CSAF #543](https://github.com/cisagov/CSAF/pull/543).
+
+## Microsoft
+
+I authored **seven open pull requests across five Microsoft projects**. A reviewer [approved the Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+
+- **[Component Detection #1915](https://github.com/microsoft/component-detection/pull/1915)** · Trace packages in nested vcpkg installations to the correct source manifest.
+- **[DevSkim #802](https://github.com/microsoft/DevSkim/pull/802)** · Distinguish .NET 11 from the obsolete .NET Framework 1.1.
+- **[MSAL for Python #999](https://github.com/AzureAD/microsoft-authentication-library-for-python/pull/999)** · Clear a single managed identity’s cached tokens while preserving the other identities’ entries.
+- **Application Inspector** · Correct [multiline XML match locations](https://github.com/microsoft/ApplicationInspector/pull/668), [icons in tags-only reports](https://github.com/microsoft/ApplicationInspector/pull/669) and [per-tag limits across files](https://github.com/microsoft/ApplicationInspector/pull/670).
+- **[MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserve all 840 distinct measurements in a network traffic example where rounding left only two values.
+
+## Code reviews
+
+I reviewed **[67 pull requests across 45 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 18 of those PRs.
+
+- **Microsoft SARIF Tools** · I showed how the exporter could label a major finding as informational. The [author corrected the rule lookup](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) and reported 89 passing tests.
+- **NIST OSCAL** · The author [added my regression case](https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522) after I showed how an evaluation error could look like a passing test. I [verified the correction in 36 runs](https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112).
+- **CycloneDX** · I demonstrated that a proposed rule accepted February 29, 2023. The author [restored calendar validation](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675) and [added regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before merge.
+
+[Browse the reviews by project →](./reviews.md)
+
+## My repositories
 
 ### Fraud Intelligence Lab
 
@@ -45,16 +69,22 @@ I reported two validation problems. The maintainers implemented the fixes.
 - **[Source verification #2](https://github.com/jsibitoye/cc_fraud_detection/pull/2)** and **[replay #3](https://github.com/jsibitoye/cc_fraud_detection/pull/3)** · Made evaluation and replay use the same data that passed verification.
 - **[Review capacity #4](https://github.com/jsibitoye/cc_fraud_detection/pull/4)** · Added an offline lab and a comparison of how many additional fraud cases a larger review budget identifies.
 - **[Reproducibility #5](https://github.com/jsibitoye/cc_fraud_detection/pull/5)** and **[prediction checks #6](https://github.com/jsibitoye/cc_fraud_detection/pull/6)** · Required every expected model and baseline in the report. Added checks for invalid predictions and incorrect ordering of unsigned values.
+- **[Archive checks #7](https://github.com/jsibitoye/cc_fraud_detection/pull/7)** · Validated prediction archive contents, size and array shapes before replay.
+- **[Daily counts #8](https://github.com/jsibitoye/cc_fraud_detection/pull/8)** · Checked each scenario’s daily fraud counts against the top 50 cases selected for review.
 
 ### Research center
 
 **[Independent evaluation center #3](https://github.com/jsibitoye/jsibitoye/pull/3)** · Built [guided evaluations](https://jsibitoye-portfolio.onrender.com/research/) for Trail and Fraud Intelligence Lab, with research sources and a way to record independent findings.
 
+### SEMO
+
+[Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
+
 ## Early collaborations
 
-- **SEMO** · Java progress display and interface work. [Output correction](https://github.com/BlankTyler/SEMO/pull/1), [progress bar](https://github.com/BlankTyler/SEMO/pull/2), [class moves](https://github.com/BlankTyler/SEMO/pull/3) and [follow-up](https://github.com/BlankTyler/SEMO/pull/4), [JFrame test](https://github.com/BlankTyler/SEMO/pull/5) and [GUI integration](https://github.com/BlankTyler/SEMO/pull/6). [Fork sync](https://github.com/jsibitoye/SEMO/pull/1)
+- **SEMO** · Java progress display and interface work. [Output correction](https://github.com/BlankTyler/SEMO/pull/1), [progress bar](https://github.com/BlankTyler/SEMO/pull/2), [class moves](https://github.com/BlankTyler/SEMO/pull/3) and [follow-up](https://github.com/BlankTyler/SEMO/pull/4), [JFrame test](https://github.com/BlankTyler/SEMO/pull/5) and [GUI integration](https://github.com/BlankTyler/SEMO/pull/6).
 - **[New-project-2](https://github.com/oyewaleoyebode/New-project-2/pull/1)** · An early HTML and JavaScript collaboration.
 
 ---
 
-This index covers public work through December 15, 2026. [GitHub’s live history](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic&type=pullrequests) also includes proposals under review and changes closed without merging.
+December 16, 2026 · [Live PR history](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic&type=pullrequests) · [Issue reports](https://github.com/search?q=author%3Ajsibitoye+is%3Aissue+is%3Apublic+-user%3Ajsibitoye&type=issues) · [Back to top](#open-source-contributions)
