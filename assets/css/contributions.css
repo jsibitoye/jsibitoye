@@ -29,7 +29,7 @@
 .maintainer-credit h2 { margin-bottom: 18px; }
 .maintainer-credit > p:not(.eyebrow) { max-width: 70ch; margin-bottom: 15px; color: var(--muted); }
 .portfolio-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.contributions-page { padding-bottom: 35px; }
+.contributions-page { padding-top: 78px; padding-bottom: 35px; }
 .contributions-page .page-heading > p:last-child { max-width: 55ch; }
 .contribution-stories { border-top: 1px solid #b7c3af; }
 .contribution-story { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 2fr); gap: 52px; padding-block: 38px; border-bottom: 1px solid var(--line); }
@@ -71,6 +71,7 @@
   .accepted-summary { max-width: 65ch; }
 }
 @media (max-width: 640px) {
+  .contributions-page { padding-top: 46px; }
   .accepted-work .section-heading { align-items: flex-start; gap: 15px; }
   .accepted-card { padding: 22px 19px 18px; }
   .accepted-meta { flex-direction: column; align-items: flex-start; }
