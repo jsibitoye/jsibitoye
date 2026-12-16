@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[26 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. Sixteen went into other people’s repositories and ten into my own. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
+I authored **[29 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. Sixteen went into other people’s repositories and thirteen into my own. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -57,8 +57,9 @@ I authored **seven open pull requests across five Microsoft projects**. The Comp
 
 ## Code reviews
 
-I reviewed **[67 pull requests across 45 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 18 of those PRs.
+I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 26 of those PRs.
 
+- **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
 - **Microsoft SARIF Tools** · I showed how the exporter could label a major finding as informational. The [author corrected the rule lookup](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) and reported 89 passing tests.
 - **NIST OSCAL** · The author [added my regression case](https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522) after I showed how an evaluation error could look like a passing test. I [verified the correction in 36 runs](https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112).
 - **CycloneDX** · I demonstrated that a proposed rule accepted February 29, 2023. The author [restored calendar validation](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675) and [added regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before merge.
@@ -75,6 +76,9 @@ I reviewed **[67 pull requests across 45 public repositories](./reviews.md)**. A
 - **[Reproducibility #5](https://github.com/jsibitoye/cc_fraud_detection/pull/5)** and **[prediction checks #6](https://github.com/jsibitoye/cc_fraud_detection/pull/6)** · Required every expected model and baseline in the report. Added checks for invalid predictions and incorrect ordering of unsigned values.
 - **[Archive checks #7](https://github.com/jsibitoye/cc_fraud_detection/pull/7)** · Validated prediction archive contents, size and array shapes before replay.
 - **[Daily counts #8](https://github.com/jsibitoye/cc_fraud_detection/pull/8)** · Checked each scenario’s daily fraud counts against the top 50 cases selected for review.
+- **[Queue replay #9](https://github.com/jsibitoye/cc_fraud_detection/pull/9)** · Recalculated the recorded results for retrospective and streaming review queues to flag inconsistent reports.
+- **[Report validation #11](https://github.com/jsibitoye/cc_fraud_detection/pull/11)** · Rejected duplicate JSON fields, nonfinite numbers and incorrectly typed counts during replay.
+- **[Interactive benchmark guide #12](https://github.com/jsibitoye/cc_fraud_detection/pull/12)** · Added a [no-install comparison](https://fraud-intelligence-lab.onrender.com/#compare) and a local check of the published results.
 
 ### Research center
 

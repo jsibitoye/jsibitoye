@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **67 pull requests across 45 public repositories**. On 18 of those pull requests, the authors described code or test changes they made in response to my findings.
+I reviewed **74 pull requests across 47 public repositories**. For 26 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -57,7 +57,7 @@ Each title opens my review. **Author update** links to a change the author descr
 
 **NIST · OSCAL**
 
-- [#2298 · Evaluation errors counted as passing tests](https://github.com/usnistgov/OSCAL/pull/2298#pullrequestreview-6237969832)
+- [#2298 · Evaluation errors counted as passing tests](https://github.com/usnistgov/OSCAL/pull/2298#pullrequestreview-6237969832) · [Author update](https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522)
 - [#2316 · Verification of the revised constraint runner](https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112)
 - [#2300 · Added parameters during profile resolution](https://github.com/usnistgov/OSCAL/pull/2300#pullrequestreview-6356990633)
 - [#2319 · Capability migration in XML and JSON](https://github.com/usnistgov/OSCAL/pull/2319#pullrequestreview-6362473586)
@@ -73,13 +73,18 @@ Each title opens my review. **Author update** links to a change the author descr
 - [#1246 · Custom task output validation](https://github.com/CycloneDX/specification/pull/1246#pullrequestreview-6336184164) · [Author update](https://github.com/CycloneDX/specification/pull/1246#issuecomment-7709744280)
 - [#1193 · Conditional rules in behavior graphs](https://github.com/CycloneDX/specification/pull/1193#pullrequestreview-6322943946)
 
+**OCSF · Schema**
+
+- [#1872 · When an attestation closes an event chain](https://github.com/ocsf/ocsf-schema/pull/1872#pullrequestreview-6370603450) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1872#issuecomment-7779974526)
+- [#1869 · Authorization decisions and their numeric IDs](https://github.com/ocsf/ocsf-schema/pull/1869#pullrequestreview-6370602320) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1869#issuecomment-7779975780)
+
 **CVE Program · CVE schema**
 
 - [#477 · Reference tags in a sample of 6,647 CVE references](https://github.com/CVEProject/cve-schema/pull/477#pullrequestreview-6322007760)
 
 **ICANN · Registry System Testing API**
 
-- [#97 · Missing request body for an IDN table update](https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322)
+- [#97 · Missing request body for an IDN table update](https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322) · [Follow-up issue](https://github.com/icann/rst-api-spec/issues/102) · [Author update](https://github.com/icann/rst-api-spec/pull/103)
 - [#103 · Request bodies across nine API operations](https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568)
 
 **SPDX · Python tools**
@@ -127,12 +132,13 @@ Each title opens my review. **Author update** links to a change the author descr
 
 **SigmaHQ · pySigma**
 
+- [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325)
 - [#690 · Log source fields lost during a partial update](https://github.com/SigmaHQ/pySigma/pull/690#pullrequestreview-6339209722) · [Author update](https://github.com/SigmaHQ/pySigma/pull/690#issuecomment-7731302511)
-- [#634 · Correlation rules with mixed IDs and names](https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142)
+- [#634 · Correlation rules with mixed IDs and names](https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142) · [Author update](https://github.com/SigmaHQ/pySigma/pull/695)
 
 **SigmaHQ · Elasticsearch**
 
-- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732)
+- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314)
 - [#296 · Threat metadata on rules that generate multiple queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/296#pullrequestreview-6367635577)
 
 **SigmaHQ · OpenSearch**
@@ -144,12 +150,17 @@ Each title opens my review. **Author update** links to a change the author descr
 - [#225 · Splunk field selection after a schema rename](https://github.com/SigmaHQ/sigma-specification/pull/225#pullrequestreview-6322153894)
 - [#217 · EVTX test settings that the runner ignores](https://github.com/SigmaHQ/sigma-specification/pull/217#pullrequestreview-6350363529)
 
+**Elastic · Integrations**
+
+- [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457)
+
 **DFIR-IRIS · Alert grouping**
 
-- [#18 · Grouping alerts by asset name and IP address](https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734)
+- [#18 · Grouping alerts by asset name and IP address](https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734) · [Author update](https://github.com/dfir-iris/iris-backend/pull/18#issuecomment-7765581035)
 
 **IntelMQ**
 
+- [#2733 · Removing nested fields from event records](https://github.com/certtools/intelmq/pull/2733#pullrequestreview-6370601421)
 - [#2729 · Large autonomous system numbers in PostgreSQL](https://github.com/certtools/intelmq/pull/2729#pullrequestreview-6308045365)
 
 **MISP · Object templates**
@@ -181,13 +192,15 @@ Each title opens my review. **Author update** links to a change the author descr
 
 **Prometheus · Alertmanager**
 
+- [#5868 · Receiver names in webhooks and dashboard links](https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706)
+- [#5866 · Literal and templated OpsGenie responder types](https://github.com/prometheus/alertmanager/pull/5866#pullrequestreview-6370600593) · [Author update](https://github.com/prometheus/alertmanager/pull/5866#issuecomment-7770165535)
 - [#5775 · Webhook cancellation and dropped events](https://github.com/prometheus/alertmanager/pull/5775#pullrequestreview-6343428098)
 
 **Prometheus · Python client**
 
 - [#1266 · Timestamp ordering at nanosecond precision](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617) · [Author update](https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403) · [Retest](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610)
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
-- [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286)
+- [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
 
 **Prometheus · Node Exporter**
 
