@@ -1,11 +1,18 @@
-{{ with site.Data.contributions }}
-<section class="selected-contributions section" id="contributions" aria-labelledby="contributions-title">
-  <div class="section-heading"><div><p class="eyebrow">Code in the wider world</p><h2 id="contributions-title">Selected contributions.</h2></div></div>
-  <p class="section-deck">Focused fixes with a public discussion and an inspectable patch.</p>
-  <div class="contribution-list">
-    {{ range .items }}
-    <article><div><p class="eyebrow">{{ .project }}</p><h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}<span class="sr-only"> (opens in a new tab)</span></a></h3><p>{{ .summary }}</p></div><div class="contribution-state"><span>{{ .status }}</span><small>Checked {{ (time.AsTime .verified_as_of).Format "Jan 2, 2006" }}</small></div></article>
+{{ $limit := .limit | default 3 }}
+<section class="accepted-work section{{ if .container }} container{{ end }}" id="contributions" aria-labelledby="contributions-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Accepted upstream</p><h2 id="contributions-title">Security work,<br><span class="serif-accent">in the open.</span></h2></div>
+    <a class="text-link" href="{{ "/contributions/" | relURL }}">Explore the contributions</a>
+  </div>
+  <div class="accepted-grid">
+    {{ range first $limit site.Data.contributions.items }}
+    <article class="accepted-card">
+      <div class="accepted-meta"><span>{{ .area }}</span><span class="accepted-status">{{ .status }}{{ with .release }} · {{ .version }}{{ end }}</span></div>
+      <p class="accepted-project">{{ .project }}</p>
+      <h3><a href="{{ printf "/contributions/#%s" .id | relURL }}">{{ .title }}</a></h3>
+      <p class="accepted-summary">{{ .summary }}</p>
+      <a class="text-link accepted-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">View accepted change<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>
+    </article>
     {{ end }}
   </div>
 </section>
-{{ end }}

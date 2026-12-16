@@ -47,6 +47,6 @@ The live site leads visitors from services to account creation and the portal. I
 
 Isolated journey tests exercised event creation, guest changes, private-link RSVPs, document access, and seating updates. Cross-account requests were rejected, and invalid seating saves preserved the previous plan. Separate production browser checks covered portal layouts without changing customer records.
 
-## Current boundary
+## Project status
 
-The website and portal are live. The demonstrated results cover application behavior and access boundaries; they do not establish customer adoption, conversion gains, or successful real payment settlement. Authenticated planning views require an account.
+The website and portal are live. Organizers sign in to manage planning details. Tests covered guest workflows and access permissions.

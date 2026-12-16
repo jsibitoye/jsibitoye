@@ -2,6 +2,7 @@
 <div class="container section-page" data-collection>
   <header class="page-heading"><p class="eyebrow">{{ if eq .Section "publications" }}An ongoing inquiry{{ else }}Engineering & exploration{{ end }}</p><h1>{{ .Title }}<span class="heading-dot">.</span></h1><p>{{ .Description }}</p></header>
   {{ if eq .Section "projects" }}
+  <nav class="portfolio-work-links" aria-label="More engineering work"><a href="{{ "/contributions/" | relURL }}">Accepted open-source contributions</a><a href="{{ "/notes/" | relURL }}">Engineering notes</a></nav>
   <div class="collection-tools" hidden><div class="filter-buttons" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="web" aria-pressed="false">Web platforms</button><button type="button" data-filter="security" aria-pressed="false">Security & cloud</button><button type="button" data-filter="ai" aria-pressed="false">AI & research</button><button type="button" data-filter="tools" aria-pressed="false">Developer tools</button></div><label class="search-box"><span class="sr-only">Search projects</span>{{ partial "icon.html" "search" }}<input type="search" data-search-input placeholder="Search projects" autocomplete="off"></label></div>
   <p class="result-count" role="status" aria-live="polite" hidden></p>
   <div class="projects-grid project-index">{{ range .RegularPages.ByWeight }}{{ partial "project-card.html" (dict "page" . "heading" "h2") }}{{ end }}</div>

@@ -1,6 +1,6 @@
 # Trail — independent evaluation guide
 
-This is an open invitation to examine the research critically. It is not an assertion of accuracy, adoption, or institutional approval.
+Use this guide to trace a synthetic event through Trail and record your findings.
 
 ## Choose your review scope
 
@@ -21,7 +21,7 @@ Contact jsibitoye@gmail.com. Access and any transfer of restricted records are s
 7. Inspect authorization and audit boundaries. Controlled restriction, reversal and service verification may be evaluated only in an expressly approved isolated environment. Do not assume they are already supported or enabled.
 8. Assess research significance and possible transfer to other configurations. Explain actual evidence, missing requirements, and the limits of the assessment.
 
-Use the Research Center notebook to record and export your own findings. Report any negative or inconclusive result. Your professional conclusions are yours; automated test evidence does not constitute independent human judgment. No signature or attribution permission is implied by using the notebook.
+Use the Research Center notebook to record and export your findings, including negative or inconclusive results. Separate automated test outputs from your own observations and professional conclusions. Attribution requires your permission.
 
 ## Reference framework
 - NIST Cybersecurity Framework 2.0: https://www.nist.gov/cyberframework

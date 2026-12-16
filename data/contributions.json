@@ -1,28 +1,85 @@
 {
+  "verified_as_of": "2026-12-15",
   "items": [
     {
-      "project": "Microsoft DevSkim",
-      "title": "Modern .NET target detection",
-      "summary": "Submitted a fix preventing modern .NET targets from being flagged as obsolete, with regression coverage.",
-      "status": "Open · not merged",
-      "url": "https://github.com/microsoft/DevSkim/pull/802",
-      "verified_as_of": "2026-12-03"
+      "id": "pysigma",
+      "project": "SigmaHQ · pySigma",
+      "area": "Detection engineering",
+      "title": "Finding the right event sequence",
+      "summary": "Fixed ordered matching so an earlier event no longer hides a valid sequence later in the log.",
+      "detail": "A successful login could hide a later failure followed by a success. I corrected how pySigma evaluates event order and added 23 regression and control cases.",
+      "status": "Released",
+      "date": "2026-12-15",
+      "url": "https://github.com/SigmaHQ/pySigma/pull/686",
+      "release": {
+        "version": "v2.4.1",
+        "url": "https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.1"
+      }
     },
     {
-      "project": "Microsoft Application Inspector",
-      "title": "Accurate report feature icons",
-      "summary": "Submitted a fix so tags-only HTML reports show detected features, with JavaScript regression tests.",
-      "status": "Open · not merged",
-      "url": "https://github.com/microsoft/ApplicationInspector/pull/669",
-      "verified_as_of": "2026-12-03"
+      "id": "evtx",
+      "project": "Eric Zimmerman · EVTX",
+      "area": "Digital forensics",
+      "title": "Reading event evidence correctly",
+      "summary": "Corrected a Windows event log parser that could read a true value as false.",
+      "detail": "The parser read one byte of a four-byte Boolean. I fixed the full-width read. Across 852 logs, the maintainer reported 341 corrected values, all matching a second parser.",
+      "status": "Released",
+      "date": "2026-12-14",
+      "url": "https://github.com/EricZimmerman/evtx/pull/282",
+      "validation_url": "https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784",
+      "validation_label": "Maintainer validation",
+      "release": {
+        "version": "2026.12.0",
+        "url": "https://github.com/EricZimmerman/evtx/releases/tag/2026.12.0"
+      }
     },
     {
-      "project": "Google deps.dev",
-      "title": "RubyGems version handling",
-      "summary": "Submitted a fix preserving interior zeros in RubyGems prerelease versions, with comparison and constraint tests.",
-      "status": "Open · not merged",
-      "url": "https://github.com/google/deps.dev/pull/426",
-      "verified_as_of": "2026-12-03"
+      "id": "protobom",
+      "project": "Protobom · Storage",
+      "area": "Software supply chain",
+      "title": "Reliable software component imports",
+      "summary": "Enabled larger component imports while preserving all-or-nothing database updates.",
+      "detail": "I fixed the component write path to handle larger imports in bounded batches and added tests that confirm a failed batch rolls back the complete write. Included in v0.2.2.",
+      "status": "Released",
+      "date": "2026-12-12",
+      "url": "https://github.com/protobom/storage/pull/146",
+      "validation_url": "https://github.com/protobom/storage/blob/v0.2.2/backends/ent/store_batch_test.go",
+      "validation_label": "Released regression tests",
+      "release": {
+        "version": "v0.2.2",
+        "url": "https://github.com/protobom/storage/releases/tag/v0.2.2"
+      }
+    },
+    {
+      "id": "ssvc",
+      "project": "CERT/CC · SSVC",
+      "area": "Vulnerability prioritization",
+      "title": "Making timestamps unambiguous",
+      "summary": "Added validation that rejects supplied timestamps without a time-zone offset and preserves valid offsets.",
+      "detail": "I added shared validation and API regression tests for vulnerability-prioritization records. UTC and other explicit offsets remain intact; omitted timestamps keep the existing UTC default.",
+      "status": "Merged",
+      "date": "2026-12-10",
+      "url": "https://github.com/CERTCC/SSVC/pull/1285",
+      "related_url": "https://github.com/CERTCC/SSVC/pull/1290",
+      "related_label": "Related build workflow fix"
+    }
+  ],
+  "additional": [
+    {
+      "project": "MISP · PyMISP",
+      "url": "https://github.com/MISP/PyMISP/pull/1529"
+    },
+    {
+      "project": "Velocidex · EVTX",
+      "url": "https://github.com/Velocidex/evtx/pull/46"
+    },
+    {
+      "project": "ForensicArtifacts",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/694"
+    },
+    {
+      "project": "ZLint",
+      "url": "https://github.com/zmap/zlint/pull/1141"
     }
   ]
 }

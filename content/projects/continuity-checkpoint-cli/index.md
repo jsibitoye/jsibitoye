@@ -46,6 +46,6 @@ The public pilot used an isolated copy of an existing task scheduler. Its baseli
 
 After the disposable source workspace and store were removed, a separate CI job recovered both snapshots and both requirement revisions. File hashes and permission modes matched, and four application checks passed for each recovered state. The baseline reproduced its original bug; the corrected state rejected the oversized task. The upstream scheduler was unchanged.
 
-## Current boundary
+## Project status
 
-This is a public technical preview for Linux, with no general reuse license. It restores successfully captured selections, not uncaptured edits or conversations. The controlled recovery establishes reproducible behavior, not production adoption or a recovery-time guarantee.
+The Linux technical preview restores the files and project context saved in each snapshot. The source is available for inspection without a general reuse license.

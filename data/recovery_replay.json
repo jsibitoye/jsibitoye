@@ -85,7 +85,7 @@
   ],
   "files_summary": "Both snapshots contain the same eight paths: six selected Python source files, the acceptance script, and the source manifest. Each version’s recovered hashes and permission modes matched its capture.",
   "freshness_note": "Workspace freshness remained not_checked for both snapshots. Matching a saved revision does not verify uncaptured edits.",
-  "scope_note": "A controlled experiment on selected files. It does not establish production recovery, independent account or key recovery, or a recovery-time guarantee.",
+  "scope_note": "The replay follows selected files through two controlled recoveries in separate CI jobs.",
   "sources": [
     {
       "label": "Read the pilot report",

@@ -1,0 +1,68 @@
+/* Accepted contributions within the established portfolio design. */
+.accepted-work .section-heading { align-items: end; }
+.accepted-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.accepted-card { display: flex; flex-direction: column; min-width: 0; padding: 27px 24px 20px; border: 1px solid #becabc; border-top: 3px solid var(--green); border-radius: 6px; background: #f1f4ea; }
+.accepted-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 23px; font-size: .875rem; line-height: 1.5; color: #52624d; }
+.accepted-status { display: inline-block; width: fit-content; max-width: 100%; padding: 5px 9px; border: 1px solid #7e9782; border-radius: 4px; font-size: .875rem; font-weight: 600; line-height: 1.4; color: #234b3d; background: #e6eddd; }
+.accepted-project { margin: 0 0 10px; font-size: .9375rem; font-weight: 700; color: var(--green); }
+.accepted-card h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.3; letter-spacing: -.035em; margin-bottom: 15px; }
+.accepted-card h3 a { display: inline-block; padding-block: 3px; }
+.accepted-card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.accepted-summary { font-size: 1rem; line-height: 1.65; color: var(--muted); margin-bottom: 20px; }
+.accepted-link { margin-top: auto; align-self: flex-start; text-decoration: underline; text-decoration-color: #879c84; }
+.portfolio-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contributions-page { padding-bottom: 35px; }
+.contributions-page .page-heading > p:last-child { max-width: 55ch; }
+.contribution-stories { border-top: 1px solid #b7c3af; }
+.contribution-story { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 2fr); gap: 52px; padding-block: 38px; border-bottom: 1px solid var(--line); }
+.contribution-context .eyebrow { margin-bottom: 12px; font-size: .875rem; letter-spacing: .075em; }
+.contribution-context .accepted-project { font-size: 1.05rem; margin-bottom: 16px; }
+.contribution-context .accepted-status { margin-bottom: 12px; }
+.contribution-context time { display: block; color: var(--muted); font-size: .875rem; }
+.contribution-body { min-width: 0; }
+.contribution-body h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.25; margin-bottom: 17px; }
+.contribution-body > p { max-width: 65ch; color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 14px; }
+.evidence-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.evidence-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-decoration-color: #879c84; overflow-wrap: anywhere; }
+.additional-contributions { padding-top: 30px; }
+.additional-contributions h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.evidence-note { max-width: 70ch; margin: 20px 0 0; color: var(--muted); font-size: .875rem; }
+.policy-contributions { padding-bottom: 55px; }
+.policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.policy-grid article { min-width: 0; border-top: 1px solid #b7c3af; padding-top: 23px; }
+.policy-grid .eyebrow { font-size: .875rem; letter-spacing: .06em; margin-bottom: 12px; }
+.policy-grid h3 { font-size: 1.45rem; line-height: 1.3; margin-bottom: 16px; }
+.policy-grid p:not(.eyebrow) { font-size: 1rem; color: var(--muted); }
+.portfolio-work-links { padding-block: 8px; margin-bottom: 28px; border-block: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.portfolio-work-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; font-weight: 600; text-decoration: underline; }
+@media (max-width: 1050px) {
+  .accepted-grid { gap: 18px; }
+  .accepted-card { padding-inline: 20px; }
+  .contribution-story { gap: 32px; }
+}
+@media (max-width: 860px) {
+  .accepted-grid { grid-template-columns: 1fr; gap: 18px; }
+  .accepted-card { padding: 24px; }
+  .accepted-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 18px; }
+  .accepted-meta .accepted-status { margin-left: auto; }
+  .accepted-card h3 { font-size: 1.55rem; }
+  .accepted-summary { max-width: 65ch; }
+}
+@media (max-width: 640px) {
+  .accepted-work .section-heading { align-items: flex-start; gap: 15px; }
+  .accepted-card { padding: 22px 19px 18px; }
+  .accepted-meta { flex-direction: column; align-items: flex-start; }
+  .accepted-meta .accepted-status { margin-left: 0; }
+  .accepted-card h3 { font-size: 1.4rem; }
+  .portfolio-projects, .policy-grid, .contribution-story { grid-template-columns: 1fr; }
+  .contribution-story { gap: 22px; padding-block: 30px; }
+  .contribution-context .eyebrow { margin-bottom: 8px; }
+  .contribution-context .accepted-project { margin-bottom: 12px; }
+  .contribution-context time { display: inline; margin-left: 10px; }
+  .evidence-links { gap: 6px 20px; }
+  .policy-grid { gap: 30px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accepted-card { transition: border-color .18s ease, box-shadow .18s ease; }
+  .accepted-card:focus-within, .accepted-card:hover { border-color: #6d8a72; box-shadow: 0 8px 24px #163c3509; }
+}

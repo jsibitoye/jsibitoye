@@ -1,29 +1,48 @@
 ---
-title: AI Credit Card Fraud Detection
-date: 2025-06-01
-summary: Transaction modeling with class-imbalance handling, model comparison, and precision-recall evaluation.
+title: Fraud Intelligence Lab
+date: 2026-12-05
+summary: How much fraud can different models flag when investigators have the same number of reviews?
 eyebrow: Applied machine learning
-stage: Applied ML
-weight: 30
+stage: Offline research
+weight: 6
+category: ai
+case_study: true
+role: Research design and engineering
 links:
+  - type: site
+    label: Open the research dashboard
+    url: https://fraud-intelligence-lab.onrender.com/
+  - type: other
+    label: Read the benchmark report
+    url: https://github.com/jsibitoye/cc_fraud_detection/blob/a8df429755fd850419e8b6b0ef52a48382d267ef/reports/independent_ulb_2026_12_05/evaluation.md
   - type: code
     url: https://github.com/jsibitoye/cc_fraud_detection
 tags:
-  - Machine Learning
-  - Fraud Detection
-  - FinTech Security
-  - SMOTE
-  - XGBoost
+  - Fraud detection
+  - Model evaluation
+  - CatBoost
+  - Logistic regression
 ---
 
-## Context
+## My role
 
-Investigate how supervised models distinguish suspicious transaction patterns when fraud examples are less common than ordinary activity.
+I designed the benchmark and built the research dashboard. I reserved the final 42,439 anonymized card transactions in the ULB–Worldline dataset for evaluation. They span roughly six hours and include 52 transactions labeled as fraud.
 
-## Approach
+## What 209 reviews found
 
-The public research repository includes data preprocessing, class-imbalance handling, and classifier comparison. Evaluation reports cover precision, recall, F1, ROC-AUC, precision-recall performance, and confusion matrices.
+Each model ranked the same transactions at the end of each hour. I compared the top-ranked cases using the same hourly review limit for both models.
 
-## Scope
+| Outcome | CatBoost | Logistic regression |
+| --- | ---: | ---: |
+| Reviews | 209 | 209 |
+| Fraud cases flagged | 42 | 40 |
+| False alerts | 167 | 169 |
+| Fraud cases missed | 10 | 12 |
 
-A research workflow using synthetic transaction data, with code, evaluation figures, and a manuscript package. The results describe offline experiments; no external or live banking validation is claimed.
+**With 422 reviews, both models flagged 42 cases.** The extra 213 reviews uncovered two more fraud cases for logistic regression and none for CatBoost.
+
+## What the results mean
+
+CatBoost reached the same total with 213 fewer reviews in this six-hour historical sample.
+
+The offline lab displays recorded results and includes a separate hypothetical workload calculator. The figures below come from earlier experiments with synthetic data.

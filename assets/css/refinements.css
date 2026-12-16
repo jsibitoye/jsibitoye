@@ -197,7 +197,8 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 
 /* C|CT programme mark: supportive visual, not a claim of exam-issued certification. */
 .training-feature-cct { justify-content: flex-start; }
-.training-feature-cct .cct-programme-mark { flex: 0 0 96px; width: 96px; height: 96px; object-fit: contain; border-radius: 14px; background: #fff; padding: 8px; border: 1px solid var(--line); }
+.training-feature-cct .cct-programme-mark { display: grid; place-items: center; color: var(--green); flex: 0 0 96px; width: 96px; height: 96px; object-fit: contain; border-radius: 14px; background: #fff; padding: 8px; border: 1px solid var(--line); }
+.training-feature-cct .cct-programme-mark svg { width: 40px; height: 40px; }
 .training-feature-cct .training-feature-copy { flex: 1; min-width: 0; }
 .training-feature-cct .training-feature-copy p:last-child { max-width: 57ch; }
 @media (max-width: 640px) {

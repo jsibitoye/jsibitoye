@@ -18,6 +18,6 @@ Compare the complete returned payload with the stored event. Matching an event i
 
 A traceable route from an application event to the evidence available for review. A transport receipt alone should not be presented as a confirmed search result.
 
-The current system is a supervised synthetic pilot. That boundary matters: a controlled exercise can demonstrate a workflow without establishing unattended production reliability.
+The supervised pilot uses synthetic events to show each checkpoint, from collection through search confirmation.
 
 [Explore the case study](/projects/account-abuse-monitor/)

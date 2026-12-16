@@ -1,5 +1,5 @@
 ---
-title: Account-Abuse Monitor
+title: Trail — Account-Abuse Monitor
 summary: Trace an application event from durable collection to verified Splunk evidence and an accountable review decision.
 eyebrow: Security engineering
 stage: Supervised synthetic pilot
@@ -39,6 +39,6 @@ A controlled commissioning exercise reconciled all 20 planned source operations 
 
 A separate recovery exercise stopped the relay, retained one new synthetic event, then delivered and confirmed that event after restart. Role checks also rejected unauthorized review writes and recorded permitted review transitions.
 
-## Current boundary
+## Project status
 
-This remains a supervised synthetic pilot. The exercises demonstrate the recorded workflow, not detection accuracy, enterprise capacity, or unattended production readiness. Production evaluation, coordinated recovery, and qualified human review remain open. The monitor supports investigation; it does not autonomously contain accounts.
+The supervised pilot uses synthetic events to test collection, delivery, recovery and case review. Analysts decide how to respond.

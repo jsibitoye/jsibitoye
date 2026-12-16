@@ -1,11 +1,11 @@
 ---
 title: About Josh
 layout: about
-description: Meet Joshua Seyi Ibitoye, an engineer working across cloud infrastructure, cybersecurity, systems integration, and applied AI.
+description: Meet Joshua Seyi Ibitoye, an engineer working across cloud security, identity, open-source security tooling, and applied research.
 ---
 
-I’m Joshua Seyi Ibitoye. I work across cloud infrastructure, cybersecurity, and applied AI.
+I’m Joshua Seyi Ibitoye. I build security systems and investigate how they fail, recover, and preserve trustworthy evidence.
 
-My background spans software development, telecom integration, technical support, and cybersecurity research.
+My recent contributions to pySigma, EVTX, Protobom, and CERT/CC SSVC bring that work into tools maintained by the wider security community.
 
-Through iTechSVC, I build practical technology services and tools. My research explores how systems detect threats, control access, and recover.
+My background spans software development, telecom integration, technical support, and cybersecurity research. Through iTechSVC and ICANN participation, I connect engineering practice with the people and policies around it.

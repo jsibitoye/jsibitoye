@@ -12,16 +12,16 @@
   "multi-agent-ai-fintech-fraud-surveillance": {
     "question": "How can cooperating agents make fraud investigation more traceable?",
     "next": "Evaluate the contribution of each agent and the reliability of the evidence passed between them.",
-    "boundary": "The related classifier experiments use synthetic data; they do not validate the full multi-agent framework in a bank."
+    "boundary": "The framework proposes a multi-agent workflow. Related experiments evaluate individual classifiers on synthetic data."
   },
   "ai-threat-vector-surveillance": {
     "question": "How can signals from different environments inform a shared view of risk?",
     "next": "Test whether combining signals improves a clearly defined task over a simpler single-source baseline.",
-    "boundary": "Presented here as a research framework, without a claim of operational deployment."
+    "boundary": "The study proposes a framework for combining signals across environments."
   },
   "privacy-preserving-pandemic-response": {
     "question": "How can institutions collaborate on analysis while limiting exposure of personal data?",
     "next": "Measure the trade-off between privacy protection, useful model output, and access-control reliability.",
-    "boundary": "Presented here as an architecture study, without a claim of clinical or public-health deployment."
+    "boundary": "The study examines a privacy-preserving architecture for public-health analysis."
   }
 }
