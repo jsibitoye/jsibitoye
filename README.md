@@ -4,24 +4,26 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><strong>26 PRs merged</strong></a> · <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><strong>67 reviewed</strong></a> · <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><strong>250+ citations</strong></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="26 public pull requests merged" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="67 pull requests reviewed across 45 repositories" /></picture></a>
+  <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="250+ citations on ResearchGate" /></picture></a>
 </p>
 
 ## Open-source security
 
-My **[10 merged changes across 9 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)** include fixes released in [pySigma 2.4.1](https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.1), [EVTX 2026.12.0](https://github.com/EricZimmerman/evtx/releases/tag/2026.12.0) and [Protobom Storage 0.2.2](https://github.com/protobom/storage/commits/v0.2.2/).
+I contributed **[10 merged changes across 9 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My fixes shipped in pySigma, EVTX and Protobom Storage.
 
-**Windows forensics** · I fixed a parser that read some true values as false. The [maintainer tested 852 logs](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) and verified **341 corrected values** against a second parser.
+**Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
-**CISA** · The CSAF team credited me in **two merged fixes** covering [missing CVSS scores](https://github.com/cisagov/CSAF/pull/541) and [sector names containing commas](https://github.com/cisagov/CSAF/pull/543).
+**CISA** · The CSAF team credited me in [two merged fixes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#cisa) for missing CVSS scores and sector names containing commas.
 
-**Microsoft** · I showed how a SARIF Tools export could downgrade a major finding to informational. The [author fixed it and added tests](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft), with [reviewer approval on Component Detection #1915](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I also have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer approved my Component Detection change.
 
-[Full contribution record](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [18 reviews that led to changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [18 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Tools I built
 
-**[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/)** · Verifies account events in Splunk. I [tested a relay outage](https://jsibitoye-portfolio.onrender.com/notes/delivery-is-not-confirmation/) and confirmed delivery after restart.
+**[Trail](https://jsibitoye-portfolio.onrender.com/projects/account-abuse-monitor/)** · Verifies account events in Splunk. I tested a relay outage and confirmed delivery after restart.
 
 **[Fraud Intelligence Lab](https://fraud-intelligence-lab.onrender.com/)** · With a budget of 209 reviews, CatBoost flagged **42 of 52** fraud cases in a [historical test](https://github.com/jsibitoye/cc_fraud_detection/blob/main/reports/independent_ulb_2026_12_05/evaluation.md).
 
@@ -31,7 +33,7 @@ My **[10 merged changes across 9 security projects](https://github.com/jsibitoye
 
 ## Research and internet policy
 
-**[ICANN85 Fellow](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=30)** · [ICANN’s DNS root key report](https://itp.cdn.icann.org/en/files/domain-name-system-dns-engineering/summary-report-proposed-root-ksk-algorithm-rollover-04-05-2026-en.pdf#page=9) cites my recommendation to monitor validation failures and fallback behavior during the transition between signing algorithms.
+**ICANN85 Fellow** · [ICANN’s DNS root key report](https://itp.cdn.icann.org/en/files/domain-name-system-dns-engineering/summary-report-proposed-root-ksk-algorithm-rollover-04-05-2026-en.pdf#page=9) cites my recommendation to monitor validation failures and fallback behavior during the transition between signing algorithms.
 
 [11 papers and preprints](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#papers) · [6 ICANN consultations](https://github.com/jsibitoye/jsibitoye/blob/main/profile/work.md#internet-governance) · [Credentials](https://jsibitoye-portfolio.onrender.com/credentials/)
 
