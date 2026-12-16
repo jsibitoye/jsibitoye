@@ -19,9 +19,9 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **ICANN** · My [API review](https://github.com/icann/rst-api-spec/issues/102) identified a missing request body requirement. The author [proposed a fix across nine operations](https://github.com/icann/rst-api-spec/pull/103/files).
 
-**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+**Microsoft** · My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [27 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [28 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 

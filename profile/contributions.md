@@ -60,14 +60,19 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 27 of those PRs.
+I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 28 of those PRs.
 
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
+- **Microsoft MSTICPy** · I [found that the first point added to a tree always scored zero](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788), even when it was the outlier. The author [changed the code to score points only after completing each tree](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) and [reported finding the outlier in all 30 synthetic cases](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822).
 - **Microsoft SARIF Tools** · I showed how the exporter could label a major finding as informational. The [author corrected the rule lookup](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) and reported 89 passing tests.
 - **NIST OSCAL** · The author [added my regression case](https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522) after I showed how an evaluation error could look like a passing test. I [verified the correction in 36 runs](https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112).
 - **CycloneDX** · I demonstrated that a proposed rule accepted February 29, 2023. The author [restored calendar validation](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675) and [added regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before merge.
 
 [Browse the reviews by project →](./reviews.md)
+
+## Standards discussion
+
+**OASIS CSAF** · I [showed how the draft could classify a document as valid](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7513687254) when a mandatory test reached no decision. The author [added an undetermined outcome](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7530390630). I [checked the revised rule against eight examples](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7609636860).
 
 ## My repositories
 

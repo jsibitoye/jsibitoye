@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **74 pull requests across 47 public repositories**. For 27 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **74 pull requests across 47 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -20,7 +20,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Microsoft · MSTICPy**
 
-- [#978 · Anomaly scores for reordered training data](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788)
+- [#978 · Zero anomaly score for the first point added to a tree](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788) · [Author update](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822) · [Credited fix](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) · [Regression test](https://github.com/microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd)
 
 **Anchore · Grype**
 
