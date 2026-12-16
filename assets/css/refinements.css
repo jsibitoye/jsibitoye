@@ -45,8 +45,17 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .case-jumps { display: flex; gap: 12px 28px; flex-wrap: wrap; border-block: 1px solid var(--line); margin-bottom: 40px; padding: 7px 0; }
 .case-jumps a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; font-size: .9375rem; font-weight: 600; }
 .case-study .detail-grid { gap: 65px; }
+.case-study .prose { min-width: 0; }
 .case-study .prose h2 { margin-top: 28px; }
 .case-study .prose h2:first-child { margin-top: 0; }
+.case-study .prose table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 24px 0 28px; font-variant-numeric: tabular-nums; line-height: 1.55; }
+.case-study .prose th, .case-study .prose td { padding: 13px 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+.case-study .prose th { color: var(--green); background: #eef2e7; text-align: left; font-weight: 650; }
+.case-study .prose td:first-child { font-weight: 550; }
+@media (max-width: 640px) {
+  .case-study .prose th, .case-study .prose td { padding: 12px 6px; }
+  .case-study .prose th { font-size: .875rem; }
+}
 .detail-aside .aside-block h2 { font-size: .875rem; }
 .detail-aside .resource-link { min-height: 44px; font-size: .9375rem; }
 .tag-list li { font-size: .8125rem; }

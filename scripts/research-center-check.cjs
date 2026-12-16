@@ -59,6 +59,41 @@ await page.locator(".paper [data-paper]").first().click();assert.equal(await pag
 await page.locator("#clear").click();assert.equal(await page.locator("#subject").inputValue(),"Trail / Daybreak");assert.equal(await page.locator("textarea[name=conclusion]").inputValue(),"");
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+
+// Serve the built case study and its root-relative CSS and fonts from the same local origin.
+const origin="https://portfolio.test";
+await page.route("**/*",route=>{
+  const url=new URL(route.request().url());
+  if(url.origin!==origin)return route.abort();
+  return route.fulfill({path:path.join(root,url.pathname)});
+});
+const table=page.locator("#case-story .prose").getByRole("table");
+for(const width of [320,390]){
+  await page.setViewportSize({width,height:960});
+  await page.goto(origin+"/projects/credit-card-fraud-detection/index.html");
+  await page.evaluate(async()=>{await document.fonts.ready;});
+  assert.ok(await table.isVisible(),"Missing fraud results table at "+width);
+  for(const name of ["Outcome","CatBoost","Logistic regression"]){
+    assert.ok(await table.getByRole("columnheader",{name,exact:true}).isVisible(),"Missing column header: "+name);
+  }
+  assert.deepEqual(await table.evaluate(el=>Array.from(el.rows,row=>Array.from(row.cells,cell=>cell.innerText.trim()))),[
+    ["Outcome","CatBoost","Logistic regression"],
+    ["Reviews","209","209"],
+    ["Fraud cases flagged","42","40"],
+    ["False alerts","167","169"],
+    ["Fraud cases missed","10","12"]
+  ]);
+  const overflow=await table.evaluate(el=>{
+    const story=el.closest("#case-story");
+    return [document.documentElement,story,el.closest(".prose"),el,...el.querySelectorAll("th,td")]
+      .filter(node=>{
+        const box=node.getBoundingClientRect();
+        return box.left < -1 || box.right > innerWidth+1 || node.scrollWidth > node.clientWidth+1;
+      }).map(node=>[node.tagName,node.clientWidth,node.scrollWidth]);
+  });
+  assert.deepEqual(overflow,[],"Fraud case study overflow at "+width+"px: "+JSON.stringify(overflow));
+  console.log("Fraud results, accessible headers and mobile layout pass",width);
+}
 assert.deepEqual(errors,[]);
 console.log("PASS: responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}
