@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="260" viewBox="0 0 1080 260" role="img" aria-labelledby="t d">
 <title id="t">Joshua Seyi Ibitoye · Security engineering and applied research</title>
-<desc id="d">Nine paths and ten markers represent ten merged changes across nine open-source security projects.</desc>
+<desc id="d">Intersecting paths and markers illustrate my work across open-source security projects.</desc>
 <defs><clipPath id="frame"><rect width="1080" height="260" rx="18"/></clipPath>
 <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#071320"/><stop offset=".60" stop-color="#112941"/><stop offset="1" stop-color="#0e2136"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#2a7198" stop-opacity=".52"/><stop offset="1" stop-color="#15476f" stop-opacity="0"/></radialGradient>

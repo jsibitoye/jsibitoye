@@ -46,7 +46,7 @@ For each experiment, I count how many labeled fraud cases fall within the review
 
 ## Papers
 
-My research spans fraud detection, network recovery and privacy. [ResearchGate lists more than 250 citations](https://www.researchgate.net/profile/Joshua-Ibitoye-2). The 11 works below include journal articles and a preprint.
+My research spans fraud detection, network recovery and privacy. [ResearchGate lists 275+ citations](https://www.researchgate.net/profile/Joshua-Ibitoye-2). The 11 works below include journal articles and a preprint.
 
 [Research center](https://jsibitoye-portfolio.onrender.com/research/#publications) · [Google Scholar](https://scholar.google.com/citations?user=1iou2DEAAAAJ) · [ResearchGate](https://www.researchgate.net/profile/Joshua-Ibitoye-2) · [ORCID](https://orcid.org/0009-0006-2355-5166)
 
@@ -71,7 +71,7 @@ My research spans fraud detection, network recovery and privacy. [ResearchGate l
 
 ### Internet governance
 
-ICANN [selected me for its ICANN85 Fellowship](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=30) from a pool of [319 applicants for 40 places](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=8). I contributed to six public consultations.
+ICANN [selected me for its ICANN85 Fellowship](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=30) from a pool of [319 applicants for 40 places](https://www.icann.org/en/system/files/files/icann85-fellowship-program-post-meeting-report-12mar26-en.pdf#page=8). I contributed to 6 public consultations.
 
 **DNS root key rollover** · I [recommended monitoring validation failures and fallback patterns](https://www.icann.org/en/public-comment/proceeding/proposed-root-ksk-algorithm-rollover-03-02-2026/submissions/ibitoye-joshua-28-03-2026) while operators use both signing algorithms. [Section 3.8 of ICANN’s report](https://itp.cdn.icann.org/en/files/domain-name-system-dns-engineering/summary-report-proposed-root-ksk-algorithm-rollover-04-05-2026-en.pdf#page=9) cites my comment and discusses monitoring during the transition.
 

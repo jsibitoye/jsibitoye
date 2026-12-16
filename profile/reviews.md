@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **74 pull requests across 47 public repositories**. For 26 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **74 pull requests across 47 public repositories**. For 27 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -10,7 +10,7 @@ I reviewed **74 pull requests across 47 public repositories**. For 26 of those r
 
 [Security tools](#security-tools) · [Standards and compliance](#standards-and-compliance) · [Software supply chain](#software-supply-chain) · [Detection and forensics](#detection-and-forensics) · [Monitoring and infrastructure](#monitoring-and-infrastructure)
 
-Each title opens my review. **Author update** links to a change the author described. **Retest** opens my follow-up checks.
+Each project entry links to my review. **Author update** links to a change the author described. **Retest** opens my follow-up checks.
 
 ## Security tools
 
@@ -93,7 +93,7 @@ Each title opens my review. **Author update** links to a change the author descr
 
 **YANG models**
 
-- [#1776 · Stale validation paths for IEEE 802.1X modules](https://github.com/YangModels/yang/pull/1776#pullrequestreview-6323183718)
+- [#1776 · Stale validation paths for IEEE 802.1X modules](https://github.com/YangModels/yang/pull/1776#pullrequestreview-6323183718) · [Author update](https://github.com/YangModels/yang/pull/1776#issuecomment-7785369645) · [Follow-up change](https://github.com/YangModels/yang/pull/1779/files)
 
 ## Software supply chain
 
@@ -237,6 +237,9 @@ Each title opens my review. **Author update** links to a change the author descr
 - [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515)
 - [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010)
 
+<!-- recent-reviews -->
+<!-- /recent-reviews -->
+
 ---
 
-[Back to top](#open-source-code-reviews) · [Profile](https://github.com/jsibitoye) · December 16, 2026
+[Back to top](#open-source-code-reviews) · [Profile](https://github.com/jsibitoye)

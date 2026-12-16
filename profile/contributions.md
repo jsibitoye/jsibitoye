@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[29 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. Sixteen went into other people’s repositories and thirteen into my own. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
+I authored **[29 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 16 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**10 changes merged across 9 projects**. I authored nine pull requests and co-authored the Velociraptor change.
+**10 changes merged across 9 projects**. I authored 9 of these changes and co-authored 1.
 
 ### In public releases
 
@@ -34,20 +34,20 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing source package](https://github.com/CERTCC/SSVC/issues/1288), corrected the upload path and made the build fail if the package is missing.
 - **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter recognizes v2 onion service names with a wildcard or subdomain.
 
-### Open follow-up
+### Build reproducibility
 
 **[CERT/CC SSVC #1292](https://github.com/CERTCC/SSVC/pull/1292)** · Two builds six commits apart produced different packages with identical version numbers. I changed the build to preserve version information from Git history. A [reviewer approved the change](https://github.com/CERTCC/SSVC/pull/1292#pullrequestreview-6356968389).
 
 ## CISA
 
-The Common Security Advisory Framework team credited my contributions in two fixes they merged.
+The Common Security Advisory Framework team credited my contributions in 2 fixes they merged.
 
 - **Mandatory severity scores** · The validator could accept a record missing a required CVSSv3 entry. The maintainers incorporated part of [my proposed fix](https://github.com/cisagov/CSAF/pull/537) into [CSAF #541](https://github.com/cisagov/CSAF/pull/541).
 - **Sector names** · A valid name containing commas was split into separate sectors. The maintainers credited [my report](https://github.com/cisagov/CSAF/issues/531) in [CSAF #543](https://github.com/cisagov/CSAF/pull/543).
 
 ## Microsoft
 
-I authored **seven open pull requests across five Microsoft projects**. The Component Detection change has [an approving review](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch received [an approving review](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
 - **[Component Detection #1915](https://github.com/microsoft/component-detection/pull/1915)** · Trace packages in nested vcpkg installations to the correct source manifest.
 - **[DevSkim #802](https://github.com/microsoft/DevSkim/pull/802)** · Distinguish .NET 11 from the obsolete .NET Framework 1.1.
@@ -55,9 +55,12 @@ I authored **seven open pull requests across five Microsoft projects**. The Comp
 - **Application Inspector** · Correct [multiline XML match locations](https://github.com/microsoft/ApplicationInspector/pull/668), [icons in tags-only reports](https://github.com/microsoft/ApplicationInspector/pull/669) and [per-tag limits across files](https://github.com/microsoft/ApplicationInspector/pull/670).
 - **[MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserve all 840 distinct measurements in a network traffic example where rounding left only two values.
 
+<!-- recent-microsoft -->
+<!-- /recent-microsoft -->
+
 ## Code reviews
 
-I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 26 of those PRs.
+I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 27 of those PRs.
 
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
 - **Microsoft SARIF Tools** · I showed how the exporter could label a major finding as informational. The [author corrected the rule lookup](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) and reported 89 passing tests.
@@ -88,6 +91,9 @@ I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. A
 
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
+<!-- recent-merges -->
+<!-- /recent-merges -->
+
 ## Early collaborations
 
 - **SEMO** · Java progress display and interface work. [Output correction](https://github.com/BlankTyler/SEMO/pull/1), [progress bar](https://github.com/BlankTyler/SEMO/pull/2), [class moves](https://github.com/BlankTyler/SEMO/pull/3) and [follow-up](https://github.com/BlankTyler/SEMO/pull/4), [JFrame test](https://github.com/BlankTyler/SEMO/pull/5) and [GUI integration](https://github.com/BlankTyler/SEMO/pull/6).
@@ -95,4 +101,4 @@ I reviewed **[74 pull requests across 47 public repositories](./reviews.md)**. A
 
 ---
 
-December 16, 2026 · [Live PR history](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic&type=pullrequests) · [Issue reports](https://github.com/search?q=author%3Ajsibitoye+is%3Aissue+is%3Apublic+-user%3Ajsibitoye&type=issues) · [Back to top](#open-source-contributions)
+[Live PR history](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic&type=pullrequests) · [Issue reports](https://github.com/search?q=author%3Ajsibitoye+is%3Aissue+is%3Apublic+-user%3Ajsibitoye&type=issues) · [Back to top](#open-source-contributions)

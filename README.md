@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="29 public pull requests merged, 16 in external repositories and 13 in my own" /></picture></a>
   <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="74 pull requests reviewed across 47 repositories" /></picture></a>
-  <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="250+ citations on ResearchGate" /></picture></a>
+  <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="275+ citations on ResearchGate" /></picture></a>
 </p>
 
 ## Open-source security
@@ -15,13 +15,13 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
-**CISA and CERT/CC** · CISA credited me in [two CSAF fixes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#cisa). CERT/CC merged my [timestamp validation](https://github.com/CERTCC/SSVC/pull/1285) and [Python packaging](https://github.com/CERTCC/SSVC/pull/1290) fixes.
+**CISA and CERT/CC** · CISA credited me in [2 CSAF fixes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#cisa). CERT/CC merged my [timestamp validation](https://github.com/CERTCC/SSVC/pull/1285) and [Python packaging](https://github.com/CERTCC/SSVC/pull/1290) fixes.
 
 **ICANN** · My [API review](https://github.com/icann/rst-api-spec/issues/102) identified a missing request body requirement. The author [proposed a fix across nine operations](https://github.com/icann/rst-api-spec/pull/103/files).
 
-**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I also have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+**Microsoft** · My review led to a [SARIF Tools fix](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) for a report that downgraded a major finding to informational. I have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [26 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [27 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 

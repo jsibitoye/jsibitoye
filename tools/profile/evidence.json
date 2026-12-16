@@ -1,0 +1,18 @@
+{
+  "researchgate_citations": 275,
+  "researchgate_profile": "https://www.researchgate.net/profile/Joshua-Ibitoye-2",
+  "coauthored": [
+    "Velocidex/velociraptor#5226"
+  ],
+  "security": [
+    "CERTCC/SSVC#1285",
+    "zmap/zlint#1141",
+    "CERTCC/SSVC#1290",
+    "SigmaHQ/pySigma#686",
+    "MISP/PyMISP#1529",
+    "protobom/storage#146",
+    "Velocidex/evtx#46",
+    "EricZimmerman/evtx#282",
+    "ForensicArtifacts/artifacts#694"
+  ]
+}
