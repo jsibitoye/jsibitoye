@@ -82,8 +82,8 @@
       "year": "2026",
       "title": "RSIS International Journals",
       "summary": "Selected as an RSIS International Journals reviewer in January 2026, contributing multiple completed reviews during the year.",
-      "url": null,
-      "link_label": null
+      "url": "https://rsis.international/reviewers/mr-joshua-ibitoye/",
+      "link_label": "View reviewer profile"
     },
     {
       "icon": "book",
@@ -93,6 +93,20 @@
       "summary": "Completed reviews for Computer Fraud & Security and Multiverse Journal, with a December 2026 review submitted to the Journal of Disability Research.",
       "url": null,
       "link_label": null
+    }
+  ],
+  "press": [
+    {
+      "publisher": "THISDAY",
+      "year": "2022",
+      "summary": "Coverage of my research into self-healing networks and cyber recovery.",
+      "url": "https://www.thisdaylive.com/2022/11/07/how-nigerian-engineer-joshua-ibitoye-built-an-ai-self-healing-network-capable-of-repairing/"
+    },
+    {
+      "publisher": "Daily Independent",
+      "year": "2023",
+      "summary": "Coverage of my research into AI-assisted zero-trust cloud security.",
+      "url": "https://independent.ng/the-nigerian-engineer-redefining-zero-trust-cloud-security-with-ai-policy-enforcement-for-u-s-critical-infrastructure/"
     }
   ]
 }

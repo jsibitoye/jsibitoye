@@ -46,3 +46,9 @@ Each model ranked the same transactions at the end of each hour. I compared the 
 CatBoost reached the same total with 213 fewer reviews in this six-hour historical sample.
 
 The offline lab displays recorded results and includes a separate hypothetical workload calculator. The figures below come from earlier experiments with synthetic data.
+
+## Engineering the research
+
+Eight merged improvements strengthen case review, source verification, and reproducible evaluation. The latest changes validate prediction archives before replay and check daily scenario-level claims against the actual review queues.
+
+[Explore the merged improvements](https://github.com/jsibitoye/cc_fraud_detection/pulls?q=is%3Apr+is%3Amerged) · [Archive validation](https://github.com/jsibitoye/cc_fraud_detection/pull/7) · [Scenario replay](https://github.com/jsibitoye/cc_fraud_detection/pull/8)

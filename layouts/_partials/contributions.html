@@ -1,18 +1,20 @@
 {{ $limit := .limit | default 3 }}
 <section class="accepted-work section{{ if .container }} container{{ end }}" id="contributions" aria-labelledby="contributions-title">
   <div class="section-heading">
-    <div><p class="eyebrow">Accepted upstream</p><h2 id="contributions-title">Security work,<br><span class="serif-accent">in the open.</span></h2></div>
-    <a class="text-link" href="{{ "/contributions/" | relURL }}">Explore the contributions</a>
+    <div><p class="eyebrow">Open-source contributions</p><h2 id="contributions-title">Code merged into<br><span class="serif-accent">security tools.</span></h2></div>
+    <a class="text-link" href="{{ "/contributions/" | relURL }}">Explore all contributions</a>
   </div>
+  <p class="contribution-intro">{{ site.Data.contributions.merged_count }} merged changes across {{ site.Data.contributions.project_count }} security projects.</p>
   <div class="accepted-grid">
     {{ range first $limit site.Data.contributions.items }}
     <article class="accepted-card">
-      <div class="accepted-meta"><span>{{ .area }}</span><span class="accepted-status">{{ .status }}{{ with .release }} · {{ .version }}{{ end }}</span></div>
+      <div class="accepted-meta"><span>{{ .area }}</span><span class="accepted-status">{{ .status }}{{ with .role }} · {{ . }}{{ end }}{{ with .release }} · {{ .version }}{{ end }}</span></div>
       <p class="accepted-project">{{ .project }}</p>
       <h3><a href="{{ printf "/contributions/#%s" .id | relURL }}">{{ .title }}</a></h3>
       <p class="accepted-summary">{{ .summary }}</p>
-      <a class="text-link accepted-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">View accepted change<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>
+      <a class="text-link accepted-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">View merged code<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>
     </article>
     {{ end }}
   </div>
+  <div class="contribution-paths"><a href="{{ "/contributions/#microsoft" | relURL }}">Microsoft open-source work {{ partial "icon.html" "arrow" }}</a><a href="{{ "/contributions/#maintainer" | relURL }}">CISA maintainer credits {{ partial "icon.html" "arrow" }}</a></div>
 </section>

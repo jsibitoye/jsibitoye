@@ -1,5 +1,5 @@
 ---
-title: Selected contributions
+title: Software & open-source contributions
 layout: contributions
-description: Joshua Seyi Ibitoye’s accepted contributions to pySigma, EVTX, Protobom, and CERT/CC SSVC, with public patches and verified releases.
+description: Merged code, Microsoft open-source submissions and maintainer-credited fixes by Joshua Seyi Ibitoye. Explore the changes and their upstream records.
 ---

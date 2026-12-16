@@ -60,13 +60,128 @@ await page.locator("#clear").click();assert.equal(await page.locator("#subject")
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
 
-// Serve the built case study and its root-relative CSS and fonts from the same local origin.
+// Serve built pages and their root-relative assets from the same local origin.
 const origin="https://portfolio.test";
 await page.route("**/*",route=>{
   const url=new URL(route.request().url());
   if(url.origin!==origin)return route.abort();
+  if(url.pathname.endsWith("/"))url.pathname+="index.html";
   return route.fulfill({path:path.join(root,url.pathname)});
 });
+const contributionNav=page.locator("#site-nav").getByRole("link",{name:"Contributions",exact:true});
+async function checkLayout(width,selector){
+  await page.evaluate(async()=>{await document.fonts.ready;});
+  const label=page.url()+" at "+width+"px";
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow on "+label);
+  if(!selector)return;
+  const links=page.locator(selector);
+  assert.ok(await links.count(),"Missing evidence links on "+label);
+  const small=await links.evaluateAll(nodes=>nodes.filter(link=>{
+    const box=link.getBoundingClientRect();
+    return box.height<44||box.width<44;
+  }).map(link=>link.href));
+  assert.deepEqual(small,[],"Evidence targets below 44px on "+label+": "+small.join(", "));
+}
+for(const width of [320,390,430,768,861,1024,1440]){
+  await page.setViewportSize({width,height:960});
+  await page.goto(origin+"/");
+  await checkLayout(width,"#contributions .accepted-link, #contributions .contribution-paths a");
+  const cards=page.locator("#contributions .accepted-card");
+  assert.equal(await cards.locator(".accepted-link:visible").count(),3);
+  assert.match(await cards.filter({hasText:"Velociraptor"}).locator(".accepted-status").innerText(),/Co-author/i);
+  for(const id of ["velociraptor","microsoft","maintainer"]){
+    assert.ok(await page.locator('#contributions a[href="/contributions/#'+id+'"]').isVisible(),"Missing home link to "+id);
+  }
+  if(width<=860){
+    assert.equal(await contributionNav.isVisible(),false);
+    await page.getByRole("button",{name:"Menu",exact:true}).click();
+    assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
+  }
+  assert.ok(await contributionNav.isVisible(),"Missing Contributions navigation at "+width);
+  await contributionNav.click();
+  await page.waitForURL(origin+"/contributions/");
+  await checkLayout(width,".contributions-page .evidence-links a, #policy article a");
+  if(width<=860)await page.getByRole("button",{name:"Menu",exact:true}).click();
+  assert.equal(await contributionNav.getAttribute("aria-current"),"page");
+  console.log("Contribution cards, navigation, layout and evidence targets pass",width);
+}
+assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/Merged\s*·\s*Co-author/i);
+assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),6);
+const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
+assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),5);
+for(const [section,project,status,...paths] of [
+  ["#microsoft","SARIF-Tools","Open PR","microsoft/sarif-tools/pull/119","microsoft/sarif-tools/pull/119#issuecomment-7685977695"],
+  ["#reviews","CycloneDX","Merged","CycloneDX/specification/pull/1231#issuecomment-7683327675"],
+  ["#reviews","SPIFFE","Merged","spiffe/go-spiffe/pull/467#issuecomment-7514868620"],
+  ["#reviews","ICANN","Open PR","icann/rst-api-spec/pull/103","icann/rst-api-spec/pull/103#pullrequestreview-6356873568"],
+  ["#reviews","NIST","Open PR","usnistgov/OSCAL/pull/2298#issuecomment-7515921522","usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112"],
+  ["#reviews","Prometheus","Open PR","prometheus/client_python/pull/1266#issuecomment-7749833722"]
+]){
+  const row=page.locator(section+" .contribution-row").filter({has:page.getByRole("heading",{name:project})});
+  assert.equal(await row.locator(".contribution-status").innerText(),"Review incorporated · "+status,project);
+  await checkEvidence(row,paths);
+}
+async function checkEvidence(section,paths){
+  const links=await section.locator(".evidence-links a:visible").evaluateAll(nodes=>nodes.map(a=>a.href));
+  for(const path of paths)assert.ok(links.includes("https://github.com/"+path),"Missing evidence: "+path);
+}
+await checkEvidence(page.locator("#velociraptor"),[
+  "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee"
+]);
+await checkEvidence(page.locator("#microsoft"),[
+  "microsoft/component-detection/pull/1915","microsoft/component-detection/pull/1915#pullrequestreview-6289985800",
+  "microsoft/DevSkim/pull/802","AzureAD/microsoft-authentication-library-for-python/pull/999",
+  "microsoft/ApplicationInspector/pull/668","microsoft/ApplicationInspector/pull/669",
+  "microsoft/ApplicationInspector/pull/670","microsoft/msticpy/pull/974"
+]);
+await checkEvidence(page.locator("#maintainer"),[
+  "cisagov/CSAF/pull/541","cisagov/CSAF/commit/bda02e141f7f3b2bd1b6c491f37a681cfde0ae43",
+  "cisagov/CSAF/pull/543","cisagov/CSAF/pull/537#issuecomment-7714005560"
+]);
+assert.equal(await page.locator("#policy .policy-grid article:visible").count(),2);
+assert.equal(await page.locator("#policy .policy-history article:visible").count(),4);
+const records=await page.locator("#policy article a:visible").evaluateAll(nodes=>nodes.map(a=>a.href));
+assert.equal(new Set(records).size,6);
+for(const record of records)assert.match(record,/^https:\/\/(www|itp\.cdn)\.icann\.org\/en\//);
+
+const handoff=origin+"/projects/evidence-handoff/";
+for(const width of [320,390,1440]){
+  await page.setViewportSize({width,height:960});
+  await page.goto(origin+"/");
+  await page.getByRole("link",{name:"Explore Evidence Handoff",exact:true}).click();
+  await page.waitForURL(handoff);
+  await checkLayout(width);
+  assert.ok(await page.getByRole("heading",{level:1,name:"Evidence Handoff"}).isVisible());
+  assert.equal(await page.getByRole("link",{name:/Try the sample handoff/}).getAttribute("href"),"https://evidence-handoff.onrender.com/");
+  await page.goto(origin+"/credentials/");
+  await checkLayout(width);
+  const press=page.locator('#recognition [aria-label="Selected press"]').getByRole("link",{name:/Read coverage/});
+  assert.deepEqual(await press.evaluateAll(nodes=>nodes.map(a=>a.hostname).sort()),["independent.ng","www.thisdaylive.com"]);
+  assert.ok(await page.locator('#community a[href="https://rsis.international/reviewers/mr-joshua-ibitoye/"]').isVisible());
+  await page.goto(origin+"/experience/");
+  await checkLayout(width);
+  assert.match(await page.locator(".about-story").innerText(),/February 2025[^.]*527 field-service jobs for 114 clients/);
+  console.log("Evidence Handoff, credentials and About layout pass",width);
+}
+await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
+await page.waitForURL(origin+"/resume/");
+const request=new URL(await page.getByRole("link",{name:"Request by email"}).getAttribute("href"));
+assert.equal(request.protocol,"mailto:");
+assert.equal(request.searchParams.get("subject"),"Résumé request");
+assert.equal(await page.locator('main a[download], main a[href*=".pdf" i]').count(),0);
+
+await page.goto(origin+"/projects/");
+await page.getByRole("searchbox",{name:"Search projects"}).fill("Evidence Handoff");
+assert.equal(await page.locator(".project-index .project-card:visible").count(),1);
+const result=page.getByRole("link",{name:"Evidence Handoff",exact:true});
+assert.ok(await result.isVisible());
+await page.getByRole("button",{name:"Web platforms"}).click();
+assert.equal(await result.isVisible(),false);
+await page.getByRole("button",{name:"Security & cloud"}).click();
+await result.click();
+await page.waitForURL(handoff);
+
 const table=page.locator("#case-story .prose").getByRole("table");
 for(const width of [320,390]){
   await page.setViewportSize({width,height:960});
@@ -95,6 +210,6 @@ for(const width of [320,390]){
   console.log("Fraud results, accessible headers and mobile layout pass",width);
 }
 assert.deepEqual(errors,[]);
-console.log("PASS: responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
+console.log("PASS: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

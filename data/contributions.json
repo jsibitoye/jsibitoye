@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-15",
+  "verified_as_of": "2026-12-16",
   "items": [
     {
       "id": "pysigma",
@@ -34,6 +34,22 @@
       }
     },
     {
+      "id": "velociraptor",
+      "project": "Velocidex · Velociraptor",
+      "area": "Endpoint investigation",
+      "title": "Keeping investigation timelines accurate",
+      "summary": "Co-authored a fix that stops unset process times from appearing as real dates in forensic tables.",
+      "detail": "I co-authored the fix that keeps a running process’s unset end time from appearing as a year-0001 timestamp. The interface leaves the cell blank while preserving the raw value for investigation.",
+      "status": "Merged",
+      "role": "Co-author",
+      "date": "2026-12-14",
+      "url": "https://github.com/Velocidex/velociraptor/pull/5226",
+      "validation_url": "https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee",
+      "validation_label": "Merged commit & author credit",
+      "related_url": "https://github.com/Velocidex/velociraptor/pull/5225",
+      "related_label": "My original patch"
+    },
+    {
       "id": "protobom",
       "project": "Protobom · Storage",
       "area": "Software supply chain",
@@ -56,30 +72,215 @@
       "area": "Vulnerability prioritization",
       "title": "Making timestamps unambiguous",
       "summary": "Added validation that rejects supplied timestamps without a time-zone offset and preserves valid offsets.",
-      "detail": "I added shared validation and API regression tests for vulnerability-prioritization records. UTC and other explicit offsets remain intact; omitted timestamps keep the existing UTC default.",
+      "detail": "I added shared validation and API regression tests for vulnerability-prioritization records. UTC and other explicit offsets remain intact. Omitted timestamps keep the existing UTC default.",
       "status": "Merged",
       "date": "2026-12-10",
-      "url": "https://github.com/CERTCC/SSVC/pull/1285",
-      "related_url": "https://github.com/CERTCC/SSVC/pull/1290",
-      "related_label": "Related build workflow fix"
+      "url": "https://github.com/CERTCC/SSVC/pull/1285"
     }
   ],
   "additional": [
     {
+      "project": "ZLint",
+      "summary": "Corrected classification of legacy onion-service names in certificate checks.",
+      "url": "https://github.com/zmap/zlint/pull/1141",
+      "date": "2026-12-14"
+    },
+    {
       "project": "MISP · PyMISP",
-      "url": "https://github.com/MISP/PyMISP/pull/1529"
+      "summary": "Fixed email delivery of CSV reports containing accented and non-Latin names.",
+      "url": "https://github.com/MISP/PyMISP/pull/1529",
+      "date": "2026-12-15"
     },
     {
       "project": "Velocidex · EVTX",
-      "url": "https://github.com/Velocidex/evtx/pull/46"
+      "summary": "Added JSON Lines output for tools that ingest one Windows event per line.",
+      "url": "https://github.com/Velocidex/evtx/pull/46",
+      "date": "2026-12-14"
     },
     {
       "project": "ForensicArtifacts",
-      "url": "https://github.com/ForensicArtifacts/artifacts/pull/694"
+      "summary": "Added collection support for managed macOS privacy-permission overrides.",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/694",
+      "date": "2026-12-14"
     },
     {
-      "project": "ZLint",
-      "url": "https://github.com/zmap/zlint/pull/1141"
+      "project": "CERT/CC · SSVC",
+      "summary": "Fixed release-package uploads and fail-fast checks for missing build artifacts.",
+      "url": "https://github.com/CERTCC/SSVC/pull/1290",
+      "date": "2026-12-10"
+    }
+  ],
+  "merged_count": 10,
+  "project_count": 9,
+  "microsoft": [
+    {
+      "project": "Component Detection",
+      "summary": "Traces vcpkg packages in nested installations back to the correct source manifest.",
+      "status": "Reviewer approved · Open PR",
+      "links": [
+        {
+          "label": "PR #1915",
+          "url": "https://github.com/microsoft/component-detection/pull/1915"
+        },
+        {
+          "label": "Approved review",
+          "url": "https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800"
+        }
+      ]
+    },
+    {
+      "project": "DevSkim",
+      "summary": "Stops .NET 11 projects being flagged as targeting the obsolete .NET Framework 1.1.",
+      "status": "Open PR",
+      "links": [
+        {
+          "label": "PR #802",
+          "url": "https://github.com/microsoft/DevSkim/pull/802"
+        }
+      ]
+    },
+    {
+      "project": "MSAL for Python",
+      "summary": "Clears one managed identity’s cached tokens while preserving other identities’ entries.",
+      "status": "Open PR",
+      "links": [
+        {
+          "label": "PR #999",
+          "url": "https://github.com/AzureAD/microsoft-authentication-library-for-python/pull/999"
+        }
+      ]
+    },
+    {
+      "project": "Application Inspector",
+      "summary": "Corrects XML match locations, report icons and asynchronous match limits.",
+      "status": "3 open PRs",
+      "links": [
+        {
+          "label": "PR #668",
+          "url": "https://github.com/microsoft/ApplicationInspector/pull/668"
+        },
+        {
+          "label": "PR #669",
+          "url": "https://github.com/microsoft/ApplicationInspector/pull/669"
+        },
+        {
+          "label": "PR #670",
+          "url": "https://github.com/microsoft/ApplicationInspector/pull/670"
+        }
+      ]
+    },
+    {
+      "project": "MSTICPy",
+      "summary": "Preserves the 840 distinct network readings in a chart that previously showed only two values.",
+      "status": "Open PR",
+      "links": [
+        {
+          "label": "PR #974",
+          "url": "https://github.com/microsoft/msticpy/pull/974"
+        }
+      ]
+    },
+    {
+      "project": "SARIF-Tools",
+      "summary": "My review prompted a fix that resolves security findings to the correct tool component, with regression coverage.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "PR #119",
+          "url": "https://github.com/microsoft/sarif-tools/pull/119"
+        },
+        {
+          "label": "Author credit",
+          "url": "https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "project": "CycloneDX · Specification",
+      "summary": "Caught impossible calendar dates passing the shared timestamp schema. The author restored validation and added regression cases before merge.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675"
+        }
+      ]
+    },
+    {
+      "project": "SPIFFE · Go SDK",
+      "summary": "Reproduced a timeout test that could hang. The author corrected cleanup order and verified the delayed-connection case before merge.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/spiffe/go-spiffe/pull/467#issuecomment-7514868620"
+        }
+      ]
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "Found that generated clients could omit a required request body. The author’s follow-up requires bodies on nine operations.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "Follow-up & credit",
+          "url": "https://github.com/icann/rst-api-spec/pull/103"
+        },
+        {
+          "label": "My verification",
+          "url": "https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568"
+        }
+      ]
+    },
+    {
+      "project": "NIST · OSCAL",
+      "summary": "Showed how an evaluation error could count as a passing validation test. The contributor added my regression case and separate error reporting.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "Author credit",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522"
+        },
+        {
+          "label": "My verification",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112"
+        }
+      ]
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "Found a one-nanosecond ordering error. The author revised timestamp parsing and added my example as a regression test.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/prometheus/client_python/pull/1266#issuecomment-7749833722"
+        }
+      ]
+    }
+  ],
+  "policy_earlier": [
+    {
+      "title": "DNSSEC root-key rollover",
+      "summary": "Resolver compatibility and reliable transitions.",
+      "url": "https://itp.cdn.icann.org/en/files/domain-name-system-dns-engineering/summary-report-proposed-root-ksk-algorithm-rollover-04-05-2026-en.pdf#page=9"
+    },
+    {
+      "title": "Universal Acceptance",
+      "summary": "Secure support for internationalized domains and email.",
+      "url": "https://itp.cdn.icann.org/en/files/ua-ewg/summary-report-draft-guidelines-advancing-ua-adoption-12-05-2026-en.pdf#page=8"
+    },
+    {
+      "title": "Review oversight",
+      "summary": "Progress milestones and continued security oversight.",
+      "url": "https://itp.cdn.icann.org/en/files/board/summary-report-standard-bylaws-amendment-transition-article-spec-reviews-20-04-2026-en.pdf#page=3"
+    },
+    {
+      "title": "Community-priority evaluation",
+      "summary": "Consistent standards for supporting evidence.",
+      "url": "https://www.icann.org/en/public-comment/proceeding/draft-evaluation-guide-for-community-priority-evaluation-cpe-draft-evaluation-guide-for-community-priority-evaluation-24-03-2026/submissions"
     }
   ]
 }
