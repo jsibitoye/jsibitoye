@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[30 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 17 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
+I authored **[31 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 18 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -101,6 +101,7 @@ I reviewed **[80 pull requests across 48 public repositories](./reviews.md)**. A
 ## Additional merged pull requests
 
 - [abrignoni/iLEAPP #3166](https://github.com/abrignoni/iLEAPP/pull/3166)
+- [securego/gosec #1875](https://github.com/securego/gosec/pull/1875)
 
 <!-- /recent-merges -->
 
