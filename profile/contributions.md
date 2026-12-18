@@ -60,7 +60,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[81 pull requests across 48 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 28 of those PRs.
+I reviewed **[84 pull requests across 50 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 28 of those PRs.
 
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
 - **Microsoft MSTICPy** · I [found that the first point added to a tree always scored zero](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788), even when it was the outlier. The author [changed the code to score points only after completing each tree](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) and [reported finding the outlier in all 30 synthetic cases](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822).
