@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **80 pull requests across 48 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **81 pull requests across 48 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -242,6 +242,7 @@ Each project entry links to my review. **Author update** links to a change the a
 ## Additional reviews
 
 - [fox-it/dissect.target #1999](https://github.com/fox-it/dissect.target/pull/1999)
+- [fox-it/dissect.target #2017](https://github.com/fox-it/dissect.target/pull/2017)
 - [icann/rst-api-spec #101](https://github.com/icann/rst-api-spec/pull/101)
 - [prometheus/prometheus #20890](https://github.com/prometheus/prometheus/pull/20890)
 - [restic/restic #22281](https://github.com/restic/restic/pull/22281)
