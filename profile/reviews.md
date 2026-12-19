@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **88 pull requests across 52 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **89 pull requests across 53 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -246,6 +246,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [fox-it/dissect.target #2017](https://github.com/fox-it/dissect.target/pull/2017)
 - [icann/rst-api-spec #101](https://github.com/icann/rst-api-spec/pull/101)
 - [intelowlproject/IntelOwl #4261](https://github.com/intelowlproject/IntelOwl/pull/4261)
+- [opensearch-project/security-analytics #1877](https://github.com/opensearch-project/security-analytics/pull/1877)
 - [prometheus-community/postgres_exporter #1502](https://github.com/prometheus-community/postgres_exporter/pull/1502)
 - [prometheus/client_python #1300](https://github.com/prometheus/client_python/pull/1300)
 - [prometheus/common #1058](https://github.com/prometheus/common/pull/1058)

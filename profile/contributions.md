@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[33 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 20 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
+I authored **[35 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 22 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -60,7 +60,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[88 pull requests across 52 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 28 of those PRs.
+I reviewed **[89 pull requests across 53 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 28 of those PRs.
 
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
 - **Microsoft MSTICPy** · I [found that the first point added to a tree always scored zero](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788), even when it was the outlier. The author [changed the code to score points only after completing each tree](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) and [reported finding the outlier in all 30 synthetic cases](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822).
@@ -101,6 +101,8 @@ I reviewed **[88 pull requests across 52 public repositories](./reviews.md)**. A
 ## Additional merged pull requests
 
 - [abrignoni/iLEAPP #3166](https://github.com/abrignoni/iLEAPP/pull/3166)
+- [log2timeline/dfdatetime #334](https://github.com/log2timeline/dfdatetime/pull/334)
+- [log2timeline/dfdatetime #335](https://github.com/log2timeline/dfdatetime/pull/335)
 - [seanthegeek/pySigma-backend-google-secops #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)
 - [securego/gosec #1875](https://github.com/securego/gosec/pull/1875)
 - [trailofbits/it-depends #312](https://github.com/trailofbits/it-depends/pull/312)
