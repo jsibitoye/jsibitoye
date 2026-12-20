@@ -37,7 +37,7 @@ jobs:
           pnpm run build
           pnpm run check
         env:
-          SITE_URL: https://portfolio-build.invalid/
+          SITE_URL: https://jsibitoye-portfolio.onrender.com/
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/research-test" --no-save playwright@1.64.1

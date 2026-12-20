@@ -34,7 +34,7 @@ Built-in examples make the first check straightforward. IP country estimates use
 
 ## The latest update
 
-The six-tool dashboard adds a message-first workflow, QR screenshot inspection and recovery guidance for someone who has already clicked or shared information. The merged build passed Linux, Windows, Chromium and Firefox checks before deployment.
+The six-tool dashboard adds a message-first workflow, QR screenshot inspection and recovery guidance for someone who has already clicked or shared information. The merged build passed Linux, Windows, Chromium and Firefox checks before deployment. A subsequent merged accessibility fix keeps the inspection verdict visible after keyboard submission at enlarged text sizes.
 
 ## Try it
 

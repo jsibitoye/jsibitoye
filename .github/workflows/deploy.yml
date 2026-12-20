@@ -2,7 +2,7 @@ name: Build website
 
 on:
   push:
-    branches: [main, feat/portfolio-redesign]
+    branches: [main, feat/portfolio-redesign, 'feature/research-center-redesign-*']
   pull_request:
   workflow_dispatch:
 
@@ -28,6 +28,6 @@ jobs:
       - name: Build static site
         run: pnpm run build
         env:
-          SITE_URL: https://portfolio-build.invalid/
+          SITE_URL: https://jsibitoye-portfolio.onrender.com/
       - name: Check generated pages and local assets
         run: pnpm run check

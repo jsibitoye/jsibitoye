@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-16",
+  "verified_as_of": "2026-12-19",
   "items": [
     {
       "id": "pysigma",
@@ -76,9 +76,91 @@
       "status": "Merged",
       "date": "2026-12-10",
       "url": "https://github.com/CERTCC/SSVC/pull/1285"
+    },
+    {
+      "id": "regipy",
+      "project": "Regipy",
+      "area": "Digital forensics",
+      "title": "Preserving complete registry evidence",
+      "summary": "Enabled full Windows Registry value exports without truncation.",
+      "detail": "I added an opt-in full-value export for recursive Windows Registry reads in both Python and Rust-backed paths. The maintainer rebased my patch, preserved my authorship, and verified 141 parity tests. The change is included in Regipy 6.6.0.",
+      "status": "Released",
+      "role": "Authored patch",
+      "date": "2026-12-19",
+      "url": "https://github.com/mkorman90/regipy/pull/368",
+      "validation_url": "https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d",
+      "validation_label": "Authored commit",
+      "related_url": "https://github.com/mkorman90/regipy/pull/364",
+      "related_label": "My original patch",
+      "release": {
+        "version": "6.6.0",
+        "url": "https://github.com/mkorman90/regipy/releases/tag/6.6.0"
+      }
+    },
+    {
+      "id": "gosec",
+      "project": "Gosec",
+      "area": "Static security analysis",
+      "title": "More precise open-redirect findings",
+      "summary": "Reduced false positives for fixed local redirect paths while retaining unsafe-target detection.",
+      "detail": "I refined G710’s redirect analysis to recognize proven local path prefixes while keeping ambiguous or unsafe targets reportable. The change adds redirect classification, HTTP Location and SSA graph regression checks.",
+      "status": "Merged",
+      "date": "2026-12-18",
+      "url": "https://github.com/securego/gosec/pull/1875"
     }
   ],
   "additional": [
+    {
+      "project": "ssh-audit",
+      "summary": "Corrected advice that treated a larger modulus as a remedy for a post-quantum-only warning.",
+      "url": "https://github.com/jtesta/ssh-audit/pull/417",
+      "date": "2026-12-19"
+    },
+    {
+      "project": "dfDateTime · Go timestamps",
+      "summary": "Preserved UTC instants and local offsets when decoding Go binary timestamps.",
+      "url": "https://github.com/log2timeline/dfdatetime/pull/335",
+      "date": "2026-12-19",
+      "status": "Merged · Pre-release",
+      "release": {
+        "version": "20261219",
+        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219"
+      }
+    },
+    {
+      "project": "dfDateTime · timestamp cache",
+      "summary": "Invalidated cached normalized times after new POSIX or FAT timestamps are parsed.",
+      "url": "https://github.com/log2timeline/dfdatetime/pull/334",
+      "date": "2026-12-19",
+      "status": "Merged · Pre-release",
+      "release": {
+        "version": "20261219",
+        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219"
+      }
+    },
+    {
+      "project": "Trail of Bits · it-depends",
+      "summary": "Preserved npm alias targets across persistent dependency-cache reads and resolution.",
+      "url": "https://github.com/trailofbits/it-depends/pull/312",
+      "date": "2026-12-18"
+    },
+    {
+      "project": "pySigma · Google SecOps backend",
+      "summary": "Rejected unsupported timestamp modifiers instead of silently generating whole-field comparisons.",
+      "url": "https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152",
+      "date": "2026-12-18"
+    },
+    {
+      "project": "iLEAPP",
+      "summary": "Preserved UTC offsets and readable structured values in iOS Device Name reports.",
+      "url": "https://github.com/abrignoni/iLEAPP/pull/3166",
+      "date": "2026-12-17",
+      "status": "Released",
+      "release": {
+        "version": "v2026.5.1",
+        "url": "https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1"
+      }
+    },
     {
       "project": "ZLint",
       "summary": "Corrected classification of legacy onion-service names in certificate checks.",
@@ -110,8 +192,8 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 10,
-  "project_count": 9,
+  "merged_count": 18,
+  "project_count": 16,
   "applications": [
     {
       "project": "Trail",
@@ -124,6 +206,12 @@
       "summary": "Expanded into six on-device tools for checking messages, links, QR codes, IP addresses and files.",
       "status": "Live toolkit · Dec 16, 2026",
       "url": "/projects/evidence-handoff/"
+    },
+    {
+      "project": "Fraud Intelligence Lab",
+      "summary": "Strengthened independent replay of frozen review queues and random-review baselines, and clarified benchmark reproduction without retraining the models.",
+      "status": "Merged research code · Dec 19, 2026",
+      "url": "/projects/credit-card-fraud-detection/"
     }
   ],
   "microsoft": [
@@ -271,6 +359,36 @@
         {
           "label": "Review & fix",
           "url": "https://github.com/prometheus/client_python/pull/1266#issuecomment-7749833722"
+        }
+      ]
+    },
+    {
+      "project": "Microsoft · MSTICPy",
+      "summary": "Found that scoring points during tree construction could assign zero to the first inserted outlier. The author moved scoring after tree completion and reported 30 of 30 planted outliers identified.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "My review",
+          "url": "https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822"
+        }
+      ]
+    },
+    {
+      "project": "OSCAL Compass · Compliance Trestle",
+      "summary": "Compared profile resolution against NIST’s reference resolver and identified incorrect property placement. The author corrected before/after insertion behavior and regression tests before merge.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
+        },
+        {
+          "label": "My verification",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484"
         }
       ]
     }

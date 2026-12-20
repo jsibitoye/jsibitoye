@@ -49,6 +49,6 @@ The offline lab displays recorded results and includes a separate hypothetical w
 
 ## Engineering the research
 
-Eight merged improvements strengthen case review, source verification, and reproducible evaluation. The latest changes validate prediction archives before replay and check daily scenario-level claims against the actual review queues.
+Merged engineering changes strengthen case review, source verification and reproducible evaluation. The latest verification code recalculates frozen retrospective and streaming review queues, independently replays five random-review capacity policies, and rejects ambiguous JSON or invalid metric counts. These are source-level research integrity improvements; the frozen model, data, thresholds and reported results are unchanged.
 
-[Explore the merged improvements](https://github.com/jsibitoye/cc_fraud_detection/pulls?q=is%3Apr+is%3Amerged) · [Archive validation](https://github.com/jsibitoye/cc_fraud_detection/pull/7) · [Scenario replay](https://github.com/jsibitoye/cc_fraud_detection/pull/8)
+[Explore the merged improvements](https://github.com/jsibitoye/cc_fraud_detection/pulls?q=is%3Apr+is%3Amerged) · [Archive validation](https://github.com/jsibitoye/cc_fraud_detection/pull/7) · [Scenario replay](https://github.com/jsibitoye/cc_fraud_detection/pull/8) · [Queue replay](https://github.com/jsibitoye/cc_fraud_detection/pull/9) · [Random-review baselines](https://github.com/jsibitoye/cc_fraud_detection/pull/10) · [Report validation](https://github.com/jsibitoye/cc_fraud_detection/pull/11) · [Reproduction guide](https://github.com/jsibitoye/cc_fraud_detection/pull/12)

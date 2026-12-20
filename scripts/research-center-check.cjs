@@ -109,9 +109,9 @@ assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/M
 assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),6);
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
-assert.equal(await page.locator("#reviews .contribution-row:visible").count(),5);
-assert.equal(await page.locator("#applications .contribution-row:visible").count(),2);
-for(const projectPath of ["account-abuse-monitor","evidence-handoff"]){
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),7);
+assert.equal(await page.locator("#applications .contribution-row:visible").count(),3);
+for(const projectPath of ["account-abuse-monitor","evidence-handoff","credit-card-fraud-detection"]){
   const link=page.locator('#applications a[href="/projects/'+projectPath+'/"]');
   assert.ok(await link.isVisible(),"Missing application case study: "+projectPath);
 }
@@ -133,6 +133,19 @@ async function checkEvidence(section,paths){
 }
 await checkEvidence(page.locator("#velociraptor"),[
   "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee"
+]);
+assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),18);
+assert.match(await page.locator(".contributions-page .page-heading").innerText(),/18 merged security-tool changes across 16 projects/);
+assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
+await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
+await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
+await checkEvidence(page.locator(".additional-contributions"),[
+  "jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
+  "log2timeline/dfdatetime/releases/tag/20261219","trailofbits/it-depends/pull/312",
+  "seanthegeek/pySigma-backend-google-secops/pull/152","abrignoni/iLEAPP/pull/3166","abrignoni/iLEAPP/releases/tag/v2026.5.1"
+]);
+await checkEvidence(page.locator("#reviews"),[
+  "microsoft/msticpy/pull/978#issuecomment-7786212822","oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
 ]);
 await checkEvidence(page.locator("#microsoft"),[
   "microsoft/component-detection/pull/1915","microsoft/component-detection/pull/1915#pullrequestreview-6289985800",
