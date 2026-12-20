@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[35 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 22 were merged by external projects and 13 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
+I authored **[37 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 23 were merged by external projects and 14 in my own repositories. I also co-authored a [Velociraptor fix](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee).
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -101,6 +101,8 @@ I reviewed **[89 pull requests across 53 public repositories](./reviews.md)**. A
 ## Additional merged pull requests
 
 - [abrignoni/iLEAPP #3166](https://github.com/abrignoni/iLEAPP/pull/3166)
+- [jsibitoye/cc_fraud_detection #10](https://github.com/jsibitoye/cc_fraud_detection/pull/10)
+- [jtesta/ssh-audit #417](https://github.com/jtesta/ssh-audit/pull/417)
 - [log2timeline/dfdatetime #334](https://github.com/log2timeline/dfdatetime/pull/334)
 - [log2timeline/dfdatetime #335](https://github.com/log2timeline/dfdatetime/pull/335)
 - [seanthegeek/pySigma-backend-google-secops #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)
