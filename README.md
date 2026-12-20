@@ -11,7 +11,7 @@
 
 ## Open-source security
 
-I contributed **[10 merged changes across 9 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My fixes shipped in pySigma, EVTX and Protobom Storage.
+I contributed **[18 merged changes across 16 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in pySigma, EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
@@ -21,7 +21,7 @@ I contributed **[10 merged changes across 9 security projects](https://github.co
 
 **Microsoft** · My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [7 open PRs across 5 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [28 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [32 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 

@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **89 pull requests across 53 public repositories**. For 28 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **89 pull requests across 53 public repositories**. For 32 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -84,6 +84,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **ICANN · Registry System Testing API**
 
+- [#101 · Validation of nested RDAP base URLs](https://github.com/icann/rst-api-spec/pull/101#pullrequestreview-6402653218)
 - [#97 · Missing request body for an IDN table update](https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322) · [Follow-up issue](https://github.com/icann/rst-api-spec/issues/102) · [Author update](https://github.com/icann/rst-api-spec/pull/103)
 - [#103 · Request bodies across nine API operations](https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568)
 
@@ -93,6 +94,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **YANG models**
 
+- [#1779 · Conflicting IEEE validation paths in overlapping pull requests](https://github.com/YangModels/yang/pull/1779#pullrequestreview-6402653587)
 - [#1776 · Stale validation paths for IEEE 802.1X modules](https://github.com/YangModels/yang/pull/1776#pullrequestreview-6323183718) · [Author update](https://github.com/YangModels/yang/pull/1776#issuecomment-7785369645) · [Follow-up change](https://github.com/YangModels/yang/pull/1779/files)
 
 ## Software supply chain
@@ -132,7 +134,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **SigmaHQ · pySigma**
 
-- [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325)
+- [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325) · [Author update](https://github.com/SigmaHQ/pySigma/pull/698#issuecomment-7864956979)
 - [#690 · Log source fields lost during a partial update](https://github.com/SigmaHQ/pySigma/pull/690#pullrequestreview-6339209722) · [Author update](https://github.com/SigmaHQ/pySigma/pull/690#issuecomment-7731302511)
 - [#634 · Correlation rules with mixed IDs and names](https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142) · [Author update](https://github.com/SigmaHQ/pySigma/pull/695)
 
@@ -143,7 +145,12 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **SigmaHQ · OpenSearch**
 
+- [#115 · Temporary field names that collide with correlation rule fields](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/115#pullrequestreview-6404419241)
 - [#117 · Overlapping field aliases in correlation rules](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/117#pullrequestreview-6353671698)
+
+**OpenSearch · Security Analytics**
+
+- [#1877 · Matching search results to the right rules after a failed query](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728)
 
 **SigmaHQ · Sigma specification**
 
@@ -157,6 +164,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **DFIR-IRIS · Alert grouping**
 
 - [#18 · Grouping alerts by asset name and IP address](https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734) · [Author update](https://github.com/dfir-iris/iris-backend/pull/18#issuecomment-7765581035)
+
+**IntelOwl**
+
+- [#4261 · Repeated parsing of Spamhaus IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938) · [Author update](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) · [Implementation](https://github.com/intelowlproject/IntelOwl/commit/c7024fd074e1b1788b4cfd1270aade54965bd1bd)
 
 **IntelMQ**
 
@@ -179,6 +190,11 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#267 · Interaction between disabled checks and rule groups](https://github.com/oasis-open/cti-stix-validator/pull/267#pullrequestreview-6341711964)
 
+**Dissect · Target**
+
+- [#1999 · Missing registry values and Windows 7 USB timestamps](https://github.com/fox-it/dissect.target/pull/1999#pullrequestreview-6404419011) · [Author update](https://github.com/fox-it/dissect.target/pull/1999#issuecomment-7873406720)
+- [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
+
 **Plaso**
 
 - [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576)
@@ -186,8 +202,13 @@ Each project entry links to my review. **Author update** links to a change the a
 
 ## Monitoring and infrastructure
 
+**AWS Lambda Powertools · Python**
+
+- [#8903 · Metric timestamps carried into the next invocation after a flush](https://github.com/aws-powertools/powertools-lambda-python/pull/8903#pullrequestreview-6418598603)
+
 **Prometheus**
 
+- [#20890 · Histogram bucket assignment for out-of-order and NaN exemplars](https://github.com/prometheus/prometheus/pull/20890#pullrequestreview-6402802792)
 - [#20233 · Time picker behavior when clocks roll back](https://github.com/prometheus/prometheus/pull/20233#pullrequestreview-6323949481)
 
 **Prometheus · Alertmanager**
@@ -198,9 +219,15 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus · Python client**
 
+- [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793)
 - [#1266 · Timestamp ordering at nanosecond precision](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617) · [Author update](https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403) · [Retest](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610)
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
+
+**Prometheus · Common**
+
+- [#1058 · Alert ordering when timestamps tie](https://github.com/prometheus/common/pull/1058#pullrequestreview-6418599587)
+- [#1075 · Exemplar label names after OpenMetrics encoding and decoding](https://github.com/prometheus/common/pull/1075#pullrequestreview-6418600553)
 
 **Prometheus · Node Exporter**
 
@@ -208,12 +235,16 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus · OTLP translator**
 
-- [#100 · Counter names and OpenMetrics migration](https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6365610710)
+- [#100 · Counter names and OpenMetrics migration](https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6365610710) · [Author update](https://github.com/prometheus/otlptranslator/pull/100#issuecomment-7863680265)
 - [#93 · Unit renaming and existing alert queries](https://github.com/prometheus/otlptranslator/pull/93#pullrequestreview-6336186932)
 
 **Prometheus Community · JSON Exporter**
 
 - [#455 · Numeric IDs, null labels and missing readings](https://github.com/prometheus-community/json_exporter/pull/455#pullrequestreview-6322923068) · [Author update](https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-7701352966)
+
+**Prometheus Community · PostgreSQL Exporter**
+
+- [#1502 · Distinguishing long-running transaction alerts from different servers](https://github.com/prometheus-community/postgres_exporter/pull/1502#pullrequestreview-6421357616)
 
 **Prometheus Community · rsyslog Exporter**
 
@@ -225,6 +256,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Gatus**
 
+- [#1929 · Testing when a suite timeout stops the remaining checks](https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431)
 - [#1973 · Certificate expiry calculations on slow responses](https://github.com/TwiN/gatus/pull/1973#pullrequestreview-6350364613) · [Author update](https://github.com/TwiN/gatus/pull/1973#issuecomment-7762290677)
 - [#1791 · Alert counters after maintenance and reload](https://github.com/TwiN/gatus/pull/1791#pullrequestreview-6364059585) · [Author update](https://github.com/TwiN/gatus/pull/1791#issuecomment-7762336428)
 
@@ -234,29 +266,11 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **restic**
 
+- [#22281 · Repeated time units in retention periods](https://github.com/restic/restic/pull/22281#pullrequestreview-6404419456)
 - [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515)
-- [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010)
+- [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [aws-powertools/powertools-lambda-python #8903](https://github.com/aws-powertools/powertools-lambda-python/pull/8903)
-- [fox-it/dissect.target #1999](https://github.com/fox-it/dissect.target/pull/1999)
-- [fox-it/dissect.target #2017](https://github.com/fox-it/dissect.target/pull/2017)
-- [icann/rst-api-spec #101](https://github.com/icann/rst-api-spec/pull/101)
-- [intelowlproject/IntelOwl #4261](https://github.com/intelowlproject/IntelOwl/pull/4261)
-- [opensearch-project/security-analytics #1877](https://github.com/opensearch-project/security-analytics/pull/1877)
-- [prometheus-community/postgres_exporter #1502](https://github.com/prometheus-community/postgres_exporter/pull/1502)
-- [prometheus/client_python #1300](https://github.com/prometheus/client_python/pull/1300)
-- [prometheus/common #1058](https://github.com/prometheus/common/pull/1058)
-- [prometheus/common #1075](https://github.com/prometheus/common/pull/1075)
-- [prometheus/prometheus #20890](https://github.com/prometheus/prometheus/pull/20890)
-- [restic/restic #22281](https://github.com/restic/restic/pull/22281)
-- [SigmaHQ/pySigma-backend-opensearch #115](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/115)
-- [TwiN/gatus #1929](https://github.com/TwiN/gatus/pull/1929)
-- [YangModels/yang #1779](https://github.com/YangModels/yang/pull/1779)
-
 <!-- /recent-reviews -->
 
 ---

@@ -2,7 +2,8 @@
   "researchgate_citations": 275,
   "researchgate_profile": "https://www.researchgate.net/profile/Joshua-Ibitoye-2",
   "coauthored": [
-    "Velocidex/velociraptor#5226"
+    "Velocidex/velociraptor#5226",
+    "mkorman90/regipy#368"
   ],
   "security": [
     "CERTCC/SSVC#1285",
@@ -13,6 +14,13 @@
     "protobom/storage#146",
     "Velocidex/evtx#46",
     "EricZimmerman/evtx#282",
-    "ForensicArtifacts/artifacts#694"
+    "ForensicArtifacts/artifacts#694",
+    "abrignoni/iLEAPP#3166",
+    "log2timeline/dfdatetime#334",
+    "log2timeline/dfdatetime#335",
+    "seanthegeek/pySigma-backend-google-secops#152",
+    "securego/gosec#1875",
+    "trailofbits/it-depends#312",
+    "jtesta/ssh-audit#417"
   ]
 }
