@@ -21,6 +21,7 @@
     "seanthegeek/pySigma-backend-google-secops#152",
     "securego/gosec#1875",
     "trailofbits/it-depends#312",
-    "jtesta/ssh-audit#417"
+    "jtesta/ssh-audit#417",
+    "kalink0/crush-forensics#248"
   ]
 }

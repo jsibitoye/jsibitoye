@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[40 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 16 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
+I authored **[41 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 17 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**18 changes merged across 16 projects**. I authored 16 of these changes and co-authored 2.
+**19 changes merged across 17 projects**. I authored 17 of these changes and co-authored 2.
 
 ### In public releases
 
@@ -27,6 +27,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Forensics and threat intelligence
 
+- **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes are in the [20261219 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261219).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
@@ -102,6 +103,8 @@ I reviewed **[91 pull requests across 53 public repositories](./reviews.md)**. A
 - **[Report validation #11](https://github.com/jsibitoye/cc_fraud_detection/pull/11)** · Rejected duplicate JSON fields, nonfinite numbers and incorrectly typed counts during replay.
 - **[Interactive benchmark guide #12](https://github.com/jsibitoye/cc_fraud_detection/pull/12)** · Added a [no-install comparison](https://fraud-intelligence-lab.onrender.com/#compare) and a local check of the published results.
 - **[Workload and cost checks #13](https://github.com/jsibitoye/cc_fraud_detection/pull/13)** · Added checks that flag inconsistent alert rates and hypothetical cost totals when replaying a report.
+- **[Ranking metrics #14](https://github.com/jsibitoye/cc_fraud_detection/pull/14)** · Added an independent check of average precision and ROC AUC that accounts for tied scores.
+- **[Calibration checks #15](https://github.com/jsibitoye/cc_fraud_detection/pull/15)** · Extended the replay tool to check the Brier score, expected calibration error and all ten calibration bins.
 
 ### Research center
 
@@ -112,12 +115,6 @@ I reviewed **[91 pull requests across 53 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [jsibitoye/cc_fraud_detection #14](https://github.com/jsibitoye/cc_fraud_detection/pull/14)
-- [kalink0/crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)
-
 <!-- /recent-merges -->
 
 ## Early collaborations

@@ -161,8 +161,9 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457)
 
-**DFIR-IRIS · Alert grouping**
+**DFIR-IRIS · Alerts**
 
+- [#15 · Alert sources with overlapping names and the same reference](https://github.com/dfir-iris/iris-backend/pull/15#pullrequestreview-6429901789)
 - [#18 · Grouping alerts by asset name and IP address](https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734) · [Author update](https://github.com/dfir-iris/iris-backend/pull/18#issuecomment-7765581035)
 
 **IntelOwl**
@@ -219,6 +220,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus · Python client**
 
+- [#1307 · Histogram timestamps across OpenMetrics label groups](https://github.com/prometheus/client_python/pull/1307#pullrequestreview-6429887408)
 - [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793)
 - [#1266 · Timestamp ordering at nanosecond precision](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617) · [Author update](https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403) · [Retest](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610)
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
@@ -271,12 +273,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [dfir-iris/iris-backend #15](https://github.com/dfir-iris/iris-backend/pull/15)
-- [prometheus/client_python #1307](https://github.com/prometheus/client_python/pull/1307)
-
 <!-- /recent-reviews -->
 
 ---

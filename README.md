@@ -4,14 +4,14 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="40 public pull requests merged, 24 in external repositories and 16 in my own" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="41 public pull requests merged, 24 in external repositories and 17 in my own" /></picture></a>
   <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="91 pull requests reviewed across 53 repositories" /></picture></a>
   <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="275+ citations on ResearchGate" /></picture></a>
 </p>
 
 ## Open-source security
 
-I contributed **[18 merged changes across 16 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in pySigma, EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
+I contributed **[19 merged changes across 17 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in pySigma, EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
