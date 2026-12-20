@@ -4,8 +4,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="38 public pull requests merged, 23 in external repositories and 15 in my own" /></picture></a>
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="89 pull requests reviewed across 53 repositories" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="40 public pull requests merged, 24 in external repositories and 16 in my own" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="91 pull requests reviewed across 53 repositories" /></picture></a>
   <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="275+ citations on ResearchGate" /></picture></a>
 </p>
 

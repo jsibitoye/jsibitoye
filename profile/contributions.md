@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[38 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 23 were merged by external projects and 15 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
+I authored **[40 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 16 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -72,7 +72,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[89 pull requests across 53 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 32 of those PRs.
+I reviewed **[91 pull requests across 53 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 32 of those PRs.
 
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
@@ -112,6 +112,12 @@ I reviewed **[89 pull requests across 53 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
+
+## Additional merged pull requests
+
+- [jsibitoye/cc_fraud_detection #14](https://github.com/jsibitoye/cc_fraud_detection/pull/14)
+- [kalink0/crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)
+
 <!-- /recent-merges -->
 
 ## Early collaborations
