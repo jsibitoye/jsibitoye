@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **92 pull requests across 53 public repositories**. For 32 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **93 pull requests across 54 public repositories**. For 33 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -161,8 +161,9 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457)
 
-**DFIR-IRIS · Alerts**
+**DFIR-IRIS · Backend**
 
+- [#7 · Backup and restore compatibility with PostgreSQL 17 and 18](https://github.com/dfir-iris/iris-backend/pull/7#pullrequestreview-6431004558)
 - [#15 · Alert sources with overlapping names and the same reference](https://github.com/dfir-iris/iris-backend/pull/15#pullrequestreview-6429901789)
 - [#18 · Grouping alerts by asset name and IP address](https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734) · [Author update](https://github.com/dfir-iris/iris-backend/pull/18#issuecomment-7765581035)
 
@@ -190,6 +191,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **OASIS · STIX validator**
 
 - [#267 · Interaction between disabled checks and rule groups](https://github.com/oasis-open/cti-stix-validator/pull/267#pullrequestreview-6341711964)
+
+**Dissect · NTFS**
+
+- [#72 · Named data streams near the end of an NTFS file record](https://github.com/fox-it/dissect.ntfs/pull/72#pullrequestreview-6431889833)
 
 **Dissect · Target**
 
@@ -269,15 +274,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **restic**
 
 - [#22281 · Repeated time units in retention periods](https://github.com/restic/restic/pull/22281#pullrequestreview-6404419456)
-- [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515)
+- [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515) · [Author reply](https://github.com/restic/restic/pull/21921#issuecomment-7727682231) · [Author update](https://github.com/restic/restic/commit/31d9b29ddea14f7678d483437423f010735f2b64)
 - [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [dfir-iris/iris-backend #7](https://github.com/dfir-iris/iris-backend/pull/7)
-
 <!-- /recent-reviews -->
 
 ---

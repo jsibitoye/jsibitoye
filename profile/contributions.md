@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[42 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 18 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
+I authored **[43 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 19 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -42,7 +42,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Vulnerability management and certificates
 
-- **[ssh-audit #417](https://github.com/jtesta/ssh-audit/pull/417)** · Corrected reports that recommended a larger key when the only warning concerned post-quantum security.
+- **[ssh-audit #417](https://github.com/jtesta/ssh-audit/pull/417)** · Corrected reports that recommended a larger key when the only warning concerned post-quantum security. The [original reporter confirmed the warning was gone](https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572).
 - **[CERT/CC SSVC #1285](https://github.com/CERTCC/SSVC/pull/1285)** · Required explicit time zone offsets on supplied timestamps so systems agree on the instant a record describes.
 - **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing source package](https://github.com/CERTCC/SSVC/issues/1288), corrected the upload path and made the build fail if the package is missing.
 - **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter recognizes v2 onion service names with a wildcard or subdomain.
@@ -73,7 +73,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[92 pull requests across 53 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 32 of those PRs.
+I reviewed **[93 pull requests across 54 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 33 of those PRs.
 
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
@@ -85,6 +85,10 @@ I reviewed **[92 pull requests across 53 public repositories](./reviews.md)**. A
 [Browse the reviews by project →](./reviews.md)
 
 ## Standards discussion
+
+**CNCF · AI agent security** · A contributor [revised the draft’s explanation of token validity after pod deletion](https://github.com/cncf/toc/issues/1942#issuecomment-7488321639). I then [suggested testing access to a protected resource](https://github.com/cncf/toc/issues/1942#issuecomment-7512448271). In the [follow-up experiment](https://github.com/cncf/toc/issues/1942#issuecomment-7525584307), the credentials still identified the caller after S3 denied access.
+
+**SigmaHQ · OpenSearch** · I [tested the same query on keyword and text fields](https://github.com/SigmaHQ/pySigma-backend-opensearch/issues/126#issuecomment-7889510604). The [reporter repeated the test](https://github.com/SigmaHQ/pySigma-backend-opensearch/issues/126#issuecomment-7890339154) and confirmed that the text analyzer removed the brackets the query needed to match.
 
 **OASIS CSAF** · I [showed how the draft could classify a document as valid](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7513687254) when a mandatory test reached no decision. The author [added an undetermined outcome](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7530390630). I [checked the revised rule against eight examples](https://github.com/oasis-tcs/csaf/pull/1785#issuecomment-7609636860).
 
@@ -105,6 +109,8 @@ I reviewed **[92 pull requests across 53 public repositories](./reviews.md)**. A
 - **[Workload and cost checks #13](https://github.com/jsibitoye/cc_fraud_detection/pull/13)** · Added checks that flag inconsistent alert rates and hypothetical cost totals when replaying a report.
 - **[Ranking metrics #14](https://github.com/jsibitoye/cc_fraud_detection/pull/14)** · Added an independent check of average precision and ROC AUC that accounts for tied scores.
 - **[Calibration checks #15](https://github.com/jsibitoye/cc_fraud_detection/pull/15)** · Extended the replay tool to check the Brier score, expected calibration error and all ten calibration bins.
+- **[Uncertainty estimates #16](https://github.com/jsibitoye/cc_fraud_detection/pull/16)** · Added an independent check of uncertainty estimates for five comparisons by resampling seven-day blocks of paired results.
+- **[Precision-recall curves #17](https://github.com/jsibitoye/cc_fraud_detection/pull/17)** · Added checks for incomplete curves and values that disagree with the saved predictions.
 
 ### Research center
 
@@ -115,11 +121,6 @@ I reviewed **[92 pull requests across 53 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [jsibitoye/cc_fraud_detection #16](https://github.com/jsibitoye/cc_fraud_detection/pull/16)
-
 <!-- /recent-merges -->
 
 ## Early collaborations
