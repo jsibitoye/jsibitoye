@@ -60,14 +60,21 @@ await page.locator("#clear").click();assert.equal(await page.locator("#subject")
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
 
-// Serve built pages and their root-relative assets from the same local origin.
-const origin="https://portfolio.test";
-await page.route("**/*",route=>{
-  const url=new URL(route.request().url());
-  if(url.origin!==origin)return route.abort();
-  if(url.pathname.endsWith("/"))url.pathname+="index.html";
-  return route.fulfill({path:path.join(root,url.pathname)});
-});
+// Verification-only branch: read back actual public deployment without mocking HTTP.
+const origin="https://jsibitoye-portfolio.onrender.com";
+for(const [urlPath,marker] of [
+ ["/","18 merged security-tool changes across 16 projects"],
+ ["/contributions/","18 merged security-tool changes across 16 projects"],
+ ["/projects/credit-card-fraud-detection/","independently replays five random-review capacity policies"],
+ ["/projects/evidence-handoff/","A subsequent merged accessibility fix"],
+ ["/resume/","Request by email"]
+]){
+ const response=await page.goto(origin+urlPath,{waitUntil:"domcontentloaded"});
+ assert.equal(response.status(),200,urlPath);
+ if(urlPath!=="/")assert.ok((await page.locator("body").innerText()).includes(marker), "Missing live marker "+urlPath);
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),origin+urlPath);
+ console.log("LIVE 200 and canonical:",urlPath);
+}
 const contributionNav=page.locator("#site-nav").getByRole("link",{name:"Contributions",exact:true});
 async function checkLayout(width,selector){
   await page.evaluate(async()=>{await document.fonts.ready;});
@@ -208,7 +215,7 @@ await page.waitForURL(handoff);
 const table=page.locator("#case-story .prose").getByRole("table");
 for(const width of [320,390]){
   await page.setViewportSize({width,height:960});
-  await page.goto(origin+"/projects/credit-card-fraud-detection/index.html");
+  await page.goto(origin+"/projects/credit-card-fraud-detection/");
   await page.evaluate(async()=>{await document.fonts.ready;});
   assert.ok(await table.isVisible(),"Missing fraud results table at "+width);
   for(const name of ["Outcome","CatBoost","Logistic regression"]){
@@ -233,6 +240,6 @@ for(const width of [320,390]){
   console.log("Fraud results, accessible headers and mobile layout pass",width);
 }
 assert.deepEqual(errors,[]);
-console.log("PASS: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
+console.log("PASS LIVE DEPLOYMENT f76b3e074e2b9c28e57af28dfb5fd0a25e603592: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
