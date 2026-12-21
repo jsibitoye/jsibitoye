@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **93 pull requests across 54 public repositories**. For 33 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **94 pull requests across 55 public repositories**. For 33 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -278,6 +278,11 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
 
 <!-- recent-reviews -->
+
+## Additional reviews
+
+- [fox-it/dissect.fat #52](https://github.com/fox-it/dissect.fat/pull/52)
+
 <!-- /recent-reviews -->
 
 ---
