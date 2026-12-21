@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **95 pull requests across 56 public repositories**. For 33 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **95 pull requests across 56 public repositories**. For 34 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -216,6 +216,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#8903 · Metric timestamps carried into the next invocation after a flush](https://github.com/aws-powertools/powertools-lambda-python/pull/8903#pullrequestreview-6418598603)
 
+**Grafana · Alerting**
+
+- [#800 · Resolving and reopening Jira alerts without creating duplicate issues](https://github.com/grafana/alerting/pull/800#pullrequestreview-6434647014)
+
 **Prometheus**
 
 - [#20890 · Histogram bucket assignment for out-of-order and NaN exemplars](https://github.com/prometheus/prometheus/pull/20890#pullrequestreview-6402802792)
@@ -279,14 +283,9 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#22281 · Repeated time units in retention periods](https://github.com/restic/restic/pull/22281#pullrequestreview-6404419456)
 - [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515) · [Author reply](https://github.com/restic/restic/pull/21921#issuecomment-7727682231) · [Author update](https://github.com/restic/restic/commit/31d9b29ddea14f7678d483437423f010735f2b64) · [Retest](https://github.com/restic/restic/pull/21921#issuecomment-7898190477)
-- [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
+- [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [grafana/alerting #800](https://github.com/grafana/alerting/pull/800)
-
 <!-- /recent-reviews -->
 
 ---

@@ -8,7 +8,7 @@ I authored **[50 merged public pull requests](https://github.com/search?q=author
 
 ## Security tools
 
-**21 changes merged across 18 projects**. I authored 17 of these changes and co-authored 4.
+**24 changes merged across 18 projects**. I authored 20 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -33,7 +33,10 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes are in the [20261219 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261219).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
 - **[Velocidex EVTX #46](https://github.com/Velocidex/evtx/pull/46)** · Added JSON Lines output so tools can process Windows event logs one record at a time.
+- **[Forensic Artifacts #689](https://github.com/ForensicArtifacts/artifacts/pull/689)** · Added definitions for collecting current and rotated Microsoft Configuration Manager logs from clients, consoles, management points and site servers.
 - **[Forensic Artifacts #694](https://github.com/ForensicArtifacts/artifacts/pull/694)** · Added a collection definition for managed macOS privacy permission overrides.
+- **[Forensic Artifacts #695](https://github.com/ForensicArtifacts/artifacts/pull/695)** · Separated per-user Windows environment variables from Explorer shell folder paths while preserving the existing collection of all five Registry keys.
+- **[Forensic Artifacts #696](https://github.com/ForensicArtifacts/artifacts/pull/696)** · Made it possible to collect either Cortana database independently while keeping the option to collect both.
 - **[PyMISP #1529](https://github.com/MISP/PyMISP/pull/1529)** · Fixed CSV attachments so names with accented characters no longer interrupt delivery of emailed statistics.
 
 ### Static analysis and software inventory
@@ -74,7 +77,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 33 of those PRs.
+I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 34 of those PRs.
 
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
@@ -114,6 +117,8 @@ I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. A
 - **[Precision-recall curves #17](https://github.com/jsibitoye/cc_fraud_detection/pull/17)** · Added checks for incomplete curves and values that disagree with the saved predictions.
 - **[Simulated fraud amounts #18](https://github.com/jsibitoye/cc_fraud_detection/pull/18)** · Added checks for the total value of simulated fraud selected for review and the expected value under random selection.
 - **[Probability thresholds #19](https://github.com/jsibitoye/cc_fraud_detection/pull/19)** · Added checks for invalid probability thresholds and reports that claim a threshold for methods that only rank transactions.
+- **[Daily customer reviews #20](https://github.com/jsibitoye/cc_fraud_detection/pull/20)** · Added an optional check of daily customer rankings and review outcomes against the original transaction records.
+- **[Outcome verification #21](https://github.com/jsibitoye/cc_fraud_detection/pull/21)** · Added an opt-in check that replayed fraud labels and scenarios match the authorized source data.
 
 ### Research center
 
@@ -124,15 +129,6 @@ I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [ForensicArtifacts/artifacts #689](https://github.com/ForensicArtifacts/artifacts/pull/689)
-- [ForensicArtifacts/artifacts #695](https://github.com/ForensicArtifacts/artifacts/pull/695)
-- [ForensicArtifacts/artifacts #696](https://github.com/ForensicArtifacts/artifacts/pull/696)
-- [jsibitoye/cc_fraud_detection #20](https://github.com/jsibitoye/cc_fraud_detection/pull/20)
-- [jsibitoye/cc_fraud_detection #21](https://github.com/jsibitoye/cc_fraud_detection/pull/21)
-
 <!-- /recent-merges -->
 
 ## Early collaborations
