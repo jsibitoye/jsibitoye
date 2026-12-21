@@ -3,7 +3,9 @@
   "researchgate_profile": "https://www.researchgate.net/profile/Joshua-Ibitoye-2",
   "coauthored": [
     "Velocidex/velociraptor#5226",
-    "mkorman90/regipy#368"
+    "mkorman90/regipy#368",
+    "abrignoni/iLEAPP#3265",
+    "abrignoni/ALEAPP#2604"
   ],
   "security": [
     "CERTCC/SSVC#1285",

@@ -11,7 +11,9 @@
 
 ## Open-source security
 
-I contributed **[19 merged changes across 17 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in pySigma, EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
+I contributed **[21 merged changes across 18 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in pySigma, EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
+
+**Mobile forensics** · I fixed a [Realm parser](https://github.com/kalink0/crush-forensics/pull/248) that could shift values by one row and report an extra record. The [iLEAPP and ALEAPP maintainer adopted my fix and test database in both tools](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058).
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 

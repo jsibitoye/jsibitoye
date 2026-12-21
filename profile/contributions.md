@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[45 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 21 in my own repositories. Two maintainer PRs also included my code in [Velociraptor](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee) and [Regipy](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d). Those PRs are counted separately below.
+I authored **[45 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 21 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**19 changes merged across 17 projects**. I authored 17 of these changes and co-authored 2.
+**21 changes merged across 18 projects**. I authored 17 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -28,6 +28,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 ### Forensics and threat intelligence
 
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
+- **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes are in the [20261219 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261219).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
@@ -111,6 +112,8 @@ I reviewed **[94 pull requests across 55 public repositories](./reviews.md)**. A
 - **[Calibration checks #15](https://github.com/jsibitoye/cc_fraud_detection/pull/15)** · Extended the replay tool to check the Brier score, expected calibration error and all ten calibration bins.
 - **[Uncertainty estimates #16](https://github.com/jsibitoye/cc_fraud_detection/pull/16)** · Added an independent check of uncertainty estimates for five comparisons by resampling seven-day blocks of paired results.
 - **[Precision-recall curves #17](https://github.com/jsibitoye/cc_fraud_detection/pull/17)** · Added checks for incomplete curves and values that disagree with the saved predictions.
+- **[Simulated fraud amounts #18](https://github.com/jsibitoye/cc_fraud_detection/pull/18)** · Added checks for the total value of simulated fraud selected for review and the expected value under random selection.
+- **[Probability thresholds #19](https://github.com/jsibitoye/cc_fraud_detection/pull/19)** · Added checks for invalid probability thresholds and reports that claim a threshold for methods that only rank transactions.
 
 ### Research center
 
@@ -121,12 +124,6 @@ I reviewed **[94 pull requests across 55 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [jsibitoye/cc_fraud_detection #18](https://github.com/jsibitoye/cc_fraud_detection/pull/18)
-- [jsibitoye/cc_fraud_detection #19](https://github.com/jsibitoye/cc_fraud_detection/pull/19)
-
 <!-- /recent-merges -->
 
 ## Early collaborations

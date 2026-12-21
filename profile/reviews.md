@@ -192,6 +192,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#267 · Interaction between disabled checks and rule groups](https://github.com/oasis-open/cti-stix-validator/pull/267#pullrequestreview-6341711964)
 
+**Dissect · FAT**
+
+- [#52 · Short filename fallback when a long filename fails its checksum](https://github.com/fox-it/dissect.fat/pull/52#pullrequestreview-6433600696)
+
 **Dissect · NTFS**
 
 - [#72 · Named data streams near the end of an NTFS file record](https://github.com/fox-it/dissect.ntfs/pull/72#pullrequestreview-6431889833)
@@ -274,15 +278,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **restic**
 
 - [#22281 · Repeated time units in retention periods](https://github.com/restic/restic/pull/22281#pullrequestreview-6404419456)
-- [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515) · [Author reply](https://github.com/restic/restic/pull/21921#issuecomment-7727682231) · [Author update](https://github.com/restic/restic/commit/31d9b29ddea14f7678d483437423f010735f2b64)
+- [#21921 · Missing snapshot summaries after copying](https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515) · [Author reply](https://github.com/restic/restic/pull/21921#issuecomment-7727682231) · [Author update](https://github.com/restic/restic/commit/31d9b29ddea14f7678d483437423f010735f2b64) · [Retest](https://github.com/restic/restic/pull/21921#issuecomment-7898190477)
 - [#21982 · Snapshot read errors during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [fox-it/dissect.fat #52](https://github.com/fox-it/dissect.fat/pull/52)
-
 <!-- /recent-reviews -->
 
 ---
