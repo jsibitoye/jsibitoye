@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **95 pull requests across 56 public repositories**. For 34 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **99 pull requests across 60 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -150,16 +150,24 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **OpenSearch · Security Analytics**
 
-- [#1877 · Matching search results to the right rules after a failed query](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728)
+- [#1877 · Matching search results to the right rules after a failed query](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728) · [Author update](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074)
 
 **SigmaHQ · Sigma specification**
 
 - [#225 · Splunk field selection after a schema rename](https://github.com/SigmaHQ/sigma-specification/pull/225#pullrequestreview-6322153894)
 - [#217 · EVTX test settings that the runner ignores](https://github.com/SigmaHQ/sigma-specification/pull/217#pullrequestreview-6350363529)
 
+**ElastAlert 2**
+
+- [#1790 · A mapping error blocking audit writes for unrelated chats](https://github.com/jertel/elastalert2/pull/1790#pullrequestreview-6440516027)
+
 **Elastic · Integrations**
 
 - [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457)
+
+**OpenCTI · Recorded Future**
+
+- [#9044 · Alert checkpoints advancing after an unexpected empty page](https://github.com/OpenCTI-Platform/connectors/pull/9044#pullrequestreview-6438140354)
 
 **DFIR-IRIS · Backend**
 
@@ -215,6 +223,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **AWS Lambda Powertools · Python**
 
 - [#8903 · Metric timestamps carried into the next invocation after a flush](https://github.com/aws-powertools/powertools-lambda-python/pull/8903#pullrequestreview-6418598603)
+
+**Fluent Bit**
+
+- [#12890 · Testing nanosecond ordering when recovering stored chunks](https://github.com/fluent/fluent-bit/pull/12890#pullrequestreview-6440410985)
 
 **Grafana · Alerting**
 
@@ -274,6 +286,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1929 · Testing when a suite timeout stops the remaining checks](https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431)
 - [#1973 · Certificate expiry calculations on slow responses](https://github.com/TwiN/gatus/pull/1973#pullrequestreview-6350364613) · [Author update](https://github.com/TwiN/gatus/pull/1973#issuecomment-7762290677)
 - [#1791 · Alert counters after maintenance and reload](https://github.com/TwiN/gatus/pull/1791#pullrequestreview-6364059585) · [Author update](https://github.com/TwiN/gatus/pull/1791#issuecomment-7762336428)
+
+**Backrest**
+
+- [#1521 · Invalid end hours in backup schedules with large cron steps](https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278)
 
 **Kopia**
 

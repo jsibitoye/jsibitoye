@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[50 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 27 were merged by external projects and 23 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[56 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 32 were merged by external projects and 24 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**24 changes merged across 18 projects**. I authored 20 of these changes and co-authored 4.
+**29 changes merged across 21 projects**. I authored 25 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -27,6 +27,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Forensics and threat intelligence
 
+- **LEAPP evidence lookup** · When two files end up with the same name during extraction, the lookup now checks the original evidence path on retry. The [maintainer verified all three reported cases](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) and noted one remaining wildcard edge case. The five merged PRs were [iLEAPP #3213](https://github.com/abrignoni/iLEAPP/pull/3213), [ALEAPP #2599](https://github.com/abrignoni/ALEAPP/pull/2599), [RLEAPP #806](https://github.com/abrignoni/RLEAPP/pull/806), [VLEAPP #547](https://github.com/abrignoni/VLEAPP/pull/547) and [DLEAPP #1117](https://github.com/abrignoni/DLEAPP/pull/1117).
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
 - **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
@@ -77,8 +78,9 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 34 of those PRs.
+I reviewed **[99 pull requests across 60 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 35 of those PRs.
 
+- **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
 - **Microsoft MSTICPy** · I [found that the first point added to a tree always scored zero](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788), even when it was the outlier. The author [changed the code to score points only after completing each tree](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) and [reported finding the outlier in all 30 synthetic cases](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822).
@@ -88,7 +90,13 @@ I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. A
 
 [Browse the reviews by project →](./reviews.md)
 
+## Issue verification
+
+**Plaso · FAT timestamps** · I [checked the libfsfat date function in isolation](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7836722661) at three times on every valid FAT date. The reporter [independently confirmed the fix in all 140,253 cases](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7907890400).
+
 ## Standards discussion
+
+**OCSF · Trace data** · I [showed how using a log timestamp as a span’s start time can distort its duration](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7904213991). The proposer [agreed to include my guidance](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7914396297) on preserving the trace ID when the start time is unknown.
 
 **CNCF · AI agent security** · A contributor [revised the draft’s explanation of token validity after pod deletion](https://github.com/cncf/toc/issues/1942#issuecomment-7488321639). I then [suggested testing access to a protected resource](https://github.com/cncf/toc/issues/1942#issuecomment-7512448271). In the [follow-up experiment](https://github.com/cncf/toc/issues/1942#issuecomment-7525584307), the credentials still identified the caller after S3 denied access.
 
@@ -119,6 +127,7 @@ I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. A
 - **[Probability thresholds #19](https://github.com/jsibitoye/cc_fraud_detection/pull/19)** · Added checks for invalid probability thresholds and reports that claim a threshold for methods that only rank transactions.
 - **[Daily customer reviews #20](https://github.com/jsibitoye/cc_fraud_detection/pull/20)** · Added an optional check of daily customer rankings and review outcomes against the original transaction records.
 - **[Outcome verification #21](https://github.com/jsibitoye/cc_fraud_detection/pull/21)** · Added an opt-in check that replayed fraud labels and scenarios match the authorized source data.
+- **[Relative transaction amounts #22](https://github.com/jsibitoye/cc_fraud_detection/pull/22)** · Added an independent check that rebuilds the baseline ranking from the previous seven days of transactions without using fraud labels.
 
 ### Research center
 
