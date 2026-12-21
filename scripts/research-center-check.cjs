@@ -105,11 +105,11 @@ for(const width of [320,390,430,768,861,1024,1440]){
   assert.equal(await contributionNav.getAttribute("aria-current"),"page");
   console.log("Contribution cards, navigation, layout and evidence targets pass",width);
 }
-assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/Merged\s*·\s*Co-author/i);
+assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/Released\s*·\s*Co-author\s*·\s*v0\.77\.5/i);
 assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),6);
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
-assert.equal(await page.locator("#reviews .contribution-row:visible").count(),7);
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),8);
 assert.equal(await page.locator("#applications .contribution-row:visible").count(),3);
 for(const projectPath of ["account-abuse-monitor","evidence-handoff","credit-card-fraud-detection"]){
   const link=page.locator('#applications a[href="/projects/'+projectPath+'/"]');
@@ -121,7 +121,8 @@ for(const [section,project,status,...paths] of [
   ["#reviews","SPIFFE","Merged","spiffe/go-spiffe/pull/467#issuecomment-7514868620"],
   ["#reviews","ICANN","Open PR","icann/rst-api-spec/pull/103","icann/rst-api-spec/pull/103#pullrequestreview-6356873568"],
   ["#reviews","NIST","Open PR","usnistgov/OSCAL/pull/2298#issuecomment-7515921522","usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112"],
-  ["#reviews","Prometheus","Open PR","prometheus/client_python/pull/1266#issuecomment-7749833722"]
+  ["#reviews","Prometheus","Open PR","prometheus/client_python/pull/1266#issuecomment-7749833722"],
+  ["#reviews","IntelOwl","Open PR","intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584","intelowlproject/IntelOwl/commit/c7024fd074e1b1788b4cfd1270aade54965bd1bd"]
 ]){
   const row=page.locator(section+" .contribution-row").filter({has:page.getByRole("heading",{name:project})});
   assert.equal(await row.locator(".contribution-status").innerText(),"Review incorporated · "+status,project);
@@ -132,15 +133,15 @@ async function checkEvidence(section,paths){
   for(const path of paths)assert.ok(links.includes("https://github.com/"+path),"Missing evidence: "+path);
 }
 await checkEvidence(page.locator("#velociraptor"),[
-  "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee"
+  "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee","Velocidex/velociraptor/releases/tag/v0.77.5"
 ]);
-assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),18);
-assert.match(await page.locator(".contributions-page .page-heading").innerText(),/18 merged security-tool changes across 16 projects/);
+assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),19);
+assert.match(await page.locator(".contributions-page .page-heading").innerText(),/19 merged security-tool changes across 17 projects/);
 assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
 await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
 await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
 await checkEvidence(page.locator(".additional-contributions"),[
-  "jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
+  "kalink0/crush-forensics/pull/248","jtesta/ssh-audit/issues/409#issuecomment-7885462572","jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
   "log2timeline/dfdatetime/releases/tag/20261219","trailofbits/it-depends/pull/312",
   "seanthegeek/pySigma-backend-google-secops/pull/152","abrignoni/iLEAPP/pull/3166","abrignoni/iLEAPP/releases/tag/v2026.5.1"
 ]);

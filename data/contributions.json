@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-19",
+  "verified_as_of": "2026-12-20",
   "items": [
     {
       "id": "pysigma",
@@ -40,14 +40,18 @@
       "title": "Keeping investigation timelines accurate",
       "summary": "Co-authored a fix that stops unset process times from appearing as real dates in forensic tables.",
       "detail": "I co-authored the fix that keeps a running process’s unset end time from appearing as a year-0001 timestamp. The interface leaves the cell blank while preserving the raw value for investigation.",
-      "status": "Merged",
+      "status": "Released",
       "role": "Co-author",
       "date": "2026-12-14",
       "url": "https://github.com/Velocidex/velociraptor/pull/5226",
       "validation_url": "https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee",
       "validation_label": "Merged commit & author credit",
       "related_url": "https://github.com/Velocidex/velociraptor/pull/5225",
-      "related_label": "My original patch"
+      "related_label": "My original patch",
+      "release": {
+        "version": "v0.77.5",
+        "url": "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5"
+      }
     },
     {
       "id": "protobom",
@@ -111,10 +115,18 @@
   ],
   "additional": [
     {
+      "project": "Crush Forensics",
+      "summary": "Corrected legacy Realm Boolean decoding so null markers do not become extra records, preserving values and their byte ranges.",
+      "url": "https://github.com/kalink0/crush-forensics/pull/248",
+      "date": "2026-12-20"
+    },
+    {
       "project": "ssh-audit",
       "summary": "Corrected advice that treated a larger modulus as a remedy for a post-quantum-only warning.",
       "url": "https://github.com/jtesta/ssh-audit/pull/417",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "validation_url": "https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572",
+      "validation_label": "Reporter verification"
     },
     {
       "project": "dfDateTime · Go timestamps",
@@ -192,8 +204,8 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 18,
-  "project_count": 16,
+  "merged_count": 19,
+  "project_count": 17,
   "applications": [
     {
       "project": "Trail",
@@ -209,8 +221,8 @@
     },
     {
       "project": "Fraud Intelligence Lab",
-      "summary": "Strengthened independent replay of frozen review queues and random-review baselines, and clarified benchmark reproduction without retraining the models.",
-      "status": "Merged research code · Dec 19, 2026",
+      "summary": "Extended frozen-result verification to ranking curves, calibration, paired-block uncertainty, workload rates and synthetic amount claims without retraining the models.",
+      "status": "Merged research code · Dec 20, 2026",
       "url": "/projects/credit-card-fraud-detection/"
     }
   ],
@@ -389,6 +401,21 @@
         {
           "label": "My verification",
           "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484"
+        }
+      ]
+    },
+    {
+      "project": "IntelOwl",
+      "summary": "Identified repeated IP-network parsing in the Spamhaus analyzer. The author reproduced my measurements and cached parsed ranges; warm-worker lookup in the last IPv4 range fell from 14.1 to 1.8 ms in the author’s test.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "Author measurements",
+          "url": "https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584"
+        },
+        {
+          "label": "Implementation",
+          "url": "https://github.com/intelowlproject/IntelOwl/commit/c7024fd074e1b1788b4cfd1270aade54965bd1bd"
         }
       ]
     }

@@ -32,7 +32,7 @@
     <h2 id="additional-contributions-title">More merged code</h2>
     <div class="contribution-rows">
       {{ range site.Data.contributions.additional }}
-      <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status | default "Merged" }}</p></div><p>{{ .summary }}</p><div class="evidence-links"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Merged patch<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ with .release }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Release {{ .version }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}</div></article>
+      <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status | default "Merged" }}</p></div><p>{{ .summary }}</p><div class="evidence-links"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Merged patch<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ with .release }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Release {{ .version }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}{{ if .validation_url }}<a href="{{ .validation_url }}" target="_blank" rel="noopener noreferrer">{{ .validation_label }}<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ end }}</div></article>
       {{ end }}
     </div>
   </section>

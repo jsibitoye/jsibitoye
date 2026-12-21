@@ -1,0 +1,9 @@
+# Contribution coverage — December 20, 2026
+
+The selected upstream record increases from 18 to 19 merged security-tool changes across 17 projects. [Crush Forensics #248](https://github.com/kalink0/crush-forensics/pull/248), authored by jsibitoye, merged December 20 at 09:40 UTC. The diff corrects pre-Cluster nullable Boolean decoding and byte ranges; the maintainer explicitly accepted the patch. No stable release inclusion is claimed.
+
+[Velociraptor v0.77.5](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5) explicitly lists #5226; this changes release status only, not the contribution count. The [ssh-audit reporter](https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572) independently confirmed the incorrect modulus recommendation was removed.
+
+[IntelOwl #4261](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) remains open. The author reproduced the review’s parse counts, measured the suggested alternative, and implemented [per-worker caching](https://github.com/intelowlproject/IntelOwl/commit/c7024fd074e1b1788b4cfd1270aade54965bd1bd). The reported timing is specific to the author’s warm-worker test, not production throughput. All seven authored Microsoft submissions and SARIF-Tools #119 remain open in the current check.
+
+Fraud Intelligence Lab PRs [13](https://github.com/jsibitoye/cc_fraud_detection/pull/13), [14](https://github.com/jsibitoye/cc_fraud_detection/pull/14), [15](https://github.com/jsibitoye/cc_fraud_detection/pull/15), [16](https://github.com/jsibitoye/cc_fraud_detection/pull/16), [17](https://github.com/jsibitoye/cc_fraud_detection/pull/17), and [18](https://github.com/jsibitoye/cc_fraud_detection/pull/18) merged December 20 UTC. They extend frozen-result verification, not predictive model performance, and are recorded separately from upstream work. No new dashboard deployment is claimed. Private source records are not published.
