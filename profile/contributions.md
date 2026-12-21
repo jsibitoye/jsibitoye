@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[45 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 24 were merged by external projects and 21 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[50 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 27 were merged by external projects and 23 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -74,7 +74,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[94 pull requests across 55 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 33 of those PRs.
+I reviewed **[95 pull requests across 56 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 33 of those PRs.
 
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
@@ -124,6 +124,15 @@ I reviewed **[94 pull requests across 55 public repositories](./reviews.md)**. A
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
+
+## Additional merged pull requests
+
+- [ForensicArtifacts/artifacts #689](https://github.com/ForensicArtifacts/artifacts/pull/689)
+- [ForensicArtifacts/artifacts #695](https://github.com/ForensicArtifacts/artifacts/pull/695)
+- [ForensicArtifacts/artifacts #696](https://github.com/ForensicArtifacts/artifacts/pull/696)
+- [jsibitoye/cc_fraud_detection #20](https://github.com/jsibitoye/cc_fraud_detection/pull/20)
+- [jsibitoye/cc_fraud_detection #21](https://github.com/jsibitoye/cc_fraud_detection/pull/21)
+
 <!-- /recent-merges -->
 
 ## Early collaborations
