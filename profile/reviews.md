@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **99 pull requests across 60 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **106 pull requests across 64 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -302,6 +302,17 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
+
+## Additional reviews
+
+- [fox-it/dissect.target #1973](https://github.com/fox-it/dissect.target/pull/1973)
+- [google/cloud-forensics-utils #565](https://github.com/google/cloud-forensics-utils/pull/565)
+- [google/timesketch #3927](https://github.com/google/timesketch/pull/3927)
+- [keephq/keep #7041](https://github.com/keephq/keep/pull/7041)
+- [opensearch-project/opensearch-py #1125](https://github.com/opensearch-project/opensearch-py/pull/1125)
+- [prometheus/alertmanager #5813](https://github.com/prometheus/alertmanager/pull/5813)
+- [SigmaHQ/pySigma #704](https://github.com/SigmaHQ/pySigma/pull/704)
+
 <!-- /recent-reviews -->
 
 ---
