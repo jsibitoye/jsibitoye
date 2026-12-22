@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **106 pull requests across 64 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **111 pull requests across 66 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -305,13 +305,18 @@ Each project entry links to my review. **Author update** links to a change the a
 
 ## Additional reviews
 
+- [cloudevents/spec #1419](https://github.com/cloudevents/spec/pull/1419)
+- [duplicati/duplicati #8450](https://github.com/duplicati/duplicati/pull/8450)
 - [fox-it/dissect.target #1973](https://github.com/fox-it/dissect.target/pull/1973)
 - [google/cloud-forensics-utils #565](https://github.com/google/cloud-forensics-utils/pull/565)
 - [google/timesketch #3927](https://github.com/google/timesketch/pull/3927)
+- [icann/rst-api-spec #91](https://github.com/icann/rst-api-spec/pull/91)
 - [keephq/keep #7041](https://github.com/keephq/keep/pull/7041)
+- [kopia/kopia #5930](https://github.com/kopia/kopia/pull/5930)
 - [opensearch-project/opensearch-py #1125](https://github.com/opensearch-project/opensearch-py/pull/1125)
 - [prometheus/alertmanager #5813](https://github.com/prometheus/alertmanager/pull/5813)
 - [SigmaHQ/pySigma #704](https://github.com/SigmaHQ/pySigma/pull/704)
+- [SigmaHQ/pySigma-backend-elasticsearch #319](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
 
 <!-- /recent-reviews -->
 
