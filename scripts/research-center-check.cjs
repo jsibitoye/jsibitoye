@@ -109,9 +109,9 @@ assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/R
 assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),6);
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
-assert.equal(await page.locator("#reviews .contribution-row:visible").count(),8);
-assert.equal(await page.locator("#applications .contribution-row:visible").count(),3);
-for(const projectPath of ["account-abuse-monitor","evidence-handoff","credit-card-fraud-detection"]){
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),13);
+assert.equal(await page.locator("#applications .contribution-row:visible").count(),4);
+for(const projectPath of ["account-abuse-monitor","evidence-handoff","credit-card-fraud-detection","ledgerscope"]){
   const link=page.locator('#applications a[href="/projects/'+projectPath+'/"]');
   assert.ok(await link.isVisible(),"Missing application case study: "+projectPath);
 }
@@ -135,18 +135,21 @@ async function checkEvidence(section,paths){
 await checkEvidence(page.locator("#velociraptor"),[
   "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee","Velocidex/velociraptor/releases/tag/v0.77.5"
 ]);
-assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),31);
-assert.match(await page.locator(".contributions-page .page-heading").innerText(),/31 merged security-tool changes across 22 projects/);
+assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),32);
+assert.match(await page.locator(".contributions-page .page-heading").innerText(),/32 merged security-tool changes across 23 projects/);
 assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
 await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
 await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
 await checkEvidence(page.locator(".additional-contributions"),[
+  "gcs8/truenas-jbod-ui/pull/2122","gcs8/truenas-jbod-ui/pull/1885",
   "SigmaHQ/pySigma-backend-sqlite/pull/25","ForensicArtifacts/artifacts/pull/700","ForensicArtifacts/artifacts/pull/689","ForensicArtifacts/artifacts/pull/695","ForensicArtifacts/artifacts/pull/696","abrignoni/iLEAPP/pull/3213","abrignoni/ALEAPP/pull/2599","abrignoni/DLEAPP/pull/1117","abrignoni/VLEAPP/pull/547","abrignoni/RLEAPP/pull/806","abrignoni/iLEAPP/pull/3265","abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b","abrignoni/ALEAPP/pull/2604","abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3",
   "kalink0/crush-forensics/pull/248","jtesta/ssh-audit/issues/409#issuecomment-7885462572","jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
   "log2timeline/dfdatetime/releases/tag/20261219","trailofbits/it-depends/pull/312",
   "seanthegeek/pySigma-backend-google-secops/pull/152","abrignoni/iLEAPP/pull/3166","abrignoni/iLEAPP/releases/tag/v2026.5.1"
 ]);
 await checkEvidence(page.locator("#reviews"),[
+  "SigmaHQ/pySigma/pull/702","SigmaHQ/pySigma/pull/698","jertel/elastalert2/pull/1796",
+  "microsoft/msticpy/pull/982","duplicati/duplicati/pull/8450",
   "microsoft/msticpy/pull/978#issuecomment-7786212822","oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
 ]);
 await checkEvidence(page.locator("#microsoft"),[
@@ -164,6 +167,33 @@ assert.equal(await page.locator("#policy .policy-history article:visible").count
 const records=await page.locator("#policy article a:visible").evaluateAll(nodes=>nodes.map(a=>a.href));
 assert.equal(new Set(records).size,6);
 for(const record of records)assert.match(record,/^https:\/\/(www|itp\.cdn)\.icann\.org\/en\//);
+
+// Check the project gallery, its full-size figures and the undated demo.
+const studySlugs=["payment-risk-research","ledgerscope","task-scheduling","four-way-traffic-controller","self-healing-network-prototype"];
+for(const width of [320,1440]){
+  await page.setViewportSize({width,height:960});
+  await page.goto(origin+"/projects/");
+  await checkLayout(width);
+  for(const slug of studySlugs){
+    assert.ok(await page.locator('.project-card a[href="/projects/'+slug+'/"]').count(),"Missing project card: "+slug);
+  }
+  for(const slug of studySlugs){
+    await page.goto(origin+"/projects/"+slug+"/");
+    const image=page.locator(".detail-visual img").first();
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(img=>img.decode());
+    assert.ok(await image.getAttribute("alt"),"Missing image description: "+slug);
+    await checkLayout(width);
+    const text=await page.locator("main article").first().innerText();
+    if(slug==="payment-risk-research"){
+      assert.match(text,/April 2024/i);
+      assert.match(text,/June 2025/i);
+    }
+    if(slug==="ledgerscope"||slug==="payment-risk-research")assert.doesNotMatch(text,/\b2026\b/);
+    assert.equal(await page.locator('main a[href*="drive.google.com"]').count(),0);
+  }
+  console.log("Project cards, figures, research dates and layout pass",width);
+}
 
 const handoff=origin+"/projects/evidence-handoff/";
 for(const width of [320,390,1440]){
