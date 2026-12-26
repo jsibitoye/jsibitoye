@@ -84,7 +84,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[158 pull requests across 88 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 65 of those PRs.
+I reviewed **[158 pull requests across 88 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 66 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).

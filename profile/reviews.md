@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **158 pull requests across 88 public repositories**. For 65 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **158 pull requests across 88 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -189,7 +189,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314) · [Follow-up PR](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
 - [#296 · Threat metadata on rules that generate multiple queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/296#pullrequestreview-6367635577)
-- [#319 · Timestamp comparisons in date and keyword fields](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887)
+- [#319 · Timestamp comparisons in date and keyword fields](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887) · [Author reply](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#issuecomment-8090242824)
 - [#320 · Preserving index exclusion order in ElastAlert queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#pullrequestreview-6496474505) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#issuecomment-8034048254)
 
 **SigmaHQ · OpenSearch**
@@ -210,7 +210,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **OpenSearch · Python client**
 
-- [#1125 · Serializing timestamps in zero-dimensional NumPy arrays](https://github.com/opensearch-project/opensearch-py/pull/1125#pullrequestreview-6446620034)
+- [#1125 · Serializing timestamps in zero-dimensional NumPy arrays](https://github.com/opensearch-project/opensearch-py/pull/1125#pullrequestreview-6446620034) · [Author update](https://github.com/opensearch-project/opensearch-py/pull/1125#issuecomment-8090679365) · [Implementation](https://github.com/opensearch-project/opensearch-py/commit/69ba03973ca1ac7cc5720bfe504ba7624e653f9f)
 
 **OpenSearch · Security Analytics**
 
