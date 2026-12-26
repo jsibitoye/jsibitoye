@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **160 pull requests across 88 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **162 pull requests across 88 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -31,7 +31,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Anchore · Syft**
 
-- [#5799 · Duplicate .NET packages when scanning from the publish directory](https://github.com/anchore/syft/pull/5799#pullrequestreview-6506783304) · [Author update](https://github.com/anchore/syft/pull/5799#issuecomment-8073291325)
+- [#5799 · Duplicate .NET packages when scanning from the publish directory](https://github.com/anchore/syft/pull/5799#pullrequestreview-6506783304) · [Author update](https://github.com/anchore/syft/pull/5799#issuecomment-8073291325) · [Retest](https://github.com/anchore/syft/pull/5799#issuecomment-8101080993)
 
 **GUAC**
 
@@ -72,6 +72,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#2467 · Property placement against NIST’s reference resolver](https://github.com/oscal-compass/compliance-trestle/pull/2467#pullrequestreview-6316019684) · [Author update](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415) · [Retest](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484)
 - [#2470 · Filtering controls with missing implementation status](https://github.com/oscal-compass/compliance-trestle/pull/2470#pullrequestreview-6364082765) · [Credited report](https://github.com/oscal-compass/compliance-trestle/issues/2512) · [Follow-up PR](https://github.com/oscal-compass/compliance-trestle/pull/2513)
+- [#2513 · Preserving previous output when combined filters match no controls](https://github.com/oscal-compass/compliance-trestle/pull/2513#pullrequestreview-6516579628)
 
 **CycloneDX · Specification**
 
@@ -121,6 +122,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#97 · Missing request body for an IDN table update](https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322) · [Follow-up issue](https://github.com/icann/rst-api-spec/issues/102) · [Author update](https://github.com/icann/rst-api-spec/pull/103)
 - [#103 · Request bodies across nine API operations](https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568)
 - [#91 · Updating client IDs without supplying a due date](https://github.com/icann/rst-api-spec/pull/91#pullrequestreview-6451014808)
+- [#79 · Conflicting registry data models in submitted test requests](https://github.com/icann/rst-api-spec/pull/79#pullrequestreview-6516611900)
 
 **SPDX · Python tools**
 
@@ -184,6 +186,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#704 · Grouping logons by user and workstation aliases](https://github.com/SigmaHQ/pySigma/pull/704#pullrequestreview-6443781238)
 - [#705 · Nested conditions when exporting multi-field exclusions](https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331)
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
+- [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740)
 
 **SigmaHQ · Elasticsearch**
 
@@ -421,6 +424,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Backrest**
 
 - [#1521 · Invalid end hours in backup schedules with large cron steps](https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278) · [Author update](https://github.com/garethgeorge/backrest/pull/1521#issuecomment-7935674872)
+- [#1503 · Queued backup retries replaced during a schedule reset](https://github.com/garethgeorge/backrest/pull/1503#pullrequestreview-6516705339)
 
 **Duplicati**
 
@@ -447,12 +451,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [icann/rst-api-spec #79](https://github.com/icann/rst-api-spec/pull/79)
-- [oscal-compass/compliance-trestle #2513](https://github.com/oscal-compass/compliance-trestle/pull/2513)
-
 <!-- /recent-reviews -->
 
 ---

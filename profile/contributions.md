@@ -84,7 +84,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[160 pull requests across 88 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 66 of those PRs.
+I reviewed **[162 pull requests across 88 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 66 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
@@ -100,7 +100,7 @@ I reviewed **[160 pull requests across 88 public repositories](./reviews.md)**. 
 
 ## Issue verification
 
-**Plaso · FAT timestamps** · I [checked the libfsfat date function in isolation](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7836722661) at three times on every valid FAT date. The reporter [independently confirmed the fix in all 140,253 cases](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7907890400).
+**Plaso · FAT timestamps** · I [checked the libfsfat date function in isolation](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7836722661) at three times on every valid FAT date. The reporter [independently confirmed the fix in all 140,253 cases](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7907890400). The [libfsfat 20261226 prerelease](https://github.com/libyal/libfsfat/releases/tag/20261226) includes [Joachim Metz’s fix](https://github.com/libyal/libfsfat/commit/83f330af371f6c2524d03d7563321a142c8e74d9).
 
 ## Standards discussion
 
