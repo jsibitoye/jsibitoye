@@ -135,12 +135,13 @@ async function checkEvidence(section,paths){
 await checkEvidence(page.locator("#velociraptor"),[
   "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee","Velocidex/velociraptor/releases/tag/v0.77.5"
 ]);
-assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),19);
-assert.match(await page.locator(".contributions-page .page-heading").innerText(),/19 merged security-tool changes across 17 projects/);
+assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),31);
+assert.match(await page.locator(".contributions-page .page-heading").innerText(),/31 merged security-tool changes across 22 projects/);
 assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
 await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
 await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
 await checkEvidence(page.locator(".additional-contributions"),[
+  "SigmaHQ/pySigma-backend-sqlite/pull/25","ForensicArtifacts/artifacts/pull/700","ForensicArtifacts/artifacts/pull/689","ForensicArtifacts/artifacts/pull/695","ForensicArtifacts/artifacts/pull/696","abrignoni/iLEAPP/pull/3213","abrignoni/ALEAPP/pull/2599","abrignoni/DLEAPP/pull/1117","abrignoni/VLEAPP/pull/547","abrignoni/RLEAPP/pull/806","abrignoni/iLEAPP/pull/3265","abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b","abrignoni/ALEAPP/pull/2604","abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3",
   "kalink0/crush-forensics/pull/248","jtesta/ssh-audit/issues/409#issuecomment-7885462572","jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
   "log2timeline/dfdatetime/releases/tag/20261219","trailofbits/it-depends/pull/312",
   "seanthegeek/pySigma-backend-google-secops/pull/152","abrignoni/iLEAPP/pull/3166","abrignoni/iLEAPP/releases/tag/v2026.5.1"
