@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **158 pull requests across 88 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **160 pull requests across 88 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -447,6 +447,12 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
+
+## Additional reviews
+
+- [icann/rst-api-spec #79](https://github.com/icann/rst-api-spec/pull/79)
+- [oscal-compass/compliance-trestle #2513](https://github.com/oscal-compass/compliance-trestle/pull/2513)
+
 <!-- /recent-reviews -->
 
 ---
