@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-25",
+  "verified_as_of": "2026-12-26",
   "items": [
     {
       "id": "pysigma",
@@ -119,6 +119,15 @@
       "summary": "Preserved the original failed dependency and error reason in nested detection correlations, with regression checks against duplicate errors.",
       "url": "https://github.com/SigmaHQ/pySigma-backend-sqlite/pull/25",
       "date": "2026-12-24"
+    },
+    {
+      "project": "TrueNAS JBOD UI",
+      "summary": "I updated the health check and metrics so operators can tell when a backup report is missing or unreadable, separate from a reported backup failure. The maintainer merged my original commits in a follow-up pull request.",
+      "url": "https://github.com/gcs8/truenas-jbod-ui/pull/2122",
+      "date": "2026-12-23",
+      "status": "Merged · Original commits",
+      "validation_url": "https://github.com/gcs8/truenas-jbod-ui/pull/1885",
+      "validation_label": "My original submission"
     },
     {
       "project": "ForensicArtifacts · PowerShell transcripts",
@@ -282,9 +291,15 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 31,
-  "project_count": 22,
+  "merged_count": 32,
+  "project_count": 23,
   "applications": [
+    {
+      "project": "LedgerScope",
+      "summary": "I linked payments to earlier account changes and built an evidence trail for analysts and reviewers, using two fictional organizations and 10,000 synthetic payments.",
+      "status": "Private demo · Dec 2026",
+      "url": "/projects/ledgerscope/"
+    },
     {
       "project": "Trail",
       "summary": "Deployed an investigation workspace with evidence-linked guidance, verified exports and stronger checks on review history.",
@@ -299,8 +314,8 @@
     },
     {
       "project": "Fraud Intelligence Lab",
-      "summary": "Extended frozen-result verification to ranking curves, calibration, paired-block uncertainty, workload rates and synthetic amount claims without retraining the models.",
-      "status": "Merged research code · Dec 20, 2026",
+      "summary": "I added a check that compares each model’s saved scores with the record frozen before evaluation, so a reviewer can verify the inputs as well as the final metrics.",
+      "status": "Merged research code · Dec 26, 2026",
       "url": "/projects/credit-card-fraud-detection/"
     }
   ],
@@ -390,6 +405,61 @@
   ],
   "reviews": [
     {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I asked for a test that saves and reloads a rule through YAML. It now checks that “on” stays a string and that related rules keep their order and types.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/702"
+        }
+      ]
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I found that expanding a value into several strings could lose case sensitivity after the first result. The fix now preserves it across nested results.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/698"
+        }
+      ]
+    },
+    {
+      "project": "ElastAlert 2",
+      "summary": "I flagged a case where an array lookup on plain text could silently return a character. The author added regression tests for both single-digit and double-digit indexes.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/jertel/elastalert2/pull/1796"
+        }
+      ]
+    },
+    {
+      "project": "Microsoft · MSTICPy",
+      "summary": "I reproduced a crash when an incident contained entities but no alerts. The author added an empty fallback and a test for that incident shape.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/microsoft/msticpy/pull/982"
+        }
+      ]
+    },
+    {
+      "project": "Duplicati",
+      "summary": "I asked for a stricter test of upload speed after a partial rewind. It now catches an old result of one byte per second when the speed should be unknown.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review & fix",
+          "url": "https://github.com/duplicati/duplicati/pull/8450"
+        }
+      ]
+    },
+    {
       "project": "CycloneDX · Specification",
       "summary": "Caught impossible calendar dates passing the shared timestamp schema. The author restored validation and added regression cases before merge.",
       "status": "Review incorporated · Merged",
@@ -455,7 +525,7 @@
     {
       "project": "Microsoft · MSTICPy",
       "summary": "Found that scoring points during tree construction could assign zero to the first inserted outlier. The author moved scoring after tree completion and reported 30 of 30 planted outliers identified.",
-      "status": "Review incorporated · Open PR",
+      "status": "Review incorporated · Merged",
       "links": [
         {
           "label": "My review",
