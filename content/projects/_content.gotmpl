@@ -1,0 +1,29 @@
+{{/* Keep full-size figures as page resources, outside the HTML and search index.
+     Each image in data/project_art.json is split into base64 lines for storage. */}}
+{{ $art := .Site.Data.project_art }}
+{{ range .Site.Data.project_studies }}
+  {{ $slug := .slug }}
+  {{ $cover := printf "/projects/%s/figure.webp" $slug }}
+  {{ $params := merge .params (dict "cover" $cover) }}
+  {{ $body := delimit .body "\n\n" | string }}
+  {{ $content := dict "mediaType" "text/markdown" "value" $body }}
+  {{ $.AddPage (dict
+    "path" $slug
+    "title" .title
+    "weight" (int .weight)
+    "params" $params
+    "content" $content
+  ) }}
+
+  {{ range $name, $key := dict "figure" .art "detail" .extra }}
+    {{ with $key }}
+      {{ $lines := index $art . }}
+      {{ if not $lines }}{{ errorf "Missing project image %s for %s" . $slug }}{{ end }}
+      {{ $image := delimit $lines "" | string | encoding.Base64Decode }}
+      {{ $.AddResource (dict
+        "path" (printf "%s/%s.webp" $slug $name)
+        "content" (dict "mediaType" "image/webp" "value" $image)
+      ) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
