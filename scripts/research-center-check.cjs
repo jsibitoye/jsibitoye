@@ -60,14 +60,21 @@ await page.locator("#clear").click();assert.equal(await page.locator("#subject")
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
 
-// Serve built pages and their root-relative assets from the same local origin.
-const origin="https://portfolio.test";
-await page.route("**/*",route=>{
-  const url=new URL(route.request().url());
-  if(url.origin!==origin)return route.abort();
-  if(url.pathname.endsWith("/"))url.pathname+="index.html";
-  return route.fulfill({path:path.join(root,url.pathname)});
-});
+// Verification-only branch: read back actual public deployment without mocking HTTP.
+const origin="https://jsibitoye-portfolio.onrender.com";
+for(const [urlPath,marker] of [
+ ["/",null],
+ ["/contributions/","31 merged security-tool changes across 22 projects"],
+ ["/projects/credit-card-fraud-detection/","independently replays five random-review capacity policies"],
+ ["/projects/evidence-handoff/","A subsequent merged accessibility fix"],
+ ["/resume/","Request by email"]
+]){
+ const response=await page.goto(origin+urlPath,{waitUntil:"domcontentloaded"});
+ assert.equal(response.status(),200,urlPath);
+ if(marker)assert.ok((await page.locator("body").innerText()).includes(marker),"Missing live marker "+urlPath);
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),origin+urlPath);
+ console.log("LIVE 200 and canonical:",urlPath);
+}
 const contributionNav=page.locator("#site-nav").getByRole("link",{name:"Contributions",exact:true});
 async function checkLayout(width,selector){
   await page.evaluate(async()=>{await document.fonts.ready;});
