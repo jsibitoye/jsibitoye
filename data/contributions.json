@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-20",
+  "verified_as_of": "2026-12-25",
   "items": [
     {
       "id": "pysigma",
@@ -115,6 +115,84 @@
   ],
   "additional": [
     {
+      "project": "pySigma · SQLite backend",
+      "summary": "Preserved the original failed dependency and error reason in nested detection correlations, with regression checks against duplicate errors.",
+      "url": "https://github.com/SigmaHQ/pySigma-backend-sqlite/pull/25",
+      "date": "2026-12-24"
+    },
+    {
+      "project": "ForensicArtifacts · PowerShell transcripts",
+      "summary": "Added collection of PowerShell session transcripts from the default Windows Documents folder.",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/700",
+      "date": "2026-12-22"
+    },
+    {
+      "project": "ForensicArtifacts · Configuration Manager",
+      "summary": "Added default collection definitions for current and rotated Configuration Manager logs.",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/689",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "ForensicArtifacts · Windows Registry",
+      "summary": "Separated environment variables and shell-folder Registry keys while preserving the existing combined selector.",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/695",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "ForensicArtifacts · Cortana",
+      "summary": "Enabled independent collection of either Cortana database while retaining the combined selector.",
+      "url": "https://github.com/ForensicArtifacts/artifacts/pull/696",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "iLEAPP · Evidence lookup",
+      "summary": "Checks the original evidence path after a staged-file lookup misses, avoiding incorrect matches when names collide.",
+      "url": "https://github.com/abrignoni/iLEAPP/pull/3213",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "ALEAPP · Evidence lookup",
+      "summary": "Checks the original evidence path after a staged-file lookup misses, avoiding incorrect matches when names collide.",
+      "url": "https://github.com/abrignoni/ALEAPP/pull/2599",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "DLEAPP · Evidence lookup",
+      "summary": "Checks the original evidence path after a staged-file lookup misses, avoiding incorrect matches when names collide.",
+      "url": "https://github.com/abrignoni/DLEAPP/pull/1117",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "VLEAPP · Evidence lookup",
+      "summary": "Checks the original evidence path after a staged-file lookup misses, avoiding incorrect matches when names collide.",
+      "url": "https://github.com/abrignoni/VLEAPP/pull/547",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "RLEAPP · Evidence lookup",
+      "summary": "Checks the original evidence path after a staged-file lookup misses, avoiding incorrect matches when names collide.",
+      "url": "https://github.com/abrignoni/RLEAPP/pull/806",
+      "date": "2026-12-21"
+    },
+    {
+      "project": "iLEAPP · Realm parser",
+      "summary": "The maintainer ported my nullable Boolean fix and synthetic test database into iLEAPP.",
+      "url": "https://github.com/abrignoni/iLEAPP/pull/3265",
+      "date": "2026-12-21",
+      "status": "Merged · Co-author",
+      "validation_url": "https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b",
+      "validation_label": "Co-authored commit"
+    },
+    {
+      "project": "ALEAPP · Realm parser",
+      "summary": "The maintainer ported the same upstream Realm correction and test database into ALEAPP.",
+      "url": "https://github.com/abrignoni/ALEAPP/pull/2604",
+      "date": "2026-12-21",
+      "status": "Merged · Co-author",
+      "validation_url": "https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3",
+      "validation_label": "Co-authored commit"
+    },
+    {
       "project": "Crush Forensics",
       "summary": "Corrected legacy Realm Boolean decoding so null markers do not become extra records, preserving values and their byte ranges.",
       "url": "https://github.com/kalink0/crush-forensics/pull/248",
@@ -204,8 +282,8 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 19,
-  "project_count": 17,
+  "merged_count": 31,
+  "project_count": 22,
   "applications": [
     {
       "project": "Trail",
