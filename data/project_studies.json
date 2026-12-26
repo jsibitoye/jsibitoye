@@ -1,0 +1,157 @@
+[
+  {
+    "slug": "ledgerscope",
+    "title": "LedgerScope",
+    "weight": 4,
+    "art": "ledger-queue",
+    "extra": "ledger-case",
+    "params": {
+      "summary": "A payment went to a new account 40 minutes after an access change. I built a review workspace that puts both events in front of the analyst.",
+      "eyebrow": "Payment investigations · December 2026",
+      "stage": "Private demo · Synthetic data",
+      "category": "security",
+      "case_study": true,
+      "cover_alt": "LedgerScope review queue showing payment alerts for a fictional business.",
+      "cover_caption": "Payment review queue · Simulated transactions",
+      "role": "I built the payment screening rules, linked identity events to transactions and designed the handoff between analysts and reviewers.",
+      "tags": [
+        "Financial technology",
+        "Payment risk",
+        "Identity",
+        "Python"
+      ],
+      "projects": [
+        "payment-risk-research",
+        "credit-card-fraud-detection",
+        "account-abuse-monitor"
+      ]
+    },
+    "body": [
+      "## A change in payment instructions",
+      "One of the demo payments went to a different account from the vendor’s previous payment. A second record showed that the operator’s privileges had changed 40 minutes earlier. The timing gave the analyst a reason to check the instruction. It left one question unanswered. Had the vendor actually requested the change?",
+      "[Open the payment queue](/projects/ledgerscope/figure.webp)",
+      "## What the reviewer needed",
+      "I designed LedgerScope so the analyst can compare the old and new destinations, inspect the access event and leave a note before submitting the case. The application checks that the analyst owns the case and has recorded evidence.",
+      "In this example, the reviewer sent the case back. The note established what changed, but the file still needed confirmation from a known vendor contact.",
+      "[View the case details](/projects/ledgerscope/detail.webp)",
+      "## What fit into 300 reviews?",
+      "The December 2026 demo uses 10,000 synthetic payments and 572 identity events across two fictional organizations. I tested the ranking separately on 6,000 simulated payments with 234 planted cases.",
+      "With room for 300 reviews, vendor history alone surfaced 131 planted cases. Adding prior account activity surfaced 147. That put **16 more cases** in front of the analyst at the same workload. The result describes this simulation only."
+    ]
+  },
+  {
+    "slug": "payment-risk-research",
+    "title": "From card fraud to cross-border payments",
+    "weight": 5,
+    "art": "fintech",
+    "params": {
+      "summary": "My early work compared two ways to flag unusual card payments. My next question was how a reviewer could explain a decision when money crossed borders.",
+      "eyebrow": "Financial fraud research · 2024–2025",
+      "stage": "Research project and published paper",
+      "category": "ai",
+      "case_study": true,
+      "cover_alt": "The paper’s architecture connects transaction data, anomaly detection, compliance checks and risk scoring across cloud and edge systems.",
+      "cover_caption": "Cross-border payment surveillance · Figure 2, June 2025",
+      "role": "I prepared transaction data, studied supervised and unsupervised fraud detection, and authored the 2025 paper on cross-border surveillance.",
+      "tags": [
+        "Financial research",
+        "Fraud detection",
+        "Machine learning",
+        "FinTech"
+      ],
+      "projects": [
+        "credit-card-fraud-detection",
+        "ledgerscope"
+      ],
+      "links": [
+        {
+          "type": "publication",
+          "label": "Read the June 2025 paper",
+          "url": "https://doi.org/10.55248/gengpi.6.0625.22103"
+        }
+      ]
+    },
+    "body": [
+      "## April 2024 · Two ways to flag a card payment",
+      "Suppose a customer makes a purchase that looks nothing like their usual spending. Is it similar to known fraud, or is it simply unusual?",
+      "In the credit-card fraud project I described in April 2024, I handled missing values and selected transaction features. I used logistic regression to learn from labeled examples and Isolation Forest to identify unusual observations. The methods answer different questions. An unfamiliar purchase can warrant a closer look even when it resembles no known fraud pattern.",
+      "## June 2025 · What changes at the border?",
+      "A payment can look routine to the sender’s bank and still need a check in the recipient’s jurisdiction. In my paper, I proposed dividing that work among software agents. One examines behavior, another scores the payment, and others check for anomalies and apply the rules relevant to the transaction.",
+      "The design gives the reviewer a way to trace a flag back to the behavior or rule that prompted it. The diagram shows the proposed architecture.",
+      "[See the full architecture diagram](/projects/payment-risk-research/figure.webp)",
+      "## Publication",
+      "*Multi-Agent AI Systems for Secure, Transparent, and Compliant Fraud Surveillance in Cross-Border FinTech Operations* appeared in the *International Journal of Research Publication and Reviews*, volume 6, issue 6, pages 9724–9740.",
+      "## Later experiments",
+      "In 2026, I explored two related questions. [Fraud Intelligence Lab](/projects/credit-card-fraud-detection/) tests how to compare models at a fixed review capacity. [LedgerScope](/projects/ledgerscope/) shows what an analyst can do once a payment reaches the queue."
+    ]
+  },
+  {
+    "slug": "task-scheduling",
+    "title": "Scheduling eight jobs under constraints",
+    "weight": 11,
+    "art": "scheduler-time",
+    "params": {
+      "summary": "Three time slots took longer than four in my scheduling experiment. I tested how slot length and task conflicts changed the total time.",
+      "eyebrow": "Algorithms · April–May 2024",
+      "stage": "Private research study",
+      "category": "tools",
+      "case_study": true,
+      "cover_alt": "Chart of total scheduled minutes for different time windows and limits on the number of jobs per window.",
+      "cover_caption": "Scheduling experiment · 2024 report",
+      "role": "I implemented a scheduling heuristic in Python and compared twelve configurations on the same eight tasks.",
+      "tags": [
+        "Python",
+        "Scheduling",
+        "Bin packing",
+        "Optimization"
+      ],
+      "projects": [
+        "self-healing-network-prototype"
+      ]
+    },
+    "body": [
+      "## Which jobs can run together?",
+      "I gave each job a duration and recorded which pairs could never share a slot. My scheduler considered longer jobs first. It placed a job only where the remaining time, the limit on jobs per slot and the conflict table all allowed it.",
+      "## When fewer slots take longer",
+      "I tried 20, 30 and 40-minute slots, each with a limit of one to four jobs. With 40-minute slots and one job per slot, the eight jobs occupied **320 minutes**. Allowing three compatible jobs in each slot cut that to **120 minutes**. Raising the limit to four made no further difference.",
+      "With 20-minute slots and a limit of three jobs, the scheduler used four slots instead of three. Yet it finished in **80 scheduled minutes**, saving 40 minutes.",
+      "[Inspect the original timing chart](/projects/task-scheduling/figure.webp)",
+      "## What I took from the test",
+      "Counting slots alone would have favored the slower plan. For this workload, I needed to compare the full duration of each schedule. These totals measure reserved time in the model, separate from the time Python took to compute a schedule."
+    ]
+  },
+  {
+    "slug": "four-way-traffic-controller",
+    "title": "A four-way traffic controller",
+    "weight": 13,
+    "art": "traffic-simulation",
+    "params": {
+      "summary": "I built a tabletop intersection that skips empty approaches, gives a busy road extra time and then returns to the normal signal sequence.",
+      "eyebrow": "Embedded systems · 2017–2018",
+      "stage": "Final-year engineering project",
+      "category": "tools",
+      "case_study": true,
+      "cover_alt": "Proteus circuit diagram of the controller and four groups of traffic lights.",
+      "cover_caption": "Proteus circuit simulation · 2018",
+      "role": "I designed the control logic, tested the circuit in Proteus and built an Arduino prototype with sensors and LED signals.",
+      "tags": [
+        "Arduino",
+        "Embedded systems",
+        "Simulation",
+        "Control systems"
+      ],
+      "projects": [
+        "task-scheduling"
+      ]
+    },
+    "body": [
+      "## Why give a green light to an empty road?",
+      "A fixed signal cycle can make a driver wait while an empty approach has the right of way. For my final-year project, I explored how a small controller could respond to the traffic it sensed on each of four roads.",
+      "## Making an exception and returning to the cycle",
+      "The controller skips an empty approach. When it detects heavy traffic on one road, it gives that approach 20 seconds of priority. The next decision is just as important. The controller returns to the normal sequence so the other approaches get their turns.",
+      "## From circuit simulation to a working model",
+      "I tested the logic in Proteus and connected an Arduino Uno to sensors and LED signals on a tabletop model. The August 2017 report and 2018 circuit figures document the prototype. Testing took place on the model.",
+      "[Open the original Proteus diagram](/projects/four-way-traffic-controller/figure.webp)"
+    ]
+  }
+]
