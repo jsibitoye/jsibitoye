@@ -32,7 +32,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
 - **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
-- **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes are in the [20261219 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261219).
+- **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes appeared in the 20261219 prerelease and are included in the [20261225 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261225).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
 - **[Velocidex EVTX #46](https://github.com/Velocidex/evtx/pull/46)** · Added JSON Lines output so tools can process Windows event logs one record at a time.
 - **[Forensic Artifacts #689](https://github.com/ForensicArtifacts/artifacts/pull/689)** · Added definitions for collecting current and rotated Microsoft Configuration Manager logs from clients, consoles, management points and site servers.
@@ -44,12 +44,12 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Static analysis and software inventory
 
-- **[gosec #1875](https://github.com/securego/gosec/pull/1875)** · Reduced false alarms in the Go redirect checker for destinations that start with a fixed local path.
+- **[gosec #1875](https://github.com/securego/gosec/pull/1875)** · Reduced false alarms in the Go redirect checker for destinations that start with a fixed local path. [Released in v2.31.0](https://github.com/securego/gosec/releases/tag/v2.31.0).
 - **[Trail of Bits · It Depends #312](https://github.com/trailofbits/it-depends/pull/312)** · Preserved the target package of an npm alias when saving and reopening dependency graphs in SQLite.
 
 ### Vulnerability management and certificates
 
-- **[ssh-audit #417](https://github.com/jtesta/ssh-audit/pull/417)** · Corrected reports that recommended a larger key when the only warning concerned post-quantum security. The [original reporter confirmed the warning was gone](https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572).
+- **[ssh-audit #417](https://github.com/jtesta/ssh-audit/pull/417)** · Corrected reports that recommended a larger key when the only warning concerned post-quantum security. The [original reporter confirmed the warning was gone](https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572). The [v4.0.0 release notes](https://github.com/jtesta/ssh-audit/releases/tag/v4.0.0) credit me by name.
 - **[CERT/CC SSVC #1285](https://github.com/CERTCC/SSVC/pull/1285)** · Required explicit time zone offsets on supplied timestamps so systems agree on the instant a record describes.
 - **[CERT/CC SSVC #1290](https://github.com/CERTCC/SSVC/pull/1290)** · [Reported a missing source package](https://github.com/CERTCC/SSVC/issues/1288), corrected the upload path and made the build fail if the package is missing.
 - **[ZLint #1141](https://github.com/zmap/zlint/pull/1141)** · Corrected how the certificate linter recognizes v2 onion service names with a wildcard or subdomain.
