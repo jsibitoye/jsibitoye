@@ -33,7 +33,7 @@
       "## What the reviewer needed",
       "I designed LedgerScope so the analyst can compare the old and new destinations, inspect the access event and leave a note before submitting the case. The application checks that the analyst owns the case and has recorded evidence.",
       "In this example, the reviewer sent the case back. The note established what changed, but the file still needed confirmation from a known vendor contact.",
-      "[View the case details](/projects/ledgerscope/detail.webp)",
+      "[See the access change linked to this payment](/projects/ledgerscope/detail.webp)",
       "## What fit into 300 reviews?",
       "The demo uses 10,000 synthetic payments and 572 identity events across two fictional organizations. I tested the ranking separately on 6,000 simulated payments with 234 planted cases.",
       "With room for 300 reviews, vendor history alone surfaced 131 planted cases. Adding prior account activity surfaced 147. That put **16 more cases** in front of the analyst at the same workload. The result describes this simulation only."
