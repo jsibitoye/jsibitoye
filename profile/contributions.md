@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[56 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 32 were merged by external projects and 24 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[60 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 34 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**29 changes merged across 21 projects**. I authored 25 of these changes and co-authored 4.
+**31 changes merged across 22 projects**. I authored 27 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -21,6 +21,7 @@ A successful login could hide a later failed login followed by a success. I corr
 **[Protobom Storage · Software inventory](https://github.com/protobom/storage/pull/146)** · [v0.2.2 history](https://github.com/protobom/storage/commits/v0.2.2/)<br>
 Large software bills of materials could exceed SQLite’s limit on parameters in a single statement. I split the writes into smaller batches and tested that a failure rolls back the entire transaction.
 
+- **[pySigma SQLite #25](https://github.com/SigmaHQ/pySigma-backend-sqlite/pull/25)** · When a nested detection rule fails to compile, the error now identifies the original failed dependency and explains why it failed. The [v2.4.0 release notes](https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0) credit my fix.
 - **[iLEAPP #3166](https://github.com/abrignoni/iLEAPP/pull/3166)** · Kept UTC offsets visible in Device Name reports and preserved the remaining entries when one value was unreadable. The [v2026.5.1 release notes](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1) credit the timestamp fix.
 - **[Regipy #368](https://github.com/mkorman90/regipy/pull/368)** · I added an option to export full Windows Registry values without truncation. The maintainer carried [my commit](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d) from [#364](https://github.com/mkorman90/regipy/pull/364) into the merged PR and added a safeguard against cycles. [Released in 6.6.0](https://github.com/mkorman90/regipy/releases/tag/6.6.0).
 - **[Velociraptor #5226](https://github.com/Velocidex/velociraptor/pull/5226)** · A running process could appear to have ended in the year 1. The maintainer built on [my original PR](https://github.com/Velocidex/velociraptor/pull/5225) and [credited me as co-author](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee). The interface now leaves the end time blank while preserving the raw value. [Released in v0.77.5](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
@@ -38,6 +39,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[Forensic Artifacts #694](https://github.com/ForensicArtifacts/artifacts/pull/694)** · Added a collection definition for managed macOS privacy permission overrides.
 - **[Forensic Artifacts #695](https://github.com/ForensicArtifacts/artifacts/pull/695)** · Separated per-user Windows environment variables from Explorer shell folder paths while preserving the existing collection of all five Registry keys.
 - **[Forensic Artifacts #696](https://github.com/ForensicArtifacts/artifacts/pull/696)** · Made it possible to collect either Cortana database independently while keeping the option to collect both.
+- **[Forensic Artifacts #700](https://github.com/ForensicArtifacts/artifacts/pull/700)** · Added a definition for collecting PowerShell transcripts from the default Windows Documents folder, including command output that the history file omits.
 - **[PyMISP #1529](https://github.com/MISP/PyMISP/pull/1529)** · Fixed CSV attachments so names with accented characters no longer interrupt delivery of emailed statistics.
 
 ### Static analysis and software inventory
@@ -76,14 +78,20 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 <!-- recent-microsoft -->
 <!-- /recent-microsoft -->
 
+## Storage infrastructure
+
+**TrueNAS JBOD UI** · I [added a warning and a metric for unavailable backup status](https://github.com/gcs8/truenas-jbod-ui/pull/1885). The maintainer [carried my commits into #2122](https://github.com/gcs8/truenas-jbod-ui/pull/2122). The [merged commit](https://github.com/gcs8/truenas-jbod-ui/commit/f74b7742efbfd1962d321ba07818be8f937d69fc) credits me as co-author. This storage project is separate from the security totals.
+
 ## Code reviews
 
-I reviewed **[111 pull requests across 66 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 35 of those PRs.
+I reviewed **[158 pull requests across 88 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 65 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
+- **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
 - **IntelOwl** · I [identified repeated parsing of the same IP ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938). The author [reproduced my result](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584) and [cached parsed ranges](https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862206808) so each worker could reuse them.
 - **ICANN** · The author [credited my finding](https://github.com/icann/rst-api-spec/issues/102) and [proposed requiring request bodies on nine API operations](https://github.com/icann/rst-api-spec/pull/103/files).
-- **Microsoft MSTICPy** · I [found that the first point added to a tree always scored zero](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788), even when it was the outlier. The author [changed the code to score points only after completing each tree](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) and [reported finding the outlier in all 30 synthetic cases](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822).
+- **Microsoft MSTICPy** · I [reported a crash when an incident had no alerts](https://github.com/microsoft/msticpy/pull/982#pullrequestreview-6484365428). The author [adopted my suggested fix and added tests](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) for both missing and empty alert lists. Microsoft [merged the change](https://github.com/microsoft/msticpy/pull/982).
+- **Earlier MSTICPy review #978** · The first point added to a tree always scored zero, even when it was the outlier. The [author credited my finding and changed when scores are calculated](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96). The author reported finding the outlier in all 30 synthetic cases. The original PR is no longer publicly listed.
 - **Microsoft SARIF Tools** · I showed how the exporter could label a major finding as informational. The [author corrected the rule lookup](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695) and reported 89 passing tests.
 - **NIST OSCAL** · The author [added my regression case](https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522) after I showed how an evaluation error could look like a passing test. I [verified the correction in 36 runs](https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112).
 - **CycloneDX** · I demonstrated that a proposed rule accepted February 29, 2023. The author [restored calendar validation](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675) and [added regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before merge.
@@ -95,6 +103,8 @@ I reviewed **[111 pull requests across 66 public repositories](./reviews.md)**. 
 **Plaso · FAT timestamps** · I [checked the libfsfat date function in isolation](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7836722661) at three times on every valid FAT date. The reporter [independently confirmed the fix in all 140,253 cases](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7907890400).
 
 ## Standards discussion
+
+**OCSF · AI approvals** · I [tested how to distinguish repeated records from separate approvals](https://github.com/ocsf/ocsf-schema/issues/1864#issuecomment-7868623071). The author [credited both suggestions](https://github.com/ocsf/ocsf-schema/issues/1864#issuecomment-7918467118) and [revised the proposed schema](https://github.com/ocsf/ocsf-schema/pull/1865) to record each decision and whether the executing system checked that the operation matched the approval.
 
 **OCSF · Trace data** · I [showed how using a log timestamp as a span’s start time can distort its duration](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7904213991). The proposer [agreed to include my guidance](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7914396297) on preserving the trace ID when the start time is unknown.
 
@@ -128,10 +138,15 @@ I reviewed **[111 pull requests across 66 public repositories](./reviews.md)**. 
 - **[Daily customer reviews #20](https://github.com/jsibitoye/cc_fraud_detection/pull/20)** · Added an optional check of daily customer rankings and review outcomes against the original transaction records.
 - **[Outcome verification #21](https://github.com/jsibitoye/cc_fraud_detection/pull/21)** · Added an opt-in check that replayed fraud labels and scenarios match the authorized source data.
 - **[Relative transaction amounts #22](https://github.com/jsibitoye/cc_fraud_detection/pull/22)** · Added an independent check that rebuilds the baseline ranking from the previous seven days of transactions without using fraud labels.
+- **[Model score verification #23](https://github.com/jsibitoye/cc_fraud_detection/pull/23)** · Added a check that each model’s saved scores match the bytes frozen before evaluation.
 
 ### Research center
 
 **[Independent evaluation center #3](https://github.com/jsibitoye/jsibitoye/pull/3)** · Built [guided evaluations](https://jsibitoye-portfolio.onrender.com/research/) for Trail and Fraud Intelligence Lab, with research sources and a way to record independent findings.
+
+### Portfolio
+
+- **[Contribution records #4](https://github.com/jsibitoye/jsibitoye/pull/4)** · Updated the portfolio to distinguish changes I submitted from fixes maintainers carried into their own pull requests.
 
 ### SEMO
 

@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **111 pull requests across 66 public repositories**. For 35 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **158 pull requests across 88 public repositories**. For 65 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -20,12 +20,18 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Microsoft · MSTICPy**
 
-- [#978 · Zero anomaly score for the first point added to a tree](https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788) · [Author update](https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822) · [Credited fix](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) · [Regression test](https://github.com/microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd)
+- [#982 · Building incident graphs with missing or empty alert lists](https://github.com/microsoft/msticpy/pull/982#pullrequestreview-6484365428) · [Author update](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) · [Merged fix](https://github.com/microsoft/msticpy/pull/982)
+
+**Earlier review · MSTICPy #978** · The [author’s commit](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96) credits my finding that the first point in a tree always scored zero. The [regression test](https://github.com/microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd) is still public. GitHub no longer lists the PR, so it is separate from the totals above.
 
 **Anchore · Grype**
 
 - [#3954 · Duplicate CVSS vectors and lost ratings](https://github.com/anchore/grype/pull/3954#pullrequestreview-6293200115) · [Retest](https://github.com/anchore/grype/pull/3954#pullrequestreview-6302881850)
 - [#3876 · VEX applicability and restored findings](https://github.com/anchore/grype/pull/3876#pullrequestreview-6283320438)
+
+**Anchore · Syft**
+
+- [#5799 · Duplicate .NET packages when scanning from the publish directory](https://github.com/anchore/syft/pull/5799#pullrequestreview-6506783304) · [Author update](https://github.com/anchore/syft/pull/5799#issuecomment-8073291325)
 
 **GUAC**
 
@@ -65,7 +71,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **OSCAL Compass · Compliance Trestle**
 
 - [#2467 · Property placement against NIST’s reference resolver](https://github.com/oscal-compass/compliance-trestle/pull/2467#pullrequestreview-6316019684) · [Author update](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415) · [Retest](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484)
-- [#2470 · Filtering controls with missing implementation status](https://github.com/oscal-compass/compliance-trestle/pull/2470#pullrequestreview-6364082765)
+- [#2470 · Filtering controls with missing implementation status](https://github.com/oscal-compass/compliance-trestle/pull/2470#pullrequestreview-6364082765) · [Credited report](https://github.com/oscal-compass/compliance-trestle/issues/2512) · [Follow-up PR](https://github.com/oscal-compass/compliance-trestle/pull/2513)
 
 **CycloneDX · Specification**
 
@@ -73,10 +79,37 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1246 · Custom task output validation](https://github.com/CycloneDX/specification/pull/1246#pullrequestreview-6336184164) · [Author update](https://github.com/CycloneDX/specification/pull/1246#issuecomment-7709744280)
 - [#1193 · Conditional rules in behavior graphs](https://github.com/CycloneDX/specification/pull/1193#pullrequestreview-6322943946)
 
+**CycloneDX · JavaScript**
+
+- [#1540 · Preserving license text for unknown SPDX identifiers in JSON and XML](https://github.com/CycloneDX/cyclonedx-javascript-library/pull/1540#pullrequestreview-6506626069)
+
+**CycloneDX · Go**
+
+- [#323 · Repeated license properties during XML round trips](https://github.com/CycloneDX/cyclonedx-go/pull/323#pullrequestreview-6502696205)
+
+**CloudEvents · Specification**
+
+- [#1419 · OPC UA version numbers beyond the event attribute limit](https://github.com/cloudevents/spec/pull/1419#pullrequestreview-6451218937) · [Author update](https://github.com/cloudevents/spec/pull/1419#issuecomment-7950044705)
+- [#1423 · Schema identifiers rewritten by JSON-LD prefix expansion](https://github.com/cloudevents/spec/pull/1423#pullrequestreview-6465513362)
+
+**CloudEvents · Python SDK**
+
+- [#336 · Distinguishing standard and URL-safe Base64 in binary extensions](https://github.com/cloudevents/sdk-python/pull/336#pullrequestreview-6472398953) · [Author update](https://github.com/cloudevents/sdk-python/pull/336#issuecomment-7988220564)
+
+**JSON Schema · Test Suite**
+
+- [#1364 · Minute carry when converting a half-hour time zone offset to UTC](https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1364#pullrequestreview-6470676281)
+
 **OCSF · Schema**
 
 - [#1872 · When an attestation closes an event chain](https://github.com/ocsf/ocsf-schema/pull/1872#pullrequestreview-6370603450) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1872#issuecomment-7779974526)
 - [#1869 · Authorization decisions and their numeric IDs](https://github.com/ocsf/ocsf-schema/pull/1869#pullrequestreview-6370602320) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1869#issuecomment-7779975780)
+- [#1876 · AI agent fields and actor requirements in class 6005](https://github.com/ocsf/ocsf-schema/pull/1876#pullrequestreview-6452788576)
+
+**OCSF · Examples**
+
+- [#117 · Distinguishing a DNS query flag from a truncated response](https://github.com/ocsf/examples/pull/117#pullrequestreview-6479679677) · [Author update](https://github.com/ocsf/examples/pull/117#issuecomment-7997337908)
+- [#125 · Session start times across a daylight saving transition](https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145)
 
 **CVE Program · CVE schema**
 
@@ -87,10 +120,15 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#101 · Validation of nested RDAP base URLs](https://github.com/icann/rst-api-spec/pull/101#pullrequestreview-6402653218)
 - [#97 · Missing request body for an IDN table update](https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322) · [Follow-up issue](https://github.com/icann/rst-api-spec/issues/102) · [Author update](https://github.com/icann/rst-api-spec/pull/103)
 - [#103 · Request bodies across nine API operations](https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568)
+- [#91 · Updating client IDs without supplying a due date](https://github.com/icann/rst-api-spec/pull/91#pullrequestreview-6451014808)
 
 **SPDX · Python tools**
 
 - [#925 · Repeated license terms in RDF round trips](https://github.com/spdx/tools-python/pull/925#pullrequestreview-6339208340) · [Author update](https://github.com/spdx/tools-python/pull/925#issuecomment-7714191661)
+
+**SPDX · Go tools**
+
+- [#334 · Nested license alternatives in RDF across different read orders](https://github.com/spdx/tools-golang/pull/334#pullrequestreview-6488775867) · [Author update](https://github.com/spdx/tools-golang/pull/334#issuecomment-8014609333)
 
 **YANG models**
 
@@ -98,6 +136,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1776 · Stale validation paths for IEEE 802.1X modules](https://github.com/YangModels/yang/pull/1776#pullrequestreview-6323183718) · [Author update](https://github.com/YangModels/yang/pull/1776#issuecomment-7785369645) · [Follow-up change](https://github.com/YangModels/yang/pull/1779/files)
 
 ## Software supply chain
+
+**Protobom**
+
+- [#525 · Preventing containment links from becoming circular dependencies](https://github.com/protobom/protobom/pull/525#pullrequestreview-6491858591) · [Author update](https://github.com/protobom/protobom/pull/525#issuecomment-8036024532)
 
 **OpenSSF · Scorecard**
 
@@ -137,16 +179,38 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325) · [Author update](https://github.com/SigmaHQ/pySigma/pull/698#issuecomment-7864956979)
 - [#690 · Log source fields lost during a partial update](https://github.com/SigmaHQ/pySigma/pull/690#pullrequestreview-6339209722) · [Author update](https://github.com/SigmaHQ/pySigma/pull/690#issuecomment-7731302511)
 - [#634 · Correlation rules with mixed IDs and names](https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142) · [Author update](https://github.com/SigmaHQ/pySigma/pull/695)
+- [#626 · Preserving large integer counters written with a decimal suffix](https://github.com/SigmaHQ/pySigma/pull/626#pullrequestreview-6468243260) · [Author update](https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356)
+- [#702 · Preserving taxonomy strings and relationship order in YAML](https://github.com/SigmaHQ/pySigma/pull/702#pullrequestreview-6486989981) · [Author update](https://github.com/SigmaHQ/pySigma/pull/702#issuecomment-8013650415)
+- [#704 · Grouping logons by user and workstation aliases](https://github.com/SigmaHQ/pySigma/pull/704#pullrequestreview-6443781238)
+- [#705 · Nested conditions when exporting multi-field exclusions](https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331)
+- [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
 
 **SigmaHQ · Elasticsearch**
 
-- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314)
+- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314) · [Follow-up PR](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
 - [#296 · Threat metadata on rules that generate multiple queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/296#pullrequestreview-6367635577)
+- [#319 · Timestamp comparisons in date and keyword fields](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887)
+- [#320 · Preserving index exclusion order in ElastAlert queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#pullrequestreview-6496474505) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#issuecomment-8034048254)
 
 **SigmaHQ · OpenSearch**
 
 - [#115 · Temporary field names that collide with correlation rule fields](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/115#pullrequestreview-6404419241)
 - [#117 · Overlapping field aliases in correlation rules](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/117#pullrequestreview-6353671698)
+- [#116 · A two-of-three correlation requiring all three rules](https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/116#pullrequestreview-6502216987)
+
+**SigmaHQ · Athena**
+
+- [#21 · Numeric and mixed event IDs in SQL comparisons](https://github.com/SigmaHQ/pySigma-backend-athena/pull/21#pullrequestreview-6502708582)
+- [#26 · DNS and network queries on typed data with missing fields](https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#pullrequestreview-6502732435)
+
+**SigmaHQ · OCSF pipeline**
+
+- [#53 · Contradictory presence and absence checks for DNS transaction IDs](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972)
+- [#54 · Distinguishing successful and failed Windows logons without a category](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/54#pullrequestreview-6465065645)
+
+**OpenSearch · Python client**
+
+- [#1125 · Serializing timestamps in zero-dimensional NumPy arrays](https://github.com/opensearch-project/opensearch-py/pull/1125#pullrequestreview-6446620034)
 
 **OpenSearch · Security Analytics**
 
@@ -159,15 +223,16 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **ElastAlert 2**
 
-- [#1790 · A mapping error blocking audit writes for unrelated chats](https://github.com/jertel/elastalert2/pull/1790#pullrequestreview-6440516027)
+- [#1790 · A mapping error blocking audit writes for unrelated chats](https://github.com/jertel/elastalert2/pull/1790#pullrequestreview-6440516027) · [Author update](https://github.com/jertel/elastalert2/pull/1790#issuecomment-8003440715)
+- [#1796 · Array indexes applied to strings in alert templates](https://github.com/jertel/elastalert2/pull/1796#pullrequestreview-6472392551) · [Author update](https://github.com/jertel/elastalert2/pull/1796#issuecomment-7978099188)
 
 **Elastic · Integrations**
 
-- [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457)
+- [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457) · [Author update](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724)
 
 **OpenCTI · Recorded Future**
 
-- [#9044 · Alert checkpoints advancing after an unexpected empty page](https://github.com/OpenCTI-Platform/connectors/pull/9044#pullrequestreview-6438140354)
+- [#9044 · Alert checkpoints advancing after an unexpected empty page](https://github.com/OpenCTI-Platform/connectors/pull/9044#pullrequestreview-6438140354) · [Author reply](https://github.com/OpenCTI-Platform/connectors/pull/9044#issuecomment-7944614260)
 
 **DFIR-IRIS · Backend**
 
@@ -188,6 +253,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#571 · Software inventory records without a BOM identifier](https://github.com/MISP/misp-objects/pull/571#pullrequestreview-6318791690)
 
+**MISP · STIX**
+
+- [#154 · Keeping the latest STIX relationship revision in galaxy notes](https://github.com/MISP/misp-stix/pull/154#pullrequestreview-6500020652)
+
 **MISP · PyMISP**
 
 - [#1304 · Date filters across client time zones](https://github.com/MISP/PyMISP/pull/1304#pullrequestreview-6321140797)
@@ -199,6 +268,14 @@ Each project entry links to my review. **Author update** links to a change the a
 **OASIS · STIX validator**
 
 - [#267 · Interaction between disabled checks and rule groups](https://github.com/oasis-open/cti-stix-validator/pull/267#pullrequestreview-6341711964)
+
+**Google · Cloud Forensics Utils**
+
+- [#565 · Checking free space in the actual download directory](https://github.com/google/cloud-forensics-utils/pull/565#pullrequestreview-6443753805)
+
+**Google · Timesketch**
+
+- [#3927 · Concurrent workers marking data sources ready before locking the timeline](https://github.com/google/timesketch/pull/3927#pullrequestreview-6446752074)
 
 **Dissect · FAT**
 
@@ -212,17 +289,38 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#1999 · Missing registry values and Windows 7 USB timestamps](https://github.com/fox-it/dissect.target/pull/1999#pullrequestreview-6404419011) · [Author update](https://github.com/fox-it/dissect.target/pull/1999#issuecomment-7873406720)
 - [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
+- [#1973 · Recovering rotated authentication logs after a parsing error](https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687)
 
 **Plaso**
 
-- [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576)
+- [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576) · [Author update](https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275)
 - [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790)
+- [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270)
+- [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774)
 
 ## Monitoring and infrastructure
 
 **AWS Lambda Powertools · Python**
 
 - [#8903 · Metric timestamps carried into the next invocation after a flush](https://github.com/aws-powertools/powertools-lambda-python/pull/8903#pullrequestreview-6418598603)
+- [#8956 · Closing trace segments when an async iterator stops early](https://github.com/aws-powertools/powertools-lambda-python/pull/8956#pullrequestreview-6479680720)
+- [#8957 · Concurrent calls during a failed circuit breaker election](https://github.com/aws-powertools/powertools-lambda-python/pull/8957#pullrequestreview-6484406576)
+
+**Coroot**
+
+- [#1099 · Alert timing after a missing PostgreSQL report](https://github.com/coroot/coroot/pull/1099#pullrequestreview-6488759823)
+
+**Datadog · Python client**
+
+- [#1033 · Timestamped and ordinary counts sharing a metric name](https://github.com/DataDog/datadogpy/pull/1033#pullrequestreview-6473994230) · [Author update](https://github.com/DataDog/datadogpy/pull/1033#issuecomment-7987319638)
+
+**Datadog · Serverless Functions**
+
+- [#1302 · Skipped and failed logs in the forwarded log count](https://github.com/DataDog/datadog-serverless-functions/pull/1302#pullrequestreview-6481510767) · [Author reply](https://github.com/DataDog/datadog-serverless-functions/pull/1302#issuecomment-7997774659)
+
+**Django Simple History**
+
+- [#1664 · Duplicate history records exactly at the cleanup cutoff](https://github.com/django-commons/django-simple-history/pull/1664#pullrequestreview-6465066823)
 
 **Fluent Bit**
 
@@ -231,25 +329,34 @@ Each project entry links to my review. **Author update** links to a change the a
 **Grafana · Alerting**
 
 - [#800 · Resolving and reopening Jira alerts without creating duplicate issues](https://github.com/grafana/alerting/pull/800#pullrequestreview-6434647014)
+- [#810 · Retrying Jira transitions after a successful issue update](https://github.com/grafana/alerting/pull/810#pullrequestreview-6452813833) · [Author update](https://github.com/grafana/alerting/pull/810#issuecomment-7944610958)
+
+**Keep**
+
+- [#7041 · Zabbix suppression messages that include a duration](https://github.com/keephq/keep/pull/7041#pullrequestreview-6443556286) · [Author update](https://github.com/keephq/keep/pull/7041#issuecomment-7918564790)
 
 **Prometheus**
 
 - [#20890 · Histogram bucket assignment for out-of-order and NaN exemplars](https://github.com/prometheus/prometheus/pull/20890#pullrequestreview-6402802792)
 - [#20233 · Time picker behavior when clocks roll back](https://github.com/prometheus/prometheus/pull/20233#pullrequestreview-6323949481)
+- [#21021 · Stale series after consecutive reloads of duplicate alert rules](https://github.com/prometheus/prometheus/pull/21021#pullrequestreview-6506744707)
 
 **Prometheus · Alertmanager**
 
 - [#5868 · Receiver names in webhooks and dashboard links](https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706)
 - [#5866 · Literal and templated OpsGenie responder types](https://github.com/prometheus/alertmanager/pull/5866#pullrequestreview-6370600593) · [Author update](https://github.com/prometheus/alertmanager/pull/5866#issuecomment-7770165535)
 - [#5775 · Webhook cancellation and dropped events](https://github.com/prometheus/alertmanager/pull/5775#pullrequestreview-6343428098)
+- [#5813 · Duplicate mute intervals in incident timelines](https://github.com/prometheus/alertmanager/pull/5813#pullrequestreview-6446662840) · [Author reply](https://github.com/prometheus/alertmanager/pull/5813#issuecomment-8061643573)
+- [#5879 · Receiver names in recorded alert inhibition events](https://github.com/prometheus/alertmanager/pull/5879#pullrequestreview-6476128517) · [Author update](https://github.com/prometheus/alertmanager/pull/5879#issuecomment-7987251950)
 
 **Prometheus · Python client**
 
 - [#1307 · Histogram timestamps across OpenMetrics label groups](https://github.com/prometheus/client_python/pull/1307#pullrequestreview-6429887408)
-- [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793)
+- [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793) · [Author update](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6472398193)
 - [#1266 · Timestamp ordering at nanosecond precision](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617) · [Author update](https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403) · [Retest](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610)
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
+- [#1308 · Exemplar labels changing the parsed histogram count](https://github.com/prometheus/client_python/pull/1308#pullrequestreview-6486982453) · [Author update](https://github.com/prometheus/client_python/pull/1308#issuecomment-8028728531)
 
 **Prometheus · Common**
 
@@ -268,14 +375,36 @@ Each project entry links to my review. **Author update** links to a change the a
 **Prometheus Community · JSON Exporter**
 
 - [#455 · Numeric IDs, null labels and missing readings](https://github.com/prometheus-community/json_exporter/pull/455#pullrequestreview-6322923068) · [Author update](https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-7701352966)
+- [#498 · Distinguishing JSON null from the string “null”](https://github.com/prometheus-community/json_exporter/pull/498#pullrequestreview-6491862247) · [Author update](https://github.com/prometheus-community/json_exporter/pull/498#issuecomment-8032385957)
 
 **Prometheus Community · PostgreSQL Exporter**
 
 - [#1502 · Distinguishing long-running transaction alerts from different servers](https://github.com/prometheus-community/postgres_exporter/pull/1502#pullrequestreview-6421357616)
+- [#1519 · PostgreSQL 18 autovacuum limits in overdue vacuum alerts](https://github.com/prometheus-community/postgres_exporter/pull/1519#pullrequestreview-6500021168)
 
 **Prometheus Community · rsyslog Exporter**
 
 - [#29 · Percentile records overwriting action counters](https://github.com/prometheus-community/rsyslog_exporter/pull/29#pullrequestreview-6345224358) · [Author update](https://github.com/prometheus-community/rsyslog_exporter/pull/29#issuecomment-7726910055)
+
+**Prometheus · StatsD Exporter**
+
+- [#768 · Set gauges expiring before the first flush](https://github.com/prometheus/statsd_exporter/pull/768#pullrequestreview-6454582517) · [Author update](https://github.com/prometheus/statsd_exporter/pull/768#issuecomment-7976190112)
+
+**Prometheus Community · smartctl Exporter**
+
+- [#412 · A failing drive status returned alongside a log read error](https://github.com/prometheus-community/smartctl_exporter/pull/412#pullrequestreview-6490222979) · [Author update](https://github.com/prometheus-community/smartctl_exporter/pull/412#issuecomment-8033624866)
+
+**Prometheus Community · Yet Another CloudWatch Exporter**
+
+- [#1966 · Missing CloudWatch samples and alerts that depend on an absent series](https://github.com/prometheus-community/yet-another-cloudwatch-exporter/pull/1966#pullrequestreview-6468320363)
+
+**Prometheus Community · Pyrra**
+
+- [#2091 · Label filters lost when listing different objective types together](https://github.com/prometheus-community/pyrra/pull/2091#pullrequestreview-6496471743)
+
+**Thanos**
+
+- [#9209 · Distinguishing a metric header without a sample from a zero value](https://github.com/thanos-io/thanos/pull/9209#pullrequestreview-6487104497)
 
 **DNSControl**
 
@@ -286,14 +415,30 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1929 · Testing when a suite timeout stops the remaining checks](https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431)
 - [#1973 · Certificate expiry calculations on slow responses](https://github.com/TwiN/gatus/pull/1973#pullrequestreview-6350364613) · [Author update](https://github.com/TwiN/gatus/pull/1973#issuecomment-7762290677)
 - [#1791 · Alert counters after maintenance and reload](https://github.com/TwiN/gatus/pull/1791#pullrequestreview-6364059585) · [Author update](https://github.com/TwiN/gatus/pull/1791#issuecomment-7762336428)
+- [#1718 · A new heartbeat arriving before the startup timer expires](https://github.com/TwiN/gatus/pull/1718#pullrequestreview-6470704880)
+- [#1914 · False alerts when a skipped step resumes](https://github.com/TwiN/gatus/pull/1914#pullrequestreview-6465509750) · [Author update](https://github.com/TwiN/gatus/pull/1914#issuecomment-7965227865)
 
 **Backrest**
 
-- [#1521 · Invalid end hours in backup schedules with large cron steps](https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278)
+- [#1521 · Invalid end hours in backup schedules with large cron steps](https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278) · [Author update](https://github.com/garethgeorge/backrest/pull/1521#issuecomment-7935674872)
+
+**Duplicati**
+
+- [#8450 · Resetting reported transfer speed after a partial rewind](https://github.com/duplicati/duplicati/pull/8450#pullrequestreview-6451218229) · [Author update](https://github.com/duplicati/duplicati/pull/8450#issuecomment-7933741674)
+- [#8486 · Misleading read totals after rewinding a stream](https://github.com/duplicati/duplicati/pull/8486#pullrequestreview-6465210964)
+
+**K8up**
+
+- [#1328 · Distinguishing snapshot listing failures from empty results](https://github.com/k8up-io/k8up/pull/1328#pullrequestreview-6491875993)
 
 **Kopia**
 
 - [#5872 · Snapshots scheduled in a skipped hour](https://github.com/kopia/kopia/pull/5872#pullrequestreview-6323118802) · [Author update](https://github.com/kopia/kopia/pull/5872#issuecomment-7684930643)
+- [#5930 · Alerting when repeated snapshot attempts never finish](https://github.com/kopia/kopia/pull/5930#pullrequestreview-6449283090) · [Author update](https://github.com/kopia/kopia/pull/5930#issuecomment-7963697430)
+
+**resticprofile**
+
+- [#732 · Backup freshness alerts after a failed retry](https://github.com/creativeprojects/resticprofile/pull/732#pullrequestreview-6490223542) · [Author update](https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8064265401) · [Retest](https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8067638029)
 
 **restic**
 
@@ -302,22 +447,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [cloudevents/spec #1419](https://github.com/cloudevents/spec/pull/1419)
-- [duplicati/duplicati #8450](https://github.com/duplicati/duplicati/pull/8450)
-- [fox-it/dissect.target #1973](https://github.com/fox-it/dissect.target/pull/1973)
-- [google/cloud-forensics-utils #565](https://github.com/google/cloud-forensics-utils/pull/565)
-- [google/timesketch #3927](https://github.com/google/timesketch/pull/3927)
-- [icann/rst-api-spec #91](https://github.com/icann/rst-api-spec/pull/91)
-- [keephq/keep #7041](https://github.com/keephq/keep/pull/7041)
-- [kopia/kopia #5930](https://github.com/kopia/kopia/pull/5930)
-- [opensearch-project/opensearch-py #1125](https://github.com/opensearch-project/opensearch-py/pull/1125)
-- [prometheus/alertmanager #5813](https://github.com/prometheus/alertmanager/pull/5813)
-- [SigmaHQ/pySigma #704](https://github.com/SigmaHQ/pySigma/pull/704)
-- [SigmaHQ/pySigma-backend-elasticsearch #319](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
-
 <!-- /recent-reviews -->
 
 ---
