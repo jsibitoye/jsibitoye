@@ -7,9 +7,49 @@
 <article class="container detail-page{{ if .Params.case_study }} case-study{{ end }}">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ if $isResearch }}Research{{ else }}Work{{ end }}</a></nav>
   <header class="detail-heading"><p class="eyebrow">{{ if $isResearch }}{{ .Params.publication_short }} · {{ .Date.Format "2006" }}{{ else }}{{ .Params.eyebrow | default "Engineering project" }}{{ if .Params.case_study }} · Case study{{ end }}{{ end }}</p><h1>{{ .Title }}</h1><p class="detail-summary">{{ .Params.summary }}</p></header>
+  {{ if eq .RelPermalink "/projects/ledgerscope/" }}<div class="pf-hub"><a href="#demo">Try the payment review ↓</a><a href="/projects/payment-risk-research/">Explore the research</a></div>{{ end }}
+  {{ if eq .RelPermalink "/projects/payment-risk-research/" }}<div class="pf-hub"><a href="/projects/ledgerscope/#demo">Try the payment review</a><a href="/research/#finance-paper">View the publication</a></div>{{ end }}
   {{ if $isAam }}{{ partial "aam-workflow.html" . }}
   {{ else if and (eq .Section "projects") (not (in .RelPermalink "credit-card")) (not $isContinuity) }}<div class="detail-visual">{{ partial "project-visual.html" . }}</div>{{ end }}
   {{ if or $isContinuity $isMariveno $isFieldops }}<nav class="case-jumps" aria-label="On this page"><a href="#case-story">The project</a>{{ if $isContinuity }}<a href="#continuity-replay">Try the recovery replay</a>{{ else if $isMariveno }}<a href="#mariveno-walkthrough">Explore the workflow</a>{{ else }}<a href="#fieldops-checklist">Build a checklist</a>{{ end }}</nav>{{ end }}
+  {{ if eq .RelPermalink "/projects/ledgerscope/" }}
+  <section class="pf-ledger" id="demo" aria-labelledby="case-lab-title" data-pf-case>
+    <p class="eyebrow">LedgerScope · Interactive simulation</p>
+    <h2 id="case-lab-title">Would you release this payment?</h2>
+    <p>You’re reviewing a vendor payment. Inspect the three records, then decide what to do. All details are fictional. Your decisions stay on this page.</p>
+    <div class="pf-grid">
+      <div class="pf-panel">
+        <p class="eyebrow">PAY-4522 · Riverbend Logistics</p>
+        <strong class="pf-amount">$38,425.00</strong>
+        <p>09:15 UTC · Pending review</p>
+        <details><summary>Payment instructions</summary><p>The operator submitted this payment to destination DST-101-B. The amount exceeds the $25,000 review limit.</p></details>
+        <details><summary>Previous payment</summary><p>The last payment to this vendor used DST-101. No confirmation of the change is attached to the new instruction.</p></details>
+        <details><summary>Account activity</summary><p>At 08:35 UTC operator OP-21 gained privileges. The same operator identifier appears on the payment 40 minutes later.</p></details>
+      </div>
+      <div class="pf-panel">
+        <div data-interactive hidden>
+          <p class="eyebrow" data-seen role="status">0 of 3 records inspected</p>
+          <h3 id="action-title">Your decision</h3>
+          <div class="pf-choice" role="group" aria-labelledby="action-title">
+            <button type="button" data-choice="release" aria-pressed="false">Release the payment</button>
+            <button type="button" data-choice="verify" aria-pressed="false">Hold and verify with the vendor</button>
+            <button type="button" data-choice="fraud" aria-pressed="false">Classify it as confirmed fraud</button>
+          </div>
+          <p class="pf-decision" data-decision role="status"></p>
+          <div class="pf-utility"><a class="pf-link" href="/projects/ledgerscope/detail.webp">View the linked event</a><button type="button" data-restart>Start again</button></div>
+        </div>
+        <noscript><p>The reviewer returned the case for independent confirmation from a known vendor contact. The new destination and the privilege change warrant a hold while the analyst verifies the instruction.</p></noscript>
+      </div>
+    </div>
+    <div class="pf-budget">
+      <h3>What if the team has only 300 review slots?</h3>
+      <p>Compare two recorded results from a separate test of 6,000 synthetic payments. Both rankings use the same 300 slots.</p>
+      <label hidden><input type="checkbox" data-score-toggle> Include prior account activity alongside vendor history</label>
+      <meter min="0" max="234" value="131" aria-label="Planted cases in the review queue">131 of 234</meter>
+      <output aria-live="polite">131 of 234 planted cases surfaced with vendor history alone.</output>
+    </div>
+  </section>
+  {{ end }}
   <div class="detail-grid" id="case-story"><div class="prose">{{ if $isResearch }}{{ partial "research-brief.html" . }}{{ else }}{{ .Content }}{{ end }}
     {{ if $isResearch }}<div class="citation-note"><h2>Publication details</h2><p>{{ .Title }}. <em>{{ .Params.publication }}</em>, {{ .Date.Format "2006" }}.</p>{{ with .Params.doi }}<p>DOI: <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}<span class="sr-only"> (opens in a new tab)</span></a></p>{{ end }}</div>{{ end }}
   </div><aside class="detail-aside" aria-label="Project and publication resources">
