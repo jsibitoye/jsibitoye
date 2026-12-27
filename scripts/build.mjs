@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import hugo from 'hugo-extended';
@@ -25,7 +25,9 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 // Hugo can generate a permissive robots.txt over a static file. Use our explicit policy last.
 const robots = readFileSync('static/robots.txt', 'utf8');
 if (!/^User-agent: [*]\s+Disallow: \/\s*$/m.test(robots)) throw new Error('Missing crawler policy');
-copyFileSync('static/robots.txt', 'public/robots.txt');
+if (!/^User-agent: Googlebot\s+User-agent: Google-InspectionTool\s+User-agent: Google-Site-Verification\s+Allow: \/\s*$/m.test(robots)) throw new Error('Missing Google Search permission');
+const sitemapURL = new URL('sitemap.xml', siteUrl);
+writeFileSync('public/robots.txt', 'Sitemap: ' + sitemapURL.href + '\n\n' + robots);
 
 // Documents are shared by their owner only. Never carry a cached attachment into production.
 rmSync('public/profile/Joshua-Ibitoye-Profile.pdf', { force: true });
@@ -40,3 +42,25 @@ function checkPublishedFiles(dir) {
   }
 }
 checkPublishedFiles('public');
+
+// Include only explicitly public, canonical HTML. Omit downloads, request pages and redirects.
+const urls = [];
+for (const path of readdirSync('public', { recursive: true })) {
+  const rel = path.replaceAll('\\', '/');
+  if (!/^(?:(?:experience|projects|research|publications|contributions|credentials|notes)\/(?:[a-z0-9-]+\/)*)?index\.html$/.test(rel)) continue;
+  const html = readFileSync(join('public', path), 'utf8').split(/<\/head>/i)[0];
+  if (/<meta[^>]*(?:noindex|http-equiv=["']?refresh)/i.test(html)) continue;
+  const canonical = html.match(/<link\b[^>]*\brel=["']?canonical\b[^>]*>/i)?.[0].match(/\bhref=["']?([^"'\s>]+)/i)?.[1];
+  const url = new URL(rel.slice(0,-'index.html'.length),siteUrl);
+  if (canonical === url.href) urls.push(url.href);
+}
+for (const route of ['', 'experience/', 'projects/', 'research/', 'contributions/']) {
+  if (!urls.includes(new URL(route,siteUrl).href)) throw new Error('Missing public canonical page: /' + route);
+}
+const elements=urls.sort().map(url=>'  <url><loc>'+url.replaceAll('&','&amp;')+'</loc></url>');
+writeFileSync('public/sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...elements, '</urlset>', ''
+].join('\n'));
+console.log('Public search sitemap:', urls.length, 'canonical URLs');
