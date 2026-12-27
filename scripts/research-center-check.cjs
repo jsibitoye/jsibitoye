@@ -93,6 +93,8 @@ for(const width of [320,390,430,768,861,1024,1440]){
   await page.setViewportSize({width,height:960});
   await page.goto(origin+"/");
   await checkLayout(width,"#contributions .accepted-link, #contributions .contribution-paths a");
+  assert.equal(await page.locator('a[download],a[href*=".pdf" i]').count(),0);
+  assert.ok(await page.locator('a[href="/resume/#profile"]').isVisible());
   const cards=page.locator("#contributions .accepted-card");
   assert.equal(await cards.locator(".accepted-link:visible").count(),3);
   assert.match(await cards.filter({hasText:"Velociraptor"}).locator(".accepted-status").innerText(),/Co-author/i);
@@ -276,17 +278,24 @@ for(const width of [320,390,1440]){
     await photo.evaluate(img=>img.decode());
     assert.ok(await photo.getAttribute('alt'));
   }
-  const publicPDF = await page.locator('#profile[download]').getAttribute('href');
-  assert.equal(publicPDF,"/profile/Joshua-Ibitoye-Profile.pdf");
-  const profileBytes=await fs.readFile(path.join(root,publicPDF));
-  assert.equal(profileBytes.subarray(0,5).toString(),"%PDF-");
+  assert.equal(await page.locator('#profile').getAttribute('href'),"/resume/#profile");
+  assert.equal(await page.locator('a[download],a[href*=".pdf" i],#field a[href*=".webp"]').count(),0);
+  const media=JSON.parse(await fs.readFile("data/portfolio_media.json","utf8"));
+  assert.deepEqual(Object.keys(media).sort(),["fiber-cleaver","fusion-splicer","press-update"]);
+  for (const lines of Object.values(media)) {
+    assert.equal(Buffer.from(lines.join(""),"base64").subarray(8,12).toString(),"WEBP");
+  }
+  await assert.rejects(fs.access(path.join(root,"profile/Joshua-Ibitoye-Profile.pdf")),{code:"ENOENT"});
   assert.match(await page.locator(".about-story").innerText(),/February 2025[^.]*527 field-service jobs for 114 clients/);
   console.log("Evidence Handoff, Trail, credentials and About layout pass",width);
 }
 await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
 await page.waitForURL(origin+"/resume/");
-const request=new URL(await page.getByRole("link",{name:"Request by email"}).getAttribute("href"));
+const request=new URL(await page.getByRole("link",{name:"Request résumé by email"}).getAttribute("href"));
 assert.equal(request.protocol,"mailto:");
+const profileRequest=new URL(await page.getByRole("link",{name:"Request professional profile"}).getAttribute("href"));
+assert.equal(profileRequest.protocol,"mailto:");
+assert.equal(profileRequest.searchParams.get("subject"),"Professional profile request");
 assert.equal(request.searchParams.get("subject"),"Résumé request");
 assert.equal(await page.locator('main a[download], main a[href*=".pdf" i]').count(),0);
 
