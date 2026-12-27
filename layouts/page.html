@@ -59,7 +59,7 @@
     {{ with .Params.projects }}<div class="aside-block related-work"><h2>Related engineering</h2>{{ range . }}{{ with site.GetPage (printf "/projects/%s" .) }}<a class="resource-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</div>{{ end }}
     {{ with .Params.tags }}<div class="aside-block"><h2>Focus areas</h2><ul class="tag-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
     {{ if or $isAam (in .RelPermalink "credit-card") $isResearch }}<div class="aside-block"><h2>Independent evaluation</h2><a class="text-link" href="{{ if $isAam }}{{ "/research/#trail" | relURL }}{{ else if $isResearch }}{{ "/research/#publications" | relURL }}{{ else }}{{ "/research/#fraud" | relURL }}{{ end }}">Explore the review pathway {{ partial "icon.html" "arrow" }}</a></div>{{ end }}
-    <div class="aside-block"><h2>Have a question?</h2><a class="text-link" href="mailto:{{ site.Params.email }}">Get in touch {{ partial "icon.html" "mail" }}</a></div>
+    <div class="aside-block"><h2>Have a question?</h2><a class="text-link" href="{{ site.Params.linkedin }}" data-request="{{ site.Params.email | base64Encode }}">Get in touch {{ partial "icon.html" "mail" }}</a></div>
   </aside></div>
   {{ if $isContinuity }}{{ partial "recovery-replay.html" (dict "id" "continuity-replay") }}{{ end }}
   {{ if $isMariveno }}{{ partial "mariveno-walkthrough.html" . }}{{ end }}
