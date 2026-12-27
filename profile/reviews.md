@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **169 pull requests across 91 public repositories**. For 66 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **169 pull requests across 91 public repositories**. For 67 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -127,10 +127,12 @@ Each project entry links to my review. **Author update** links to a change the a
 **SPDX · Python tools**
 
 - [#925 · Repeated license terms in RDF round trips](https://github.com/spdx/tools-python/pull/925#pullrequestreview-6339208340) · [Author update](https://github.com/spdx/tools-python/pull/925#issuecomment-7714191661)
+- [#927 · Distinguishing SPDX homepage markers from literal URLs in RDF](https://github.com/spdx/tools-python/pull/927#pullrequestreview-6517904622)
 
 **SPDX · Go tools**
 
 - [#334 · Nested license alternatives in RDF across different read orders](https://github.com/spdx/tools-golang/pull/334#pullrequestreview-6488775867) · [Author update](https://github.com/spdx/tools-golang/pull/334#issuecomment-8014609333)
+- [#336 · Keeping repeated annotations attached to the right packages and files](https://github.com/spdx/tools-golang/pull/336#pullrequestreview-6517614556)
 
 **YANG models**
 
@@ -187,6 +189,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#705 · Nested conditions when exporting multi-field exclusions](https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331)
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740)
+- [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
 
 **SigmaHQ · Elasticsearch**
 
@@ -309,6 +312,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#8956 · Closing trace segments when an async iterator stops early](https://github.com/aws-powertools/powertools-lambda-python/pull/8956#pullrequestreview-6479680720)
 - [#8957 · Concurrent calls during a failed circuit breaker election](https://github.com/aws-powertools/powertools-lambda-python/pull/8957#pullrequestreview-6484406576)
 
+**Azure CLI**
+
+- [#34588 · Checking namespace and metadata flags independently in Azure Monitor requests](https://github.com/Azure/azure-cli/pull/34588#pullrequestreview-6517908887)
+
 **Coroot**
 
 - [#1099 · Alert timing after a missing PostgreSQL report](https://github.com/coroot/coroot/pull/1099#pullrequestreview-6488759823)
@@ -329,10 +336,18 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#12890 · Testing nanosecond ordering when recovering stored chunks](https://github.com/fluent/fluent-bit/pull/12890#pullrequestreview-6440410985)
 
+**Google Cloud · Python**
+
+- [#19151 · Reusing a multi-stream downloader after a batch timeout](https://github.com/googleapis/google-cloud-python/pull/19151#pullrequestreview-6517911250)
+
 **Grafana · Alerting**
 
 - [#800 · Resolving and reopening Jira alerts without creating duplicate issues](https://github.com/grafana/alerting/pull/800#pullrequestreview-6434647014)
 - [#810 · Retrying Jira transitions after a successful issue update](https://github.com/grafana/alerting/pull/810#pullrequestreview-6452813833) · [Author update](https://github.com/grafana/alerting/pull/810#issuecomment-7944610958)
+
+**Helm**
+
+- [#33200 · Preserving earlier assignments when a later value fails to parse](https://github.com/helm/helm/pull/33200#pullrequestreview-6517856961) · [Author clarification](https://github.com/helm/helm/pull/33200#issuecomment-8106269616)
 
 **Keep**
 
@@ -355,7 +370,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Prometheus · Python client**
 
 - [#1307 · Histogram timestamps across OpenMetrics label groups](https://github.com/prometheus/client_python/pull/1307#pullrequestreview-6429887408)
-- [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793) · [Author update](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6472398193)
+- [#1300 · Worker IDs with underscores in multiprocess gauges](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793) · [Author update](https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6472398193) · [Follow-up review](https://github.com/prometheus/client_python/pull/1300#issuecomment-8105338728)
 - [#1266 · Timestamp ordering at nanosecond precision](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617) · [Author update](https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403) · [Retest](https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610)
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
@@ -377,7 +392,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus Community · JSON Exporter**
 
-- [#455 · Numeric IDs, null labels and missing readings](https://github.com/prometheus-community/json_exporter/pull/455#pullrequestreview-6322923068) · [Author update](https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-7701352966)
+- [#455 · Numeric IDs, null labels and missing readings](https://github.com/prometheus-community/json_exporter/pull/455#pullrequestreview-6322923068) · [Author update](https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-7701352966) · [Follow-up review](https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-8105687420)
 - [#498 · Distinguishing JSON null from the string “null”](https://github.com/prometheus-community/json_exporter/pull/498#pullrequestreview-6491862247) · [Author update](https://github.com/prometheus-community/json_exporter/pull/498#issuecomment-8032385957)
 
 **Prometheus Community · PostgreSQL Exporter**
@@ -439,6 +454,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#5872 · Snapshots scheduled in a skipped hour](https://github.com/kopia/kopia/pull/5872#pullrequestreview-6323118802) · [Author update](https://github.com/kopia/kopia/pull/5872#issuecomment-7684930643)
 - [#5930 · Alerting when repeated snapshot attempts never finish](https://github.com/kopia/kopia/pull/5930#pullrequestreview-6449283090) · [Author update](https://github.com/kopia/kopia/pull/5930#issuecomment-7963697430)
+- [#5957 · Windows timestamps and incremental restores by object ID](https://github.com/kopia/kopia/pull/5957#pullrequestreview-6517605682)
 
 **resticprofile**
 
@@ -451,17 +467,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [Azure/azure-cli #34588](https://github.com/Azure/azure-cli/pull/34588)
-- [googleapis/google-cloud-python #19151](https://github.com/googleapis/google-cloud-python/pull/19151)
-- [helm/helm #33200](https://github.com/helm/helm/pull/33200)
-- [kopia/kopia #5957](https://github.com/kopia/kopia/pull/5957)
-- [SigmaHQ/pySigma #720](https://github.com/SigmaHQ/pySigma/pull/720)
-- [spdx/tools-golang #336](https://github.com/spdx/tools-golang/pull/336)
-- [spdx/tools-python #927](https://github.com/spdx/tools-python/pull/927)
-
 <!-- /recent-reviews -->
 
 ---
