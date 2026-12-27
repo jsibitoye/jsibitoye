@@ -12,6 +12,15 @@ const root=process.env.RESEARCH_WEB_ROOT||"public";
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.locator("#task-list input").first().waitFor();
 assert.equal(await page.locator(".paper").count(),12);
+assert.equal(await page.locator('a[download],a[href^="mailto:"],a[href$=".pdf" i]').count(),0);
+assert.ok(await page.locator('#access-form a[data-request]').count());
+assert.ok(await page.locator("#access-message").evaluate(el=>el.dispatchEvent(new Event("copy",{bubbles:true,cancelable:true}))));
+const policy=await fs.readFile(path.join(root,"robots.txt"),"utf8");
+assert.match(policy,/User-agent: GPTBot/);
+assert.match(policy,/User-agent: [*]\s+Disallow: [/]\s*$/);
+for (const filename of ["index.xml","sitemap.xml","research/trail-evaluation-guide.md"]){
+  await assert.rejects(fs.access(path.join(root,filename)),{code:"ENOENT"});
+}
 assert.equal(await page.locator(".paper:visible").count(),5);
 await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),12);await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),5);
 assert.equal(await page.locator("#task-list input").count(),6);
@@ -94,7 +103,11 @@ for(const width of [320,390,430,768,861,1024,1440]){
   await page.goto(origin+"/");
   await checkLayout(width,"#contributions .accepted-link, #contributions .contribution-paths a");
   assert.equal(await page.locator('a[download],a[href*=".pdf" i]').count(),0);
-  assert.ok(await page.locator('a[href="/resume/#profile"]').isVisible());
+  assert.ok(await page.locator('main a[href="/resume/#profile"]').isVisible());
+  assert.equal(await page.locator('a[href^="mailto:"],.copy-email').count(),0);
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/noindex/);
+  assert.equal(await page.locator('meta[property="og:image"]').count(),0);
+  assert.match(await page.locator(".portrait-image").first().evaluate(el=>getComputedStyle(el,"::after").content),/Ibitoye/);
   const cards=page.locator("#contributions .accepted-card");
   assert.equal(await cards.locator(".accepted-link:visible").count(),3);
   assert.match(await cards.filter({hasText:"Velociraptor"}).locator(".accepted-status").innerText(),/Co-author/i);
@@ -231,6 +244,11 @@ for(const width of [320,1440]){
       assert.equal(await page.locator("#demo details[open]").count(),3);
       await page.locator("[data-score-toggle]").check();
       assert.match(await page.locator("#demo output").innerText(),/147 of 234/);
+      await page.locator("#demo .view-figure").first().click();
+      assert.ok(await page.locator(".private-view[open]").isVisible());
+      await page.locator(".private-view img").evaluate(img=>img.decode());
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator(".private-view[open]").count(),0);
       await page.locator("[data-restart]").click();
       assert.equal(await page.locator("#demo details[open]").count(),0);
       await checkLayout(width);
@@ -291,13 +309,30 @@ for(const width of [320,390,1440]){
 }
 await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
 await page.waitForURL(origin+"/resume/");
-const request=new URL(await page.getByRole("link",{name:"Request résumé by email"}).getAttribute("href"));
-assert.equal(request.protocol,"mailto:");
-const profileRequest=new URL(await page.getByRole("link",{name:"Request professional profile"}).getAttribute("href"));
-assert.equal(profileRequest.protocol,"mailto:");
-assert.equal(profileRequest.searchParams.get("subject"),"Professional profile request");
-assert.equal(request.searchParams.get("subject"),"Résumé request");
-assert.equal(await page.locator('main a[download], main a[href*=".pdf" i]').count(),0);
+for(const [label,subject] of [["Request professional profile","Professional profile request"],["Request résumé by email","Résumé request"]]){
+  const link=page.getByRole("link",{name:label,exact:true});
+  assert.ok(await link.isVisible());
+  assert.match(await link.getAttribute("href"),/^https:\/\/(www\.)?linkedin\.com\//);
+  assert.equal(await link.getAttribute("data-subject"),subject);
+  assert.match(await link.getAttribute("data-body"),/Name:/);
+  assert.match(Buffer.from(await link.getAttribute("data-request"),"base64").toString(),/^[^@\s]+@[^@\s]+$/);
+}
+assert.equal(await page.locator('a[href^="mailto:"],a[download],a[href*=".pdf" i]').count(),0);
+assert.ok(await page.locator("#privacy").isVisible());
+assert.equal(await page.locator("main").evaluate(el=>getComputedStyle(el).userSelect),"none");
+assert.equal(await page.locator("main").evaluate(el=>el.dispatchEvent(new Event("copy",{bubbles:true,cancelable:true}))),false);
+assert.ok(await page.locator(".privacy-msg").isVisible());
+await page.keyboard.press("Escape");
+assert.equal(await page.locator(".privacy-msg").isVisible(),false);
+await page.emulateMedia({media:"print"});
+assert.equal(await page.locator("main").isVisible(),false);
+assert.match(await page.locator("body").evaluate(el=>getComputedStyle(el,"::before").content),/by request/);
+await page.emulateMedia({media:"screen"});
+for (const width of [320,390,768,1440]) {
+  await page.setViewportSize({width,height:920});
+  await checkLayout(width);
+}
+console.log("Privacy checks pass for bots, file restrictions, photos, requests, copy and print");
 
 await page.goto(origin+"/projects/");
 await page.getByRole("searchbox",{name:"Search projects"}).fill("Evidence Handoff");
