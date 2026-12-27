@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **169 pull requests across 91 public repositories**. For 67 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **169 pull requests across 91 public repositories**. For 69 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -127,7 +127,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **SPDX · Python tools**
 
 - [#925 · Repeated license terms in RDF round trips](https://github.com/spdx/tools-python/pull/925#pullrequestreview-6339208340) · [Author update](https://github.com/spdx/tools-python/pull/925#issuecomment-7714191661)
-- [#927 · Distinguishing SPDX homepage markers from literal URLs in RDF](https://github.com/spdx/tools-python/pull/927#pullrequestreview-6517904622)
+- [#927 · Distinguishing SPDX homepage markers from literal URLs in RDF](https://github.com/spdx/tools-python/pull/927#pullrequestreview-6517904622) · [Author update](https://github.com/spdx/tools-python/pull/927#issuecomment-8114110179) · [Regression test](https://github.com/spdx/tools-python/commit/e32ff32e206726caa0b9e0a04063af6318cf759c)
 
 **SPDX · Go tools**
 
@@ -188,7 +188,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#704 · Grouping logons by user and workstation aliases](https://github.com/SigmaHQ/pySigma/pull/704#pullrequestreview-6443781238)
 - [#705 · Nested conditions when exporting multi-field exclusions](https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331)
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
-- [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740)
+- [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
 
 **SigmaHQ · Elasticsearch**
@@ -302,7 +302,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576) · [Author update](https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275)
 - [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790)
 - [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270)
-- [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774)
+- [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
 
 ## Monitoring and infrastructure
 

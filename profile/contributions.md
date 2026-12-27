@@ -8,7 +8,7 @@ I authored **[61 merged public pull requests](https://github.com/search?q=author
 
 ## Security tools
 
-**31 changes merged across 22 projects**. I authored 27 of these changes and co-authored 4.
+**32 changes merged across 22 projects**. I authored 28 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -28,6 +28,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Forensics and threat intelligence
 
+- **[ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)** · Fixed how ALEAPP identifies Android users from paths on raw disk images. Files with the same path on different partitions stay distinct.
 - **LEAPP evidence lookup** · When two files end up with the same name during extraction, the lookup now checks the original evidence path on retry. The [maintainer verified all three reported cases](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) and noted one remaining wildcard edge case. The five merged PRs were [iLEAPP #3213](https://github.com/abrignoni/iLEAPP/pull/3213), [ALEAPP #2599](https://github.com/abrignoni/ALEAPP/pull/2599), [RLEAPP #806](https://github.com/abrignoni/RLEAPP/pull/806), [VLEAPP #547](https://github.com/abrignoni/VLEAPP/pull/547) and [DLEAPP #1117](https://github.com/abrignoni/DLEAPP/pull/1117).
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
 - **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author.
@@ -84,7 +85,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 67 of those PRs.
+I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 69 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
@@ -153,11 +154,6 @@ I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. 
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [abrignoni/ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)
-
 <!-- /recent-merges -->
 
 ## Early collaborations
