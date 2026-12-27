@@ -271,6 +271,10 @@ for(const width of [320,1440]){
   await page.setViewportSize({width,height:960});
   await page.goto(origin+"/projects/");
   await checkLayout(width);
+  const projectList=await page.locator(".project-index .project-card").evaluateAll(cards=>cards.map(card=>new URL(card.querySelector("a[href]").href).pathname));
+  const projectURLs=routes.filter(path=>/^\/projects\/[^/]+\/$/.test(path));
+  assert.deepEqual([...projectList].sort(),[...projectURLs].sort(),"Each project must appear once");
+  assert.deepEqual(projectList.slice(0,3),["/projects/account-abuse-monitor/","/projects/self-healing-network-prototype/","/projects/evidence-handoff/"]);
   for(const slug of studySlugs){
     assert.ok(await page.locator('.project-card a[href="/projects/'+slug+'/"]').count(),"Missing project card: "+slug);
   }
@@ -336,6 +340,10 @@ for(const width of [320,390,1440]){
   assert.ok(await page.locator('#career li:visible').count()>=4);
   assert.equal(await page.locator('#career li:visible:not([data-track~="research"])').count(),0);
   await page.locator('[data-topic="all"]').click();
+  assert.equal(await page.locator('.expertise-list article').count(),6);
+  for(const destination of ["/contributions/#evtx","/contributions/#microsoft","/projects/cloud-security-landing-zone/","/projects/self-healing-network-prototype/","/projects/account-abuse-monitor/","/projects/payment-risk-research/","/projects/ledgerscope/#demo"]) {
+    assert.ok(await page.locator('.expertise-list a[href="'+destination+'"]').isVisible(),destination);
+  }
   assert.equal(await page.locator('#networking img').count(),2);
   for (const photo of await page.locator('#networking img').all()){
     await photo.scrollIntoViewIfNeeded();
