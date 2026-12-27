@@ -149,6 +149,10 @@ for(const width of [320,390,430,768,861,1024,1440]){
   assert.doesNotMatch(JSON.stringify(identity),/"(?:telephone|address|image|email|birthDate)"|mailto:|@gmail/i);
   assert.equal(await page.locator('meta[property="og:image"]').count(),0);
   assert.match(await page.locator(".portrait-image").first().evaluate(el=>getComputedStyle(el,"::after").content),/Ibitoye/);
+  const publicWork=JSON.parse(await fs.readFile("data/contributions.json","utf8"));
+  assert.equal(await page.locator('.pf-band a[href="/contributions/#merged"] b').innerText(),String(publicWork.merged_count));
+  assert.ok(await page.locator('a[href="/experience/#networking"]').isVisible());
+  assert.doesNotMatch(await page.locator('main').innerText(),/field[- ](?:service )?jobs|Field Nation/i);
   const cards=page.locator("#contributions .accepted-card");
   assert.equal(await cards.locator(".accepted-link:visible").count(),3);
   assert.match(await cards.filter({hasText:"Velociraptor"}).locator(".accepted-status").innerText(),/Co-author/i);
@@ -332,21 +336,29 @@ for(const width of [320,390,1440]){
   assert.ok(await page.locator('#career li:visible').count()>=4);
   assert.equal(await page.locator('#career li:visible:not([data-track~="research"])').count(),0);
   await page.locator('[data-topic="all"]').click();
-  assert.equal(await page.locator('#field img').count(),3);
-  for (const photo of await page.locator('#field img').all()){
+  assert.equal(await page.locator('#networking img').count(),2);
+  for (const photo of await page.locator('#networking img').all()){
     await photo.scrollIntoViewIfNeeded();
     await photo.evaluate(img=>img.decode());
     assert.ok(await photo.getAttribute('alt'));
   }
   assert.equal(await page.locator('#profile').getAttribute('href'),"/resume/#profile");
-  assert.equal(await page.locator('a[download],a[href*=".pdf" i],#field a[href*=".webp"]').count(),0);
+  assert.equal(await page.locator('a[download],a[href*=".pdf" i],#networking a[href*=".webp"]').count(),0);
   const media=JSON.parse(await fs.readFile("data/portfolio_media.json","utf8"));
-  assert.deepEqual(Object.keys(media).sort(),["fiber-cleaver","fusion-splicer","press-update"]);
+  assert.deepEqual(Object.keys(media).sort(),["fiber-cleaver","fusion-splicer"]);
   for (const lines of Object.values(media)) {
     assert.equal(Buffer.from(lines.join(""),"base64").subarray(8,12).toString(),"WEBP");
   }
   await assert.rejects(fs.access(path.join(root,"profile/Joshua-Ibitoye-Profile.pdf")),{code:"ENOENT"});
-  assert.match(await page.locator(".about-story").innerText(),/February 2025[^.]*527 field-service jobs for 114 clients/);
+  assert.doesNotMatch(await page.locator("main").textContent(),/Field Nation|field[- ](?:service )?jobs|field work|field operations|retail equipment|mouse.pad|completed assignments|114 clients/i);
+  await page.locator('.about-story a[href="#networking"]').click();
+  await page.waitForURL(origin+"/experience/#networking");
+  assert.match(await page.locator("#networking-title").innerText(),/Networking & fiber optics/);
+  assert.equal(await page.locator("#networking article").count(),3);
+  for (const label of ["Network segmentation","Network migration","fusion splicing","0.02 dB"]) {
+    assert.ok((await page.locator("#networking").innerText()).includes(label));
+  }
+  await checkLayout(width);
   console.log("Evidence Handoff, Trail, credentials and About layout pass",width);
 }
 await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
