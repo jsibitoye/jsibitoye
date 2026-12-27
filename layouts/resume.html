@@ -2,18 +2,16 @@
 <article class="container resume-page">
   <header class="page-heading">
     <p class="eyebrow">A conversation first</p>
-    <h1>Request my<br><span class="serif-accent">résumé.</span></h1>
-    <p>Considering me for a role or collaboration? Share your name, organisation and a brief outline of the opportunity.</p>
+    <h1>Request my profile<br><span class="serif-accent">or résumé.</span></h1>
+    <p>Tell me who you are, where you work and what you have in mind. I review each request before sharing a document directly.</p>
   </header>
 
-  <div class="resume-request contact-details">
-    <a class="button button-dark" href="mailto:{{ site.Params.email }}?subject=R%C3%A9sum%C3%A9%20request&amp;body=Hi%20Josh%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20r%C3%A9sum%C3%A9.%0D%0A%0D%0AName%3A%20%0D%0AOrganisation%3A%20%0D%0ARole%20or%20collaboration%3A%20%0D%0A%0D%0AThank%20you.">Request by email</a>
-    <p class="resume-request-note">Opens your email app. I share my résumé directly after reviewing requests.</p>
-    <div class="resume-email-options">
-      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-      <button class="text-button copy-email" type="button" data-email="{{ site.Params.email }}" hidden>{{ partial "icon.html" "copy" }} Copy email</button>
-    </div>
-    <p class="copy-status" role="status" aria-live="polite"></p>
+  <div class="resume-request contact-details" id="profile">
+    <a class="button button-dark" href="mailto:{{ site.Params.email }}?subject=Professional%20profile%20request&amp;body=Hello%20Joshua%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20your%20professional%20profile.%0D%0A%0D%0AName%3A%20%0D%0AOrganization%3A%20%0D%0APurpose%3A%20%0D%0A">Request professional profile</a>
+    <p class="resume-request-note">For research, speaking and professional collaborations.</p>
+    <a class="button button-dark" href="mailto:{{ site.Params.email }}?subject=R%C3%A9sum%C3%A9%20request&amp;body=Hi%20Josh%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20r%C3%A9sum%C3%A9.%0D%0A%0D%0AName%3A%20%0D%0AOrganisation%3A%20%0D%0ARole%20or%20collaboration%3A%20%0D%0A%0D%0AThank%20you.">Request résumé by email</a>
+    <p class="resume-request-note">For employment opportunities. Both links open your email app. You can review your message before sending.</p>
+    <p class="resume-request-note">Prefer LinkedIn? <a class="text-link" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Contact me there</a></p>
   </div>
   <a class="text-link" href="{{ "/experience/" | relURL }}">Explore my experience</a>
 </article>
