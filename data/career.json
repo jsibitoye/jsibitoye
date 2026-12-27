@@ -3,9 +3,9 @@
     {
       "period": "Current",
       "company": "INTECK INNOVATIONS",
-      "role": "Support Engineer II",
+      "role": "Engineer I",
       "contributions": [
-        "Troubleshoots client network systems and supports secure configuration, issue diagnosis, and technical documentation."
+        "I diagnose network faults, configure security controls and document how service was restored. On a four-person incident response project, I led model training and testing and evaluated the responses."
       ]
     },
     {
@@ -13,7 +13,7 @@
       "company": "Southeast Missouri State University",
       "role": "Graduate / Research Assistant",
       "contributions": [
-        "Supported cybersecurity laboratory environments and documented technical procedures."
+        "I worked on student accommodations software, helped secure confidential records and tested access with staff."
       ]
     },
     {
@@ -22,7 +22,7 @@
       "role": "System Integration Engineer",
       "context": "Client work: Huawei projects",
       "contributions": [
-        "Contributed to Huawei platform rollout validation, log analysis, and monitoring tools."
+        "I helped configure monitoring dashboards, reviewed logs and tested components for Huawei’s automation platform."
       ]
     },
     {
@@ -30,7 +30,7 @@
       "company": "Macroware",
       "role": "Software Engineer",
       "contributions": [
-        "Developed desktop and web applications and troubleshot software issues."
+        "I developed and supported desktop and web applications."
       ]
     },
     {
@@ -38,7 +38,7 @@
       "company": "NNPC PPMC",
       "role": "Network Engineering Intern",
       "contributions": [
-        "Supported end users with computer setup, software installation, remote troubleshooting, and issue documentation."
+        "I set up workstations, helped users resolve network issues and recorded troubleshooting steps."
       ]
     }
   ],
