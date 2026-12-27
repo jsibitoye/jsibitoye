@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **173 pull requests across 93 public repositories**. For 71 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **179 pull requests across 96 public repositories**. For 71 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -477,6 +477,16 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
+
+## Additional reviews
+
+- [apache/otava #229](https://github.com/apache/otava/pull/229)
+- [googleapis/google-cloud-python #19735](https://github.com/googleapis/google-cloud-python/pull/19735)
+- [GoogleCloudPlatform/gce-rescue #355](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355)
+- [MISP/misp-stix #151](https://github.com/MISP/misp-stix/pull/151)
+- [OpenCTI-Platform/connectors #9103](https://github.com/OpenCTI-Platform/connectors/pull/9103)
+- [pydantic/pydantic-extra-types #547](https://github.com/pydantic/pydantic-extra-types/pull/547)
+
 <!-- /recent-reviews -->
 
 ---
