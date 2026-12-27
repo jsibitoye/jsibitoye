@@ -11,9 +11,9 @@ const errors=[];page.on("pageerror",e=>errors.push(e.message));
 const root=process.env.RESEARCH_WEB_ROOT||"public";
 await page.goto(pathToFileURL(path.resolve(root,"research/index.html")).href);
 await page.locator("#task-list input").first().waitFor();
-assert.equal(await page.locator(".paper").count(),11);
+assert.equal(await page.locator(".paper").count(),12);
 assert.equal(await page.locator(".paper:visible").count(),5);
-await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),11);await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),5);
+await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),12);await page.locator("#show-papers").click();assert.equal(await page.locator(".paper:visible").count(),5);
 assert.equal(await page.locator("#task-list input").count(),6);
 await fs.mkdir("research-screenshots",{recursive:true});
 for(const theme of ["dark","light"]){
@@ -28,6 +28,13 @@ for(const theme of ["dark","light"]){
   console.log("Layout passes",theme,width);
  }
 }
+assert.match(await page.locator("#impact").innerText(),/275/);
+assert.equal(await page.locator('#impact dl dd').count(),4);
+assert.equal(await page.locator('#finance-paper a[href*="ledgerscope"]').count(),1);
+assert.equal(await page.locator('#finance-paper a[href*="payment-risk-research"]').count(),1);
+await page.locator('#pub-search').fill('Systems-of-Systems');
+assert.equal(await page.locator('.paper:visible').count(),1);
+await page.locator('#pub-search').fill('');
 await page.locator("[data-filter=finance]").click();
 assert.equal(await page.locator(".paper:visible").count(),1);
 await page.locator("[data-filter=all]").click();
@@ -110,6 +117,28 @@ assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
 assert.equal(await page.locator("#reviews .contribution-row:visible").count(),13);
+const reviewRecords = JSON.parse(await fs.readFile("data/review_index.json","utf8")).items;
+assert.equal(reviewRecords.length,new Set(reviewRecords.map(r=>r.repo.toLowerCase()+"#"+r.number)).size);
+assert.ok(reviewRecords.length >= 169);
+const updates = reviewRecords.filter(x=>x.links.some(link=>link.label==="Author update"));
+assert.ok(updates.length>=66);
+assert.deepEqual(reviewRecords.filter(x=>x.status==="Author update"),updates);
+const repositoryCount = new Set(reviewRecords.map(r=>r.repo.toLowerCase())).size;
+assert.deepEqual(await page.locator("#review-index .pf-ribbon b").allTextContents(),[reviewRecords.length,repositoryCount,updates.length].map(String));
+assert.equal(await page.locator(".pf-record").count(),reviewRecords.length);
+assert.equal(await page.locator(".pf-record:visible").count(),8);
+await page.locator("[data-more]").click();
+assert.equal(await page.locator(".pf-record:visible").count(),16);
+await page.locator("#review-index input").fill("msticpy 982");
+assert.equal(await page.locator(".pf-record:visible").count(),1);
+await page.locator("[data-outcome]").selectOption("Author update");
+assert.equal(await page.locator(".pf-record:visible").count(),1);
+await page.locator("[data-reset-reviews]").click();
+await page.locator("[data-outcome]").selectOption("Author update");
+assert.match(await page.locator("#review-index [role=status]").innerText(),new RegExp("of "+updates.length+" reviews"));
+await page.locator("[data-area]").selectOption("Detection and forensics");
+assert.equal(await page.locator('.pf-record:visible:not([data-category="Detection and forensics"])').count(),0);
+await page.locator("[data-reset-reviews]").click();
 assert.equal(await page.locator("#applications .contribution-row:visible").count(),4);
 for(const projectPath of ["account-abuse-monitor","evidence-handoff","credit-card-fraud-detection","ledgerscope"]){
   const link=page.locator('#applications a[href="/projects/'+projectPath+'/"]');
@@ -135,8 +164,16 @@ async function checkEvidence(section,paths){
 await checkEvidence(page.locator("#velociraptor"),[
   "Velocidex/velociraptor/pull/5226","Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee","Velocidex/velociraptor/releases/tag/v0.77.5"
 ]);
-assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),32);
-assert.match(await page.locator(".contributions-page .page-heading").innerText(),/32 merged security-tool changes across 23 projects/);
+const contributionData = JSON.parse(await fs.readFile("data/contributions.json", "utf8"));
+const merged = [...contributionData.items, ...contributionData.additional];
+const urls = new Set(merged.map(x=>x.url.toLowerCase()));
+const projects = new Set([...urls].map(x=>new URL(x).pathname.split("/").slice(1,3).join("/")));
+assert.equal(merged.length,urls.size,"Duplicate merged contribution");
+assert.equal(contributionData.merged_count,urls.size);
+assert.equal(contributionData.project_count,projects.size);
+assert.ok(urls.size >= 32 && projects.size >= 23);
+assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),urls.size);
+assert.match(await page.locator(".contributions-page .page-heading").innerText(),new RegExp(urls.size+" merged security-tool changes across "+projects.size+" projects"));
 assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
 await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
 await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
@@ -150,7 +187,7 @@ await checkEvidence(page.locator(".additional-contributions"),[
 await checkEvidence(page.locator("#reviews"),[
   "SigmaHQ/pySigma/pull/702","SigmaHQ/pySigma/pull/698","jertel/elastalert2/pull/1796",
   "microsoft/msticpy/pull/982","duplicati/duplicati/pull/8450",
-  "microsoft/msticpy/pull/978#issuecomment-7786212822","oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
+  "microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96","microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd","oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
 ]);
 await checkEvidence(page.locator("#microsoft"),[
   "microsoft/component-detection/pull/1915","microsoft/component-detection/pull/1915#pullrequestreview-6289985800",
@@ -185,6 +222,17 @@ for(const width of [320,1440]){
     assert.ok(await image.getAttribute("alt"),"Missing image description: "+slug);
     await checkLayout(width);
     const text=await page.locator("main article").first().innerText();
+    if(slug==="ledgerscope"){
+      await page.locator("#demo details summary").first().click();
+      await page.locator("[data-choice=verify]").click();
+      assert.match(await page.locator("[data-decision]").innerText(),/known vendor contact/);
+      assert.equal(await page.locator("#demo details[open]").count(),3);
+      await page.locator("[data-score-toggle]").check();
+      assert.match(await page.locator("#demo output").innerText(),/147 of 234/);
+      await page.locator("[data-restart]").click();
+      assert.equal(await page.locator("#demo details[open]").count(),0);
+      await checkLayout(width);
+    }
     if(slug==="payment-risk-research"){
       assert.match(text,/April 2024/i);
       assert.match(text,/June 2025/i);
@@ -212,10 +260,26 @@ for(const width of [320,390,1440]){
   await page.goto(origin+"/credentials/");
   await checkLayout(width);
   const press=page.locator('#recognition [aria-label="Selected press"]').getByRole("link",{name:/Read coverage/});
-  assert.deepEqual(await press.evaluateAll(nodes=>nodes.map(a=>a.hostname).sort()),["independent.ng","www.thisdaylive.com"]);
+  assert.deepEqual(await press.evaluateAll(nodes=>nodes.map(a=>a.hostname).sort()),["businessday.ng","independent.ng","www.thisdaylive.com"]);
   assert.ok(await page.locator('#community a[href="https://rsis.international/reviewers/mr-joshua-ibitoye/"]').isVisible());
   await page.goto(origin+"/experience/");
   await checkLayout(width);
+  assert.match(await page.locator("#career").innerText(),/Engineer I/);
+  assert.doesNotMatch(await page.locator("#career").innerText(),/Support Engineer II/);
+  await page.locator('[data-topic="research"]').click();
+  assert.ok(await page.locator('#career li:visible').count()>=4);
+  assert.equal(await page.locator('#career li:visible:not([data-track~="research"])').count(),0);
+  await page.locator('[data-topic="all"]').click();
+  assert.equal(await page.locator('#field img').count(),3);
+  for (const photo of await page.locator('#field img').all()){
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate(img=>img.decode());
+    assert.ok(await photo.getAttribute('alt'));
+  }
+  const publicPDF = await page.locator('#profile[download]').getAttribute('href');
+  assert.equal(publicPDF,"/profile/Joshua-Ibitoye-Profile.pdf");
+  const profileBytes=await fs.readFile(path.join(root,publicPDF));
+  assert.equal(profileBytes.subarray(0,5).toString(),"%PDF-");
   assert.match(await page.locator(".about-story").innerText(),/February 2025[^.]*527 field-service jobs for 114 clients/);
   console.log("Evidence Handoff, Trail, credentials and About layout pass",width);
 }
