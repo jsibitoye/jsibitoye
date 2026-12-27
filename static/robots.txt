@@ -1,4 +1,22 @@
-# Public viewing only. No automated collection, model training or indexing.
+# Text search and site verification. Keep images and private files out of results.
+User-agent: Googlebot
+User-agent: Google-InspectionTool
+User-agent: Google-Site-Verification
+Allow: /
+Disallow: /profile/
+Disallow: /uploads/
+Disallow: /downloads/
+Disallow: /*.jpg
+Disallow: /*.jpeg
+Disallow: /*.png
+Disallow: /*.webp
+Disallow: /*.avif
+Disallow: /*.gif
+Disallow: /*.pdf
+
+# No image indexing, model training, AI retrieval or third-party crawlers.
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
