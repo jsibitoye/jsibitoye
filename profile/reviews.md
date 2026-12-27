@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **169 pull requests across 91 public repositories**. For 69 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **171 pull requests across 92 public repositories**. For 70 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -190,6 +190,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
+- [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171)
 
 **SigmaHQ · Elasticsearch**
 
@@ -297,6 +298,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
 - [#1973 · Recovering rotated authentication logs after a parsing error](https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687)
 
+**Forensic Artifacts**
+
+- [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705)
+
 **Plaso**
 
 - [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576) · [Author update](https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275)
@@ -387,7 +392,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus · OTLP translator**
 
-- [#100 · Counter names and OpenMetrics migration](https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6365610710) · [Author update](https://github.com/prometheus/otlptranslator/pull/100#issuecomment-7863680265)
+- [#100 · Counter names and OpenMetrics migration](https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6365610710) · [Author update](https://github.com/prometheus/otlptranslator/pull/100#issuecomment-7863680265) · [Retest](https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6481509683)
 - [#93 · Unit renaming and existing alert queries](https://github.com/prometheus/otlptranslator/pull/93#pullrequestreview-6336186932)
 
 **Prometheus Community · JSON Exporter**

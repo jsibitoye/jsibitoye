@@ -85,7 +85,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 69 of those PRs.
+I reviewed **[171 pull requests across 92 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 70 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
@@ -109,7 +109,7 @@ I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. 
 
 **OCSF · Trace data** · I [showed how using a log timestamp as a span’s start time can distort its duration](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7904213991). The proposer [agreed to include my guidance](https://github.com/ocsf/ocsf-schema/issues/1875#issuecomment-7914396297) on preserving the trace ID when the start time is unknown.
 
-**CNCF · AI agent security** · A contributor [revised the draft’s explanation of token validity after pod deletion](https://github.com/cncf/toc/issues/1942#issuecomment-7488321639). I then [suggested testing access to a protected resource](https://github.com/cncf/toc/issues/1942#issuecomment-7512448271). In the [follow-up experiment](https://github.com/cncf/toc/issues/1942#issuecomment-7525584307), the credentials still identified the caller after S3 denied access.
+**CNCF · AI agent security** · A contributor [revised the draft’s explanation of token validity after pod deletion](https://github.com/cncf/toc/issues/1942#issuecomment-7488321639). I then [suggested testing access to a protected resource](https://github.com/cncf/toc/issues/1942#issuecomment-7512448271). In the [follow-up experiment](https://github.com/cncf/toc/issues/1942#issuecomment-7525584307), the credentials still identified the caller after S3 denied access. A second contributor cited [my question about validation outages](https://github.com/cncf/toc/issues/1942#issuecomment-7484553414) in a [proposal for a section on guardrail failures](https://github.com/cncf/toc/issues/1942#issuecomment-8119960427).
 
 **SigmaHQ · OpenSearch** · I [tested the same query on keyword and text fields](https://github.com/SigmaHQ/pySigma-backend-opensearch/issues/126#issuecomment-7889510604). The [reporter repeated the test](https://github.com/SigmaHQ/pySigma-backend-opensearch/issues/126#issuecomment-7890339154) and confirmed that the text analyzer removed the brackets the query needed to match.
 
