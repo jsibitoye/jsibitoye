@@ -18,7 +18,37 @@ assert.ok(await page.locator("#access-message").evaluate(el=>el.dispatchEvent(ne
 const policy=await fs.readFile(path.join(root,"robots.txt"),"utf8");
 assert.match(policy,/User-agent: GPTBot/);
 assert.match(policy,/User-agent: [*]\s+Disallow: [/]\s*$/);
-for (const filename of ["index.xml","sitemap.xml","research/trail-evaluation-guide.md"]){
+assert.match(policy,/User-agent: Googlebot\nUser-agent: Google-InspectionTool\nUser-agent: Google-Site-Verification\nAllow: \//);
+assert.match(policy,/User-agent: Googlebot-Image\n[^:]*User-agent: Googlebot-Video/);
+const excluded=policy.split("User-agent: Googlebot-Image").pop().split("Disallow: /")[0];
+for (const bot of ["Google-Extended","Google-CloudVertexBot","GPTBot","OAI-SearchBot","CCBot","ClaudeBot","PerplexityBot"]) {
+  assert.ok(excluded.includes("User-agent: "+bot+"\n"));
+}
+const discovery=new URL(policy.match(/^Sitemap:\s+(\S+)/m)[1]);
+assert.equal(discovery.pathname,"/sitemap.xml");
+const map=await fs.readFile(path.join(root,"sitemap.xml"),"utf8");
+const routes=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
+  const url=new URL(m[1]);
+  assert.equal(url.origin,discovery.origin);
+  assert.ok(!url.search&&!url.hash);
+  return url.pathname;
+});
+assert.equal(new Set(routes).size,routes.length);
+for(const route of ["/","/experience/","/projects/","/research/","/contributions/","/credentials/","/projects/self-healing-network-prototype/"]){
+  assert.ok(routes.includes(route),"Missing public page "+route);
+}
+assert.ok(routes.every(route=>!/^\/(resume|profile|uploads|downloads)\b|\.(pdf|webp|png|jpe?g|zip)$/i.test(route)));
+const checkPolicy=async(indexable)=>{
+  const meta=await page.locator('meta[name="robots"]').getAttribute("content");
+  const rules=meta.split(",").map(r=>r.trim());
+  assert.ok(rules.includes(indexable?"index":"noindex"));
+  assert.ok(rules.includes(indexable?"follow":"nofollow"));
+  assert.ok(!rules.includes(indexable?"noindex":"index"));
+  assert.ok(rules.includes("noimageindex")&&rules.includes("max-image-preview:none"));
+  if(!indexable)assert.ok(rules.includes("nosnippet"));
+};
+await checkPolicy(true);
+for (const filename of ["index.xml","research/trail-evaluation-guide.md"]){
   await assert.rejects(fs.access(path.join(root,filename)),{code:"ENOENT"});
 }
 assert.equal(await page.locator(".paper:visible").count(),5);
@@ -107,7 +137,16 @@ for(const width of [320,390,430,768,861,1024,1440]){
   assert.equal(await page.locator('a[download],a[href*=".pdf" i]').count(),0);
   assert.ok(await page.locator('main a[href="/resume/#profile"]').isVisible());
   assert.equal(await page.locator('a[href^="mailto:"],.copy-email').count(),0);
-  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/noindex/);
+  await checkPolicy(true);
+  assert.match(await page.title(),/Joshua Seyi Ibitoye .+ Network Engineer & Cybersecurity Researcher/);
+  assert.match(await page.locator("h1").first().innerText(),/Joshua Seyi\s+Ibitoye/);
+  const identity=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const person=identity["@graph"].find(item=>item["@type"]==="ProfilePage").mainEntity;
+  assert.equal(person.name,"Joshua Seyi Ibitoye");
+  assert.equal(person["@type"],"Person");
+  assert.equal(person.url,discovery.origin+"/");
+  assert.ok(person.sameAs.length>=2&&person.sameAs.every(value=>new URL(value).protocol==="https:"));
+  assert.doesNotMatch(JSON.stringify(identity),/"(?:telephone|address|image|email|birthDate)"|mailto:|@gmail/i);
   assert.equal(await page.locator('meta[property="og:image"]').count(),0);
   assert.match(await page.locator(".portrait-image").first().evaluate(el=>getComputedStyle(el,"::after").content),/Ibitoye/);
   const cards=page.locator("#contributions .accepted-card");
@@ -285,6 +324,7 @@ for(const width of [320,390,1440]){
   assert.deepEqual(await press.evaluateAll(nodes=>nodes.map(a=>a.hostname).sort()),["businessday.ng","independent.ng","www.thisdaylive.com"]);
   assert.ok(await page.locator('#community a[href="https://rsis.international/reviewers/mr-joshua-ibitoye/"]').isVisible());
   await page.goto(origin+"/experience/");
+  await checkPolicy(true);
   await checkLayout(width);
   assert.match(await page.locator("#career").innerText(),/Engineer I/);
   assert.doesNotMatch(await page.locator("#career").innerText(),/Support Engineer II/);
@@ -311,6 +351,7 @@ for(const width of [320,390,1440]){
 }
 await page.getByRole("link",{name:"Request my résumé",exact:true}).click();
 await page.waitForURL(origin+"/resume/");
+await checkPolicy(false);
 for(const [label,subject] of [["Request professional profile","Professional profile request"],["Request résumé by email","Résumé request"]]){
   const link=page.getByRole("link",{name:label,exact:true});
   assert.ok(await link.isVisible());
@@ -334,7 +375,7 @@ for (const width of [320,390,768,1440]) {
   await page.setViewportSize({width,height:920});
   await checkLayout(width);
 }
-console.log("Privacy checks pass for bots, file restrictions, photos, requests, copy and print");
+console.log("Search and privacy checks pass for bots, file restrictions, photos, requests, copy and print");
 
 await page.goto(origin+"/projects/");
 await page.getByRole("searchbox",{name:"Search projects"}).fill("Evidence Handoff");
