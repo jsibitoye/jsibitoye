@@ -20,7 +20,7 @@
       <p><a class="text-link" href="{{ "/contributions/" | relURL }}">Software & open-source contributions</a></p>
       <p><a class="text-link" href="{{ "/credentials/" | relURL }}">Credentials & community {{ partial "icon.html" "arrow" }}</a></p>
       <nav class="pf-hub" aria-label="Explore my experience">
-        <a href="#career">Career timeline</a><a href="#field">Field work</a>
+        <a href="#career">Career timeline</a><a href="#networking">Networking &amp; fiber optics</a>
         <a href="/resume/#profile" id="profile">Request my professional profile</a>
       </nav>
       <div class="about-socials">
@@ -47,7 +47,7 @@
       <button type="button" data-topic="all" aria-pressed="true">All milestones</button>
       <button type="button" data-topic="work" aria-pressed="false">Employment</button>
       <button type="button" data-topic="research" aria-pressed="false">Research &amp; education</button>
-      <button type="button" data-topic="service" aria-pressed="false">Field &amp; community</button>
+      <button type="button" data-topic="service" aria-pressed="false">Infrastructure &amp; community</button>
     </div>
     <p class="pf-small" role="status"></p>
     <ol class="pf-events">
@@ -68,8 +68,8 @@
         <p>I studied how packet loss and resource use can help distinguish a network delay from a container crash. In September, I gave a GARI keynote on self-healing networks.</p><a href="/projects/self-healing-network-prototype/">See the simulation</a></details></li>
       <li data-track="research"><details><summary><span>2024–2025 · Financial research</span>From card fraud to cross-border payments</summary>
         <p>I compared two approaches to finding unusual payments, then proposed a system that coordinates transaction scoring and regulatory checks.</p><a href="/projects/payment-risk-research/">Read the case study</a></details></li>
-      <li data-track="service"><details><summary><span>2024–2025 · Field operations</span>Healthcare and power generation</summary>
-        <p>I supported an overnight healthcare rollout and a network migration at a generating facility.</p><a href="#field">Visit the field gallery</a></details></li>
+      <li data-track="service"><details><summary><span>2024–2025 · Network infrastructure</span>Hospital network segmentation and a power facility migration</summary>
+        <p>I configured network segments and enrolled hospital tablets in mobile device management. At a power generation facility, I helped restore connectivity during a network migration.</p><a href="#networking">See the network projects</a></details></li>
       <li data-track="research"><details><summary><span>2024 · Southeast Missouri State University</span>M.Sc. Cybersecurity</summary>
         <p>My work included evaluating how scheduling constraints change the time reserved for a group of tasks.</p><a href="/projects/task-scheduling/">Inspect the timing chart</a></details></li>
       {{ else if eq $i 3 }}
@@ -80,42 +80,32 @@
     </ol>
   </section>
 
-  <section class="pf-section" id="field" aria-labelledby="field-title">
-    <p class="eyebrow">Field engineering gallery</p>
-    <h2 id="field-title">Network troubleshooting in the field.</h2>
-    <p>By February 2025, Field Nation had recorded 527 completed assignments for 114 clients, including 293 server and networking jobs. My rating was 4.9 out of 5 across 200 ratings.</p>
+  <section class="pf-section" id="networking" aria-labelledby="networking-title">
+    <p class="eyebrow" id="field">Network infrastructure</p>
+    <h2 id="networking-title">Networking &amp; fiber optics.</h2>
     <div class="pf-field">
       <article>
-        <p class="eyebrow">Power generation · Nov 2024–Feb 2025</p>
-        <h3>A switch missing from the drawings</h3>
-        <p>The equipment inventory listed a switch that the rack drawings didn’t locate. I corrected the survey so the next technician could find it.</p>
-        <p>During the migration, I configured equipment and worked with the site team to restore workstations and security devices that stopped responding. The client approved the cutover in February.</p>
-        <div class="pf-map" aria-label="Project sequence"><span>Survey</span> → <span>Reconcile inventory</span> → <span>Cut over</span> → <span>Verify</span></div>
-      </article>
-      <article>
         <p class="eyebrow">Healthcare · December 2024</p>
-        <h3>Ready for the morning shift</h3>
-        <p>During an overnight rollout, I reimaged devices, configured network segments and enrolled tablets in mobile device management.</p>
-        <p>I helped staff resolve issues as they returned to work. The client approved all three assignments on December 18.</p>
-        <div class="pf-map" aria-label="Rollout sequence"><span>Prepare</span> → <span>Reimage</span> → <span>Enroll</span> → <span>Test with staff</span></div>
+        <h3>Network segmentation and device management</h3>
+        <p>During an overnight hospital rollout, I configured network segments, reimaged endpoints and enrolled tablets in mobile device management.</p>
+        <p>When the morning shift arrived, I worked with staff to resolve the remaining device issues.</p>
       </article>
       <article>
-        <p class="eyebrow">Fiber optics · Bench exercise</p>
-        <h3>From the cleave to the splice</h3>
-        <p>When the first alignment failed, I checked how I had stripped and cleaved the fiber. I prepared the ends again, aligned them and completed the splice. The splicer estimated a loss of 0.02 dB at the joint.</p>
+        <p class="eyebrow">Power generation · Nov 2024–Feb 2025</p>
+        <h3>Network migration and service recovery</h3>
+        <p>A switch appeared in the equipment inventory but was missing from the rack drawings. I corrected the survey before the migration.</p>
+        <p>During the cutover, I configured network equipment and helped restore connectivity to workstations and security devices.</p>
+      </article>
+      <article style="grid-column:1/-1">
+        <p class="eyebrow">Fiber optics · Lab exercise</p>
+        <h3>Fiber preparation and fusion splicing</h3>
+        <p>When the fibers failed to align, I stripped and cleaved the ends again. After realigning them, I completed the fusion splice. The splicer estimated a loss of 0.02 dB at the joint.</p>
         <div class="pf-files">
-          {{ range slice (dict "key" "fiber-cleaver" "alt" "Yellow fiber positioned in a cleaver before cutting." "caption" "Preparing the fiber") (dict "key" "fusion-splicer" "alt" "Fusion splicer showing both views of the joint and an estimated 0.02 dB loss." "caption" "Checking alignment") }}
+          {{ range slice (dict "key" "fiber-cleaver" "alt" "Yellow fiber positioned in a cleaver before cutting." "caption" "Preparing the fiber for cleaving") (dict "key" "fusion-splicer" "alt" "Fusion splicer showing both views of the joint and an estimated 0.02 dB loss." "caption" "Checking the splice and estimated loss") }}
             {{ $img := resources.FromString (printf "images/field/%s.webp" .key) (delimit (index $files .key) "" | string | encoding.Base64Decode) }}
             <figure class="field-photo"><img draggable="false" width="480" height="640" loading="lazy" alt="{{ .alt }}" src="{{ $img.RelPermalink }}"><figcaption>{{ .caption }}</figcaption></figure>
           {{ end }}
         </div>
-      </article>
-      <article>
-        <p class="eyebrow">Retail equipment · December 2026</p>
-        <h3>A missing product setting</h3>
-        <p>A photo counter’s flat press no longer offered the mouse-pad setting. I checked power and connections and tried refreshing the product list. When the software update stalled, I changed the USB drive. The option returned after the update and restart.</p>
-        {{ $press := resources.FromString "images/field/press-update.webp" (delimit (index $files "press-update") "" | string | encoding.Base64Decode) }}
-        <div class="pf-files"><figure class="field-photo"><img draggable="false" src="{{ $press.RelPermalink }}" width="480" height="640" alt="The press display shows the firmware update in progress." loading="lazy"><figcaption>Firmware update in progress</figcaption></figure></div>
       </article>
     </div>
   </section>
