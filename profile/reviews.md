@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **173 pull requests across 93 public repositories**. For 70 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **173 pull requests across 93 public repositories**. For 71 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -190,7 +190,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
-- [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171)
+- [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d)
 
 **SigmaHQ · Elasticsearch**
 
@@ -297,6 +297,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1999 · Missing registry values and Windows 7 USB timestamps](https://github.com/fox-it/dissect.target/pull/1999#pullrequestreview-6404419011) · [Author update](https://github.com/fox-it/dissect.target/pull/1999#issuecomment-7873406720)
 - [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
 - [#1973 · Recovering rotated authentication logs after a parsing error](https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687)
+- [#2037 · Finding mounted files while preserving virtual files with the same name](https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483)
 
 **Forensic Artifacts**
 
@@ -350,6 +351,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#800 · Resolving and reopening Jira alerts without creating duplicate issues](https://github.com/grafana/alerting/pull/800#pullrequestreview-6434647014)
 - [#810 · Retrying Jira transitions after a successful issue update](https://github.com/grafana/alerting/pull/810#pullrequestreview-6452813833) · [Author update](https://github.com/grafana/alerting/pull/810#issuecomment-7944610958)
 
+**Grafana · MCP server**
+
+- [#1999 · Distinguishing a failed page request from the end of an OnCall alert list](https://github.com/grafana/mcp-grafana/pull/1999#pullrequestreview-6523077046)
+
 **Helm**
 
 - [#33200 · Preserving earlier assignments when a later value fails to parse](https://github.com/helm/helm/pull/33200#pullrequestreview-6517856961) · [Author clarification](https://github.com/helm/helm/pull/33200#issuecomment-8106269616)
@@ -384,7 +389,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Prometheus · Common**
 
 - [#1058 · Alert ordering when timestamps tie](https://github.com/prometheus/common/pull/1058#pullrequestreview-6418599587)
-- [#1075 · Exemplar label names after OpenMetrics encoding and decoding](https://github.com/prometheus/common/pull/1075#pullrequestreview-6418600553)
+- [#1075 · Exemplar label names after OpenMetrics encoding and decoding](https://github.com/prometheus/common/pull/1075#pullrequestreview-6418600553) · [Author reply](https://github.com/prometheus/common/pull/1075#issuecomment-8124297689) · [Regression test](https://github.com/prometheus/common/commit/4c0332496e2e6a7557e856d40e70a7fafeb313c7)
 
 **Prometheus · Node Exporter**
 
@@ -472,12 +477,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [fox-it/dissect.target #2037](https://github.com/fox-it/dissect.target/pull/2037)
-- [grafana/mcp-grafana #1999](https://github.com/grafana/mcp-grafana/pull/1999)
-
 <!-- /recent-reviews -->
 
 ---
