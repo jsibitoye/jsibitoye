@@ -29,6 +29,7 @@ copyFileSync('static/robots.txt', 'public/robots.txt');
 
 // Documents are shared by their owner only. Never carry a cached attachment into production.
 rmSync('public/profile/Joshua-Ibitoye-Profile.pdf', { force: true });
+rmSync('public/research/trail-evaluation-guide.md', { force: true });
 function checkPublishedFiles(dir) {
   for (const entry of readdirSync(dir, {withFileTypes:true})) {
     const file = join(dir,entry.name);
