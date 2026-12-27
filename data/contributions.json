@@ -525,15 +525,15 @@
     {
       "project": "Microsoft · MSTICPy",
       "summary": "Found that scoring points during tree construction could assign zero to the first inserted outlier. The author moved scoring after tree completion and reported 30 of 30 planted outliers identified.",
-      "status": "Review incorporated · Merged",
+      "status": "Earlier review · Credited in code",
       "links": [
         {
-          "label": "My review",
-          "url": "https://github.com/microsoft/msticpy/pull/978#pullrequestreview-6362344788"
+          "label": "Author credit",
+          "url": "https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96"
         },
         {
-          "label": "Author update",
-          "url": "https://github.com/microsoft/msticpy/pull/978#issuecomment-7786212822"
+          "label": "Regression test",
+          "url": "https://github.com/microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd"
         }
       ]
     },
