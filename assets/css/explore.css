@@ -1,0 +1,68 @@
+/* Shared portfolio extensions. The research library has its own light/dark theme. */
+.pf-band,.pf-grid,.pf-choice,.pf-field,.pf-files,.pf-tools,.pf-score,.pf-ribbon,.pf-events{display:grid;gap:1rem;min-width:0}
+.pf-band{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin-block:1.5rem 2.3rem}
+.pf-band a{padding:1.3rem 1rem;display:flex;flex-direction:column;gap:.25rem;line-height:1.35;color:var(--green)}
+.pf-band a:hover{background:#eaf0df}
+.pf-band b,.pf-ribbon b{letter-spacing:-.055em;font-size:clamp(1.85rem,3.5vw,2.7rem);line-height:1.2}
+.pf-band span,.pf-small{font-size:.91rem;color:var(--muted)}
+.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-hub{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin-top:1rem}
+.pf-hub a,.pf-cta,.pf-tools button,.pf-choice button,.pf-more,.pf-filter button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1rem;border:1px solid #9aafa1;border-radius:100px;color:var(--green);background:transparent;font-weight:700;font-size:.9rem;line-height:1.35}
+.pf-hub a:hover,.pf-cta:hover,.pf-tools button:hover,.pf-choice button:hover,.pf-more:hover,.pf-filter button:hover,.pf-filter button[aria-pressed=true]{background:var(--green);color:white}
+.pf-filter{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.pf-events{gap:0;margin:0;padding:0;list-style:none;border-left:1px solid #a9bbaa}
+.pf-events li{position:relative;padding:0 0 1.3rem 1.7rem}
+.pf-events li:last-child{padding-bottom:0}
+.pf-events li::before{content:"";position:absolute;top:.72rem;left:-.36rem;width:.68rem;height:.68rem;background:var(--green-light);border-radius:50%;box-shadow:0 0 0 4px var(--paper)}
+.pf-events summary,.pf-ledger summary,.pf-fold summary{cursor:pointer;min-height:48px;padding:.4rem .1rem;font-weight:700;line-height:1.55;color:var(--green)}
+.pf-events summary span{display:block;font: .83rem/1.5 var(--mono);color:var(--muted);margin-bottom:.3rem}
+.pf-events details[open] summary{color:var(--green-light)}
+.pf-events p{margin:.25rem 0 .5rem;font-size:1rem}
+.pf-events a,.pf-small a,.pf-link{text-decoration:underline;color:var(--green-light);font-weight:700}
+.pf-section{border-top:1px solid var(--line);padding-block:clamp(2.8rem,6vw,5.5rem)}
+.pf-section h2,.pf-ledger h2,.pf-directory h2{font-size:clamp(2rem,4.7vw,3.75rem);line-height:1.12;letter-spacing:-.05em;margin:0 0 1.3rem}
+.pf-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
+.pf-field article,.pf-record,.pf-fold,.pf-event{padding:clamp(1rem,2.8vw,2rem);background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0;overflow-wrap:anywhere}
+.pf-field h3,.pf-record h3,.pf-ledger h3{font-size:clamp(1.23rem,2.3vw,1.66rem);line-height:1.24;letter-spacing:-.03em;margin-bottom:.6rem}
+.pf-field p,.pf-record p,.pf-ledger p{margin-bottom:.8rem;font-size:1rem}
+.pf-field .eyebrow,.pf-record .eyebrow,.pf-ledger .eyebrow{font-size:.76rem}
+.pf-files{grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;margin:1.25rem 0 0}
+.pf-files a{display:block;overflow:hidden;border-radius:8px;background:#eef2e7}
+.pf-files img{display:block;width:100%;height:clamp(150px,22vw,288px);object-fit:contain}
+.pf-files figcaption{padding:.65rem .7rem;font-size:.78rem;color:var(--green);line-height:1.4}
+.pf-map{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.9rem 0;margin:.9rem 0 0;border-top:1px solid var(--line);font: .81rem/1.6 var(--mono);color:var(--green)}
+.pf-map span{background:#eaf1df;border-radius:5px;padding:.35rem .55rem}
+.pf-directory{padding-top:1.5rem}
+.pf-ribbon{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--green);border-radius:12px;padding:clamp(1.1rem,3vw,2.3rem);color:white}
+.pf-ribbon span{font-size:.95rem;line-height:1.45}
+.pf-ribbon b{display:block;margin-bottom:.25rem;color:var(--lime)}
+.pf-tools{grid-template-columns:1.5fr 1fr 1fr auto;align-items:end;margin-block:1.5rem .9rem}
+.pf-tools label{font-size:.85rem;font-weight:700;min-width:0}
+.pf-tools input,.pf-tools select{display:block;margin-top:.35rem;font:inherit;font-size:1rem;font-weight:500;height:48px;width:100%;min-width:0;max-width:100%;background:white;color:var(--ink);border-radius:6px;border:1px solid #9aafa1;padding:.4rem .6rem}
+.pf-record{display:grid;grid-template-columns:1fr 2fr;gap:1rem;margin-bottom:.7rem;padding:1.3rem}
+.pf-record h3{font-size:1.12rem;letter-spacing:-.015em}
+.pf-record .eyebrow{margin-bottom:.32rem}
+.pf-record p:last-child{margin:0}
+.pf-evidence{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+.pf-evidence a{display:inline-flex;align-items:center;min-height:46px;text-decoration:underline;font-size:.88rem;color:var(--green-light);font-weight:700}
+.pf-more{margin-inline:auto;display:flex}
+.pf-ledger{margin:2rem auto 3rem;overflow-wrap:anywhere;background:#e7edde;padding:clamp(1rem,4vw,3.5rem);border-radius:16px}
+.pf-ledger .pf-grid{grid-template-columns:1fr 1.25fr;align-items:start;margin-top:1.45rem}
+.pf-panel{padding:clamp(1rem,2vw,1.65rem);border-radius:11px;background:#fff;min-width:0}
+.pf-panel details{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.4rem}
+.pf-amount{display:block;color:var(--green);line-height:1.35;font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.045em}
+.pf-choice{gap:.55rem;margin:.9rem 0}
+.pf-choice button{border-radius:7px;justify-content:flex-start;text-align:left}
+.pf-choice button[aria-pressed=true]{background:var(--green);color:#fff}
+.pf-decision{border-left:3px solid #548045;padding-left:1rem}
+.pf-utility{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.pf-utility button{min-height:44px;background:transparent;border:0;text-decoration:underline;font-weight:700;color:var(--green)}
+.pf-budget{margin-top:1rem;background:var(--green);border-radius:11px;color:white;padding:clamp(1rem,2vw,1.8rem)}
+.pf-budget h3,.pf-budget p{color:white}
+.pf-budget label{font-size:.88rem;display:flex;gap:.5rem;align-items:center;min-height:46px}
+.pf-budget input{height:20px;width:20px;accent-color:#8ebc49}
+.pf-budget meter{width:100%;height:25px;accent-color:#c5e198}
+.pf-budget output{font-size:1.1rem;display:block;font-weight:700;color:var(--lime)}
+@media(max-width:900px){.pf-tools{grid-template-columns:1fr 1fr}.pf-band{grid-template-columns:1fr 1fr}.pf-field,.pf-ledger .pf-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.pf-tools,.pf-record,.pf-grid,.pf-ribbon{grid-template-columns:1fr}.pf-ribbon span{display:flex;gap:.8rem;align-items:center}.pf-ribbon b{min-width:3.8rem}.pf-record{gap:.45rem}.pf-band a{padding:1rem .35rem}.pf-band span{font-size:.83rem}.pf-files img{height:175px}.pf-events li{padding-left:1.1rem}.pf-events summary{font-size:1rem}.pf-tools button{justify-self:start}}
+@media print{.pf-tools,.pf-filter,.pf-more{display:none}.pf-field article,.pf-record{break-inside:avoid}}
