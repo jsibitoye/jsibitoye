@@ -89,7 +89,7 @@
     win.opener=null;
     const doc=win.document;doc.title="Independent research evaluation — reviewer draft";
     const charset=doc.createElement("meta");charset.setAttribute("charset","utf-8");doc.head.append(charset);
-    const style=doc.createElement("style");style.textContent="body{max-width:760px;margin:40px auto;padding:24px;color:#172a32;font:15px/1.6 system-ui,sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h1{font-size:24px}button{padding:10px 16px;font:inherit} @media print{body{margin:0;padding:0}button{display:none}}";doc.head.append(style);
+    const style=doc.createElement("link");style.rel="stylesheet";style.href=new URL("../review-print.css",document.baseURI).href;doc.head.append(style);
     const title=doc.createElement("h1");title.textContent="Independent evaluation record";
     const note=doc.createElement("p");note.textContent="Reviewer-prepared draft · Print or save as PDF using your browser.";
     const button=doc.createElement("button");button.textContent="Print / Save as PDF";button.addEventListener("click",()=>win.print());
@@ -118,7 +118,7 @@
   $("access-form").addEventListener("submit",e=>{
     e.preventDefault();const subject=$("access-subject").value;const note=$("access-message").value.trim();
     const body="Hello Joshua,\n\nI am interested in independently evaluating "+subject+".\n\n"+(note||"Please let me know how to access the relevant materials or reviewer environment.")+"\n\nThank you.";
-    window.location.href="mailto:jsibitoye@gmail.com?subject="+encodeURIComponent("Independent research evaluation — "+subject)+"&body="+encodeURIComponent(body);
+    window.location.href="mailto:"+atob(document.querySelector("#access-form a[data-request]").dataset.request)+"?subject="+encodeURIComponent("Independent research evaluation — "+subject)+"&body="+encodeURIComponent(body);
   });
   let filter="all",showAll=false;
   function filterPapers(){
