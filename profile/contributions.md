@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[60 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 34 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[61 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 35 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
@@ -153,6 +153,11 @@ I reviewed **[169 pull requests across 91 public repositories](./reviews.md)**. 
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
 
 <!-- recent-merges -->
+
+## Additional merged pull requests
+
+- [abrignoni/ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)
+
 <!-- /recent-merges -->
 
 ## Early collaborations
