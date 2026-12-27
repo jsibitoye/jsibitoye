@@ -3,7 +3,7 @@
 {{ $public := or .IsHome (findRE "^/(experience|contributions|projects|research|publications|credentials|notes)/" .RelPermalink) }}
 {{ if .IsHome }}
   {{ $title = "Joshua Seyi Ibitoye | Network Engineer & Cybersecurity Researcher" }}
-  {{ $description = "Explore Joshua Ibitoye’s work in network engineering and cybersecurity, from restoring service in the field to fixing threat detection and digital forensics tools." }}
+  {{ $description = "Explore Joshua Ibitoye’s work in network security, incident response, threat detection and digital forensics, with projects in network recovery and fiber optics." }}
 {{ else if eq .RelPermalink "/experience/" }}
   {{ $title = "Network Engineering & Incident Response | Joshua Ibitoye" }}
   {{ $description = "Joshua Seyi Ibitoye’s network engineering experience spans healthcare network segmentation, infrastructure migrations, incident response and fiber splicing." }}
