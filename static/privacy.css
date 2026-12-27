@@ -45,6 +45,18 @@ button.view-figure {background:transparent;border:0;color:inherit;font:inherit;t
 #privacy {max-width:44rem;line-height:1.7;margin-top:2.2rem;text-align:left;border-top:1px solid #bfcfc6;padding:1.1rem 0}
 #privacy summary {font-weight:700;cursor:pointer;padding:.45rem 0}
 #privacy p {margin:.65rem 0;font-size:1rem;overflow-wrap:anywhere}
+@media (max-width:640px) {
+  .about-portrait::after,.portrait-image::after {
+    content:"© J. Ibitoye";
+    top:.4rem;
+    left:.4rem;
+    padding:.12rem .3rem;
+    font-size:.6rem;
+  }
+}
+#profile .button {white-space:normal;text-align:center;max-width:100%}
+#privacy h2 {font-size:1.5rem;line-height:1.27;letter-spacing:-.02em}
+#privacy .text-link {font-size:inherit}
 @media print {
   html body > *,html body::after,html body > dialog[open] { display:none !important }
   html body::before {
