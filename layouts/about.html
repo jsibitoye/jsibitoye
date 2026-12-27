@@ -32,11 +32,46 @@
   </div>
 
   <section class="about-expertise section" aria-labelledby="expertise-title">
-    <div><p class="eyebrow">How I contribute</p><h2 id="expertise-title">Network engineering<br>and cybersecurity.</h2></div>
+    <div>
+      <p class="eyebrow">Selected engineering work</p>
+      <h2 id="expertise-title">Cybersecurity and networking.</h2>
+      <nav class="pf-hub" aria-label="Explore the work">
+        <a href="/projects/">All projects</a>
+        <a href="/contributions/#merged">Merged contributions</a>
+        <a href="/contributions/#review-index">Code reviews</a>
+        <a href="/research/#publications">Publications</a>
+      </nav>
+    </div>
     <div class="expertise-list">
-      <article><h3>Cloud security and DevSecOps</h3><p>I work with AWS access controls and infrastructure as code. Explore my <a class="text-link" href="/projects/continuity-checkpoint-cli/">CI recovery simulation</a>.</p><span>AWS · Terraform · Docker · Kubernetes</span></article>
-      <article><h3>Detection engineering and digital forensics</h3><p>In <a class="text-link" href="/contributions/#pysigma">pySigma</a>, I fixed a missed login sequence. In <a class="text-link" href="/contributions/#evtx">EVTX</a>, I corrected how a parser reads Windows event logs.</p><span>Python · Machine learning · Zero trust</span></article>
-      <article><h3>Network operations and incident response</h3><p>I troubleshoot connectivity and restore service. My <a class="text-link" href="/projects/self-healing-network-prototype/">self-healing network prototype</a> uses packet loss and resource use to distinguish a network delay from a container crash.</p><span>Linux · Windows · Networking · REST APIs</span></article>
+      <article>
+        <h3>Network resilience and recovery</h3>
+        <p>Should an alert trigger a restart? My <a class="pf-link" href="/projects/self-healing-network-prototype/">network simulation</a> compares packet loss and resource use to distinguish a network delay from a container crash.</p>
+        <p>The <a class="pf-link" href="/projects/continuity-checkpoint-cli/#continuity-replay">recovery replay</a> explores a different problem. All eight files came back, but the restored project still reflected an earlier requirement.</p>
+      </article>
+      <article>
+        <h3>Threat detection and digital forensics</h3>
+        <p>I fixed a missed login sequence in <a class="pf-link" href="/contributions/#pysigma">pySigma</a> and added 23 test cases. After my <a class="pf-link" href="/contributions/#evtx">EVTX fix</a>, the maintainer checked 852 Windows logs and reported 341 corrected values.</p>
+        <p>I also co-authored a <a class="pf-link" href="/contributions/#velociraptor">Velociraptor fix</a> for misleading timestamps and added a full-value export option to <a class="pf-link" href="/contributions/#regipy">Regipy</a>.</p>
+      </article>
+      <article>
+        <h3>Cloud security and identity</h3>
+        <p>My <a class="pf-link" href="/projects/cloud-security-landing-zone/">AWS landing zone design</a> separates network segments and defines access boundaries. I explored how those decisions change with context in a <a class="pf-link" href="/projects/zero-trust-policy-automation/">zero-trust architecture</a>.</p>
+        <p>My <a class="pf-link" href="/projects/itechsvc-iam-app/">Spring Security prototype</a> demonstrates OpenID Connect sign-in and limits access to pages by role.</p>
+      </article>
+      <article>
+        <h3>Incident response and evidence handling</h3>
+        <p>I built <a class="pf-link" href="/projects/account-abuse-monitor/">Trail</a> to trace account-abuse findings back to their source events. <a class="pf-link" href="/projects/evidence-handoff/">Evidence Handoff</a> gives people six tools for checking suspicious messages, links, QR codes, IP addresses and files on their own devices.</p>
+      </article>
+      <article>
+        <h3>Software supply chains and security reviews</h3>
+        <p>I added rollback tests for software component imports in <a class="pf-link" href="/contributions/#protobom">Protobom</a> and validated timestamps in <a class="pf-link" href="/contributions/#ssvc">CERT/CC’s vulnerability prioritization tool</a>.</p>
+        <p>My <a class="pf-link" href="/contributions/#microsoft">Microsoft contributions</a> include proposed code changes, regression tests and a review that led to a correction in SARIF-Tools.</p>
+      </article>
+      <article>
+        <h3>Financial fraud detection</h3>
+        <p>My <a class="pf-link" href="/projects/payment-risk-research/">2024–2025 research</a> followed the problem from card transactions to cross-border payments. In <a class="pf-link" href="/projects/credit-card-fraud-detection/">Fraud Intelligence Lab</a>, I compared models under the same review budget.</p>
+        <p>In the <a class="pf-link" href="/projects/ledgerscope/#demo">LedgerScope simulation</a>, you decide whether to release a payment after a change in account privileges. The records are fictional.</p>
+      </article>
     </div>
   </section>
 
@@ -69,7 +104,7 @@
       <li data-track="research"><details><summary><span>2024–2025 · Financial research</span>From card fraud to cross-border payments</summary>
         <p>I compared two approaches to finding unusual payments, then proposed a system that coordinates transaction scoring and regulatory checks.</p><a href="/projects/payment-risk-research/">Read the case study</a></details></li>
       <li data-track="service"><details><summary><span>2024–2025 · Network infrastructure</span>Hospital network segmentation and a power facility migration</summary>
-        <p>I configured network segments and enrolled hospital tablets in mobile device management. At a power generation facility, I helped restore connectivity during a network migration.</p><a href="#networking">See the network projects</a></details></li>
+        <p>I supported a hospital device rollout and a network cutover at a power generation facility.</p><a href="#networking">See the network projects</a></details></li>
       <li data-track="research"><details><summary><span>2024 · Southeast Missouri State University</span>M.Sc. Cybersecurity</summary>
         <p>My work included evaluating how scheduling constraints change the time reserved for a group of tasks.</p><a href="/projects/task-scheduling/">Inspect the timing chart</a></details></li>
       {{ else if eq $i 3 }}
