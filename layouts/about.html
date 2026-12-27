@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{ $files := site.Data.portfolio_media }}
-{{ $pdf := resources.FromString "profile/Joshua-Ibitoye-Profile.pdf" (delimit $files.profile "" | string | encoding.Base64Decode) }}
 <div class="container about-page">
   <header class="page-heading">
     <p class="eyebrow">About the engineer</p>
@@ -10,7 +9,7 @@
   <div class="about-layout">
     <div class="about-portrait">
       {{ with resources.Get "portraits/josh-retouched.png" }}{{ with .Resize "900x jpeg q90" }}
-      <img src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
+      <img draggable="false" src="{{ .RelPermalink }}" alt="Joshua Seyi Ibitoye" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
       {{ end }}{{ end }}
       <p>Joshua Seyi Ibitoye<span>{{ site.Params.location }}</span></p>
       <a class="button button-outline" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn {{ partial "icon.html" "external" }}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -22,7 +21,7 @@
       <p><a class="text-link" href="{{ "/credentials/" | relURL }}">Credentials & community {{ partial "icon.html" "arrow" }}</a></p>
       <nav class="pf-hub" aria-label="Explore my experience">
         <a href="#career">Career timeline</a><a href="#field">Field work</a>
-        <a href="{{ $pdf.RelPermalink }}" download="Joshua-Ibitoye-Profile.pdf" id="profile">Download public profile (PDF)</a>
+        <a href="/resume/#profile" id="profile">Request my professional profile</a>
       </nav>
       <div class="about-socials">
         <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
@@ -107,7 +106,7 @@
         <div class="pf-files">
           {{ range slice (dict "key" "fiber-cleaver" "alt" "Yellow fiber positioned in a cleaver before cutting." "caption" "Preparing the fiber") (dict "key" "fusion-splicer" "alt" "Fusion splicer showing both views of the joint and an estimated 0.02 dB loss." "caption" "Checking alignment") }}
             {{ $img := resources.FromString (printf "images/field/%s.webp" .key) (delimit (index $files .key) "" | string | encoding.Base64Decode) }}
-            <a href="{{ $img.RelPermalink }}"><figure><img width="480" height="640" loading="lazy" alt="{{ .alt }}" src="{{ $img.RelPermalink }}"><figcaption>{{ .caption }} ↗</figcaption></figure></a>
+            <figure class="field-photo"><img draggable="false" width="480" height="640" loading="lazy" alt="{{ .alt }}" src="{{ $img.RelPermalink }}"><figcaption>{{ .caption }}</figcaption></figure>
           {{ end }}
         </div>
       </article>
@@ -116,7 +115,7 @@
         <h3>A missing product setting</h3>
         <p>A photo counter’s flat press no longer offered the mouse-pad setting. I checked power and connections and tried refreshing the product list. When the software update stalled, I changed the USB drive. The option returned after the update and restart.</p>
         {{ $press := resources.FromString "images/field/press-update.webp" (delimit (index $files "press-update") "" | string | encoding.Base64Decode) }}
-        <div class="pf-files"><a href="{{ $press.RelPermalink }}"><figure><img src="{{ $press.RelPermalink }}" width="480" height="640" alt="The press display shows the firmware update in progress." loading="lazy"><figcaption>Firmware update in progress ↗</figcaption></figure></a></div>
+        <div class="pf-files"><figure class="field-photo"><img draggable="false" src="{{ $press.RelPermalink }}" width="480" height="640" alt="The press display shows the firmware update in progress." loading="lazy"><figcaption>Firmware update in progress</figcaption></figure></div>
       </article>
     </div>
   </section>
