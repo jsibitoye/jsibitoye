@@ -1,0 +1,2711 @@
+{
+  "as_of": "2026-12-26",
+  "items": [
+    {
+      "project": "Microsoft · SARIF Tools",
+      "summary": "A major finding appeared as informational in a Code Climate export. I reproduced it with a valid SARIF file. The author corrected the rule lookup and added tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #119",
+          "url": "https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "microsoft/sarif-tools",
+      "number": 119
+    },
+    {
+      "project": "Microsoft · MSTICPy",
+      "summary": "I reproduced a crash when an incident contained entities but no alerts. The author adopted my empty-list fallback and added a test for that case.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #982",
+          "url": "https://github.com/microsoft/msticpy/pull/982#pullrequestreview-6484365428"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "microsoft/msticpy",
+      "number": 982
+    },
+    {
+      "project": "Anchore · Grype",
+      "summary": "Duplicate CVSS vectors and lost ratings",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #3954",
+          "url": "https://github.com/anchore/grype/pull/3954#pullrequestreview-6293200115"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/anchore/grype/pull/3954#pullrequestreview-6302881850"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "anchore/grype",
+      "number": 3954
+    },
+    {
+      "project": "Anchore · Grype",
+      "summary": "VEX applicability and restored findings",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #3876",
+          "url": "https://github.com/anchore/grype/pull/3876#pullrequestreview-6283320438"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "anchore/grype",
+      "number": 3876
+    },
+    {
+      "project": "Anchore · Syft",
+      "summary": "I found a Windows scan that listed the same .NET package twice. The author reproduced it and corrected how Syft groups files under the scan directory.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5799",
+          "url": "https://github.com/anchore/syft/pull/5799#pullrequestreview-6506783304"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/anchore/syft/pull/5799#issuecomment-8073291325"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/anchore/syft/pull/5799#issuecomment-8101080993"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "anchore/syft",
+      "number": 5799
+    },
+    {
+      "project": "GUAC",
+      "summary": "I tested advisory matching for scoped npm packages and Go modules. The author changed the fallback to compare full package names and added checks for similar names in other scopes.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #3329",
+          "url": "https://github.com/guacsec/guac/pull/3329#pullrequestreview-6255302987"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/guacsec/guac/pull/3329#issuecomment-7574003858"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/guacsec/guac/pull/3329#pullrequestreview-6282413280"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "guacsec/guac",
+      "number": 3329
+    },
+    {
+      "project": "OpenSSF · OSV schema",
+      "summary": "I checked release discovery on static Git servers. The author updated the parser to accept tab-separated references and tested both lightweight and annotated tags.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #686",
+          "url": "https://github.com/ossf/osv-schema/pull/686#pullrequestreview-6316860157"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ossf/osv-schema/pull/686#issuecomment-7664530645"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/ossf/osv-schema/pull/686#issuecomment-7665574718"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "ossf/osv-schema",
+      "number": 686
+    },
+    {
+      "project": "OpenSSF · OSV schema",
+      "summary": "Git range limits in the schema and linter",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #673",
+          "url": "https://github.com/ossf/osv-schema/pull/673#pullrequestreview-6360009573"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "ossf/osv-schema",
+      "number": 673
+    },
+    {
+      "project": "OWASP · pytm",
+      "summary": "Stored and transient data in a single flow",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #400",
+          "url": "https://github.com/OWASP/pytm/pull/400#pullrequestreview-6245289635"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "OWASP/pytm",
+      "number": 400
+    },
+    {
+      "project": "PyCQA · Bandit",
+      "summary": "Archive extraction filter identification",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1451",
+          "url": "https://github.com/PyCQA/bandit/pull/1451#pullrequestreview-6239040166"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "PyCQA/bandit",
+      "number": 1451
+    },
+    {
+      "project": "PyCQA · Bandit",
+      "summary": "TLS checks on HTTP client methods",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1411",
+          "url": "https://github.com/PyCQA/bandit/pull/1411#pullrequestreview-6255068469"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "PyCQA/bandit",
+      "number": 1411
+    },
+    {
+      "project": "PyPA · pip-audit",
+      "summary": "Fix selection across release branches",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1147",
+          "url": "https://github.com/pypa/pip-audit/pull/1147#pullrequestreview-6293190918"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "pypa/pip-audit",
+      "number": 1147
+    },
+    {
+      "project": "Red Hat · CVSS",
+      "summary": "CVSS 4.0 output across 230 JSON exports",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #76",
+          "url": "https://github.com/RedHatProductSecurity/cvss/pull/76#pullrequestreview-6322008554"
+        }
+      ],
+      "category": "Security tools",
+      "repo": "RedHatProductSecurity/cvss",
+      "number": 76
+    },
+    {
+      "project": "NIST · OSCAL",
+      "summary": "I showed how an evaluation error could produce a passing result. The author added my test case to the revised runner, which I checked across 36 runs.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #2298",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2298#pullrequestreview-6237969832"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2298#issuecomment-7515921522"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "usnistgov/OSCAL",
+      "number": 2298
+    },
+    {
+      "project": "NIST · OSCAL",
+      "summary": "Verification of the revised constraint runner",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2316",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2316#pullrequestreview-6243364112"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "usnistgov/OSCAL",
+      "number": 2316
+    },
+    {
+      "project": "NIST · OSCAL",
+      "summary": "Added parameters during profile resolution",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2300",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2300#pullrequestreview-6356990633"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "usnistgov/OSCAL",
+      "number": 2300
+    },
+    {
+      "project": "NIST · OSCAL",
+      "summary": "Capability migration in XML and JSON",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2319",
+          "url": "https://github.com/usnistgov/OSCAL/pull/2319#pullrequestreview-6362473586"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "usnistgov/OSCAL",
+      "number": 2319
+    },
+    {
+      "project": "OSCAL Compass · Compliance Trestle",
+      "summary": "I compared property placement with NIST’s reference resolver. The author corrected which parent receives a property inserted beside a target and added a test for top-level targets.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #2467",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#pullrequestreview-6316019684"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "oscal-compass/compliance-trestle",
+      "number": 2467
+    },
+    {
+      "project": "OSCAL Compass · Compliance Trestle",
+      "summary": "Filtering controls with missing implementation status",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2470",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2470#pullrequestreview-6364082765"
+        },
+        {
+          "label": "Credited report",
+          "url": "https://github.com/oscal-compass/compliance-trestle/issues/2512"
+        },
+        {
+          "label": "Follow-up PR",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2513"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "oscal-compass/compliance-trestle",
+      "number": 2470
+    },
+    {
+      "project": "OSCAL Compass · Compliance Trestle",
+      "summary": "Preserving previous output when combined filters match no controls",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2513",
+          "url": "https://github.com/oscal-compass/compliance-trestle/pull/2513#pullrequestreview-6516579628"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "oscal-compass/compliance-trestle",
+      "number": 2513
+    },
+    {
+      "project": "CycloneDX · Specification",
+      "summary": "I showed that the proposed timestamp check accepted February 29, 2023. The author restored calendar validation and added regression tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1231",
+          "url": "https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/CycloneDX/specification/pull/1231#issuecomment-7683327675"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CycloneDX/specification",
+      "number": 1231
+    },
+    {
+      "project": "CycloneDX · Specification",
+      "summary": "I tested custom task outputs with an unfamiliar type and an empty name. The author added both examples to the specification tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1246",
+          "url": "https://github.com/CycloneDX/specification/pull/1246#pullrequestreview-6336184164"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/CycloneDX/specification/pull/1246#issuecomment-7709744280"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CycloneDX/specification",
+      "number": 1246
+    },
+    {
+      "project": "CycloneDX · Specification",
+      "summary": "Conditional rules in behavior graphs",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1193",
+          "url": "https://github.com/CycloneDX/specification/pull/1193#pullrequestreview-6322943946"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CycloneDX/specification",
+      "number": 1193
+    },
+    {
+      "project": "CycloneDX · JavaScript",
+      "summary": "Preserving license text for unknown SPDX identifiers in JSON and XML",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1540",
+          "url": "https://github.com/CycloneDX/cyclonedx-javascript-library/pull/1540#pullrequestreview-6506626069"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CycloneDX/cyclonedx-javascript-library",
+      "number": 1540
+    },
+    {
+      "project": "CycloneDX · Go",
+      "summary": "Repeated license properties during XML round trips",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #323",
+          "url": "https://github.com/CycloneDX/cyclonedx-go/pull/323#pullrequestreview-6502696205"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CycloneDX/cyclonedx-go",
+      "number": 323
+    },
+    {
+      "project": "CloudEvents · Specification",
+      "summary": "An OPC UA version can exceed the integer limit for a CloudEvents attribute. The author added my example to show when to keep the version in the descriptor and omit the attribute.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1419",
+          "url": "https://github.com/cloudevents/spec/pull/1419#pullrequestreview-6451218937"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/cloudevents/spec/pull/1419#issuecomment-7950044705"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "cloudevents/spec",
+      "number": 1419
+    },
+    {
+      "project": "CloudEvents · Specification",
+      "summary": "Schema identifiers rewritten by JSON-LD prefix expansion",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1423",
+          "url": "https://github.com/cloudevents/spec/pull/1423#pullrequestreview-6465513362"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "cloudevents/spec",
+      "number": 1423
+    },
+    {
+      "project": "CloudEvents · Python SDK",
+      "summary": "I pointed out that the test data could pass with either standard or URL-safe Base64. The author changed the input bytes to distinguish the two encodings across three bindings.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #336",
+          "url": "https://github.com/cloudevents/sdk-python/pull/336#pullrequestreview-6472398953"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/cloudevents/sdk-python/pull/336#issuecomment-7988220564"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "cloudevents/sdk-python",
+      "number": 336
+    },
+    {
+      "project": "JSON Schema · Test Suite",
+      "summary": "Minute carry when converting a half-hour time zone offset to UTC",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1364",
+          "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1364#pullrequestreview-6470676281"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "json-schema-org/JSON-Schema-Test-Suite",
+      "number": 1364
+    },
+    {
+      "project": "OCSF · Schema",
+      "summary": "I found that an explicit false flag could make an event chain appear complete. The author clarified that only a true value marks the final event.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1872",
+          "url": "https://github.com/ocsf/ocsf-schema/pull/1872#pullrequestreview-6370603450"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ocsf/ocsf-schema/pull/1872#issuecomment-7779974526"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "ocsf/ocsf-schema",
+      "number": 1872
+    },
+    {
+      "project": "OCSF · Schema",
+      "summary": "I spotted a mismatch between authorization decisions and their numeric codes. The author aligned the Allow and Deny examples with the schema.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1869",
+          "url": "https://github.com/ocsf/ocsf-schema/pull/1869#pullrequestreview-6370602320"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ocsf/ocsf-schema/pull/1869#issuecomment-7779975780"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "ocsf/ocsf-schema",
+      "number": 1869
+    },
+    {
+      "project": "OCSF · Schema",
+      "summary": "AI agent fields and actor requirements in class 6005",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1876",
+          "url": "https://github.com/ocsf/ocsf-schema/pull/1876#pullrequestreview-6452788576"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "ocsf/ocsf-schema",
+      "number": 1876
+    },
+    {
+      "project": "OCSF · Examples",
+      "summary": "I traced a DNS flag to the query itself. The author changed the mapping so the example no longer treats that flag as proof of a truncated response.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #117",
+          "url": "https://github.com/ocsf/examples/pull/117#pullrequestreview-6479679677"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ocsf/examples/pull/117#issuecomment-7997337908"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "ocsf/examples",
+      "number": 117
+    },
+    {
+      "project": "OCSF · Examples",
+      "summary": "Session start times across a daylight saving transition",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #125",
+          "url": "https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "ocsf/examples",
+      "number": 125
+    },
+    {
+      "project": "CVE Program · CVE schema",
+      "summary": "Reference tags in a sample of 6,647 CVE references",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #477",
+          "url": "https://github.com/CVEProject/cve-schema/pull/477#pullrequestreview-6322007760"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "CVEProject/cve-schema",
+      "number": 477
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "Validation of nested RDAP base URLs",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #101",
+          "url": "https://github.com/icann/rst-api-spec/pull/101#pullrequestreview-6402653218"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "icann/rst-api-spec",
+      "number": 101
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "I found that clients could omit the request body for an internationalized domain name table update. The follow-up proposed required bodies across nine API operations.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #97",
+          "url": "https://github.com/icann/rst-api-spec/pull/97#pullrequestreview-6323894322"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/icann/rst-api-spec/pull/103"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "icann/rst-api-spec",
+      "number": 97
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "Request bodies across nine API operations",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #103",
+          "url": "https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "icann/rst-api-spec",
+      "number": 103
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "Updating client IDs without supplying a due date",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #91",
+          "url": "https://github.com/icann/rst-api-spec/pull/91#pullrequestreview-6451014808"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "icann/rst-api-spec",
+      "number": 91
+    },
+    {
+      "project": "ICANN · Registry System Testing API",
+      "summary": "Conflicting registry data models in submitted test requests",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #79",
+          "url": "https://github.com/icann/rst-api-spec/pull/79#pullrequestreview-6516611900"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "icann/rst-api-spec",
+      "number": 79
+    },
+    {
+      "project": "SPDX · Python tools",
+      "summary": "I tested repeated license terms such as MIT OR MIT. The author addressed how RDF files with a single remaining member are read back.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #925",
+          "url": "https://github.com/spdx/tools-python/pull/925#pullrequestreview-6339208340"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/spdx/tools-python/pull/925#issuecomment-7714191661"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "spdx/tools-python",
+      "number": 925
+    },
+    {
+      "project": "SPDX · Go tools",
+      "summary": "I tested nested license alternatives. The author added repeated reads of SPDX 2.2 and 2.3 files to check that grouping survives changes in read order.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #334",
+          "url": "https://github.com/spdx/tools-golang/pull/334#pullrequestreview-6488775867"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/spdx/tools-golang/pull/334#issuecomment-8014609333"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "spdx/tools-golang",
+      "number": 334
+    },
+    {
+      "project": "YANG models",
+      "summary": "Conflicting IEEE validation paths in overlapping pull requests",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1779",
+          "url": "https://github.com/YangModels/yang/pull/1779#pullrequestreview-6402653587"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "YangModels/yang",
+      "number": 1779
+    },
+    {
+      "project": "YANG models",
+      "summary": "I flagged obsolete paths in the validation script for IEEE 802.1X modules. The contributor corrected the script.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1776",
+          "url": "https://github.com/YangModels/yang/pull/1776#pullrequestreview-6323183718"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/YangModels/yang/pull/1776#issuecomment-7785369645"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "YangModels/yang",
+      "number": 1776
+    },
+    {
+      "project": "Protobom",
+      "summary": "I found a containment relationship that created an unintended dependency. The author corrected the conversion and updated the conformance test.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #525",
+          "url": "https://github.com/protobom/protobom/pull/525#pullrequestreview-6491858591"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/protobom/protobom/pull/525#issuecomment-8036024532"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "protobom/protobom",
+      "number": 525
+    },
+    {
+      "project": "OpenSSF · Scorecard",
+      "summary": "I reproduced a dry run that Scorecard classified as a publishing workflow. The author adjusted detection to account for how the release action reads the setting.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5548",
+          "url": "https://github.com/ossf/scorecard/pull/5548#pullrequestreview-6238475006"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ossf/scorecard/pull/5548#issuecomment-7515130675"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/ossf/scorecard/pull/5548#pullrequestreview-6243305018"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "ossf/scorecard",
+      "number": 5548
+    },
+    {
+      "project": "OpenSSF · Scorecard",
+      "summary": "I tested a workflow that identifies a runner group without naming an operating system. The author added a test that checks whether the package installation still appears in the report.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5535",
+          "url": "https://github.com/ossf/scorecard/pull/5535#pullrequestreview-6254383087"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ossf/scorecard/pull/5535#issuecomment-7578697948"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/ossf/scorecard/pull/5535#pullrequestreview-6282473351"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "ossf/scorecard",
+      "number": 5535
+    },
+    {
+      "project": "SPIFFE · Go",
+      "summary": "I traced a hanging timeout test to a listener waiting for a connection. The author changed the cleanup order so the listener closes before the test waits for completion.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #467",
+          "url": "https://github.com/spiffe/go-spiffe/pull/467#pullrequestreview-6238876003"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/spiffe/go-spiffe/pull/467#issuecomment-7514868620"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/spiffe/go-spiffe/pull/467#pullrequestreview-6243306365"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "spiffe/go-spiffe",
+      "number": 467
+    },
+    {
+      "project": "in-toto",
+      "summary": "Output buffered after process exit",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #961",
+          "url": "https://github.com/in-toto/in-toto/pull/961#pullrequestreview-6243708475"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "in-toto/in-toto",
+      "number": 961
+    },
+    {
+      "project": "Sigstore · Python",
+      "summary": "Matching signing identity and issuer as a pair",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2000",
+          "url": "https://github.com/sigstore/sigstore-python/pull/2000#pullrequestreview-6243907145"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "sigstore/sigstore-python",
+      "number": 2000
+    },
+    {
+      "project": "Sigstore · Python fork by romilp619",
+      "summary": "OIDC issuer encoding and error handling",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1",
+          "url": "https://github.com/romilp619/sigstore-python/pull/1#pullrequestreview-6238009447"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "romilp619/sigstore-python",
+      "number": 1
+    },
+    {
+      "project": "The Update Framework · Go",
+      "summary": "Exact integers in signed metadata",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #851",
+          "url": "https://github.com/theupdateframework/go-tuf/pull/851#pullrequestreview-6293543008"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "theupdateframework/go-tuf",
+      "number": 851
+    },
+    {
+      "project": "The Update Framework · Go",
+      "summary": "RSA signature and hash combinations",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #850",
+          "url": "https://github.com/theupdateframework/go-tuf/pull/850#pullrequestreview-6293594221"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "theupdateframework/go-tuf",
+      "number": 850
+    },
+    {
+      "project": "The Update Framework · Go",
+      "summary": "Windows filename limits in the target cache",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #848",
+          "url": "https://github.com/theupdateframework/go-tuf/pull/848#pullrequestreview-6238713153"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "theupdateframework/go-tuf",
+      "number": 848
+    },
+    {
+      "project": "The Update Framework · Python",
+      "summary": "Connection reuse after interrupted downloads",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #3063",
+          "url": "https://github.com/theupdateframework/python-tuf/pull/3063#pullrequestreview-6245157010"
+        }
+      ],
+      "category": "Software supply chain",
+      "repo": "theupdateframework/python-tuf",
+      "number": 3063
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I found that a modifier could preserve case on the first result and lose it on nested values. The author updated the conversion to handle every result.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #698",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/698#issuecomment-7864956979"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 698
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I found that a partial update could discard existing log source fields. The author changed preservation mode to start from the existing source and replace only supplied fields.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #690",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/690#pullrequestreview-6339209722"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/690#issuecomment-7731302511"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 690
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I checked correlations that refer to rules by both ID and name. The author pointed to an existing lookup fix and added coverage for ordered matching in a follow-up.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #634",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/695"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 634
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I tested a large whole number written with a trailing decimal. The author preserved integer precision so neighboring values no longer compare as equal.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #626",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/626#pullrequestreview-6468243260"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 626
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I asked for a YAML save-and-reload test. It now checks that “on” stays a string, related rules keep their order and the default taxonomy stays implicit.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #702",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/702#pullrequestreview-6486989981"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/702#issuecomment-8013650415"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 702
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Grouping logons by user and workstation aliases",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #704",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/704#pullrequestreview-6443781238"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 704
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Nested conditions when exporting multi-field exclusions",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #705",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 705
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I showed that a rule referenced by both name and ID could overwrite a field. The author added checks for conflicting aliases and duplicate assignments.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #706",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 706
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Reporting field and condition errors together in one rule",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #710",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 710
+    },
+    {
+      "project": "SigmaHQ · Elasticsearch",
+      "summary": "Zeek field mappings in Lucene, EQL and ES|QL",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #313",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732"
+        },
+        {
+          "label": "Follow-up PR",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-elasticsearch",
+      "number": 313
+    },
+    {
+      "project": "SigmaHQ · Elasticsearch",
+      "summary": "Threat metadata on rules that generate multiple queries",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #296",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/296#pullrequestreview-6367635577"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-elasticsearch",
+      "number": 296
+    },
+    {
+      "project": "SigmaHQ · Elasticsearch",
+      "summary": "Timestamp comparisons in date and keyword fields",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #319",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887"
+        },
+        {
+          "label": "Author reply",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#issuecomment-8090242824"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-elasticsearch",
+      "number": 319
+    },
+    {
+      "project": "SigmaHQ · Elasticsearch",
+      "summary": "I tested index lists where the position of an exclusion changes the result. The author preserved the order of those lists and added regression cases.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #320",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#pullrequestreview-6496474505"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#issuecomment-8034048254"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-elasticsearch",
+      "number": 320
+    },
+    {
+      "project": "SigmaHQ · OpenSearch",
+      "summary": "Temporary field names that collide with correlation rule fields",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #115",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/115#pullrequestreview-6404419241"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-opensearch",
+      "number": 115
+    },
+    {
+      "project": "SigmaHQ · OpenSearch",
+      "summary": "Overlapping field aliases in correlation rules",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #117",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/117#pullrequestreview-6353671698"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-opensearch",
+      "number": 117
+    },
+    {
+      "project": "SigmaHQ · OpenSearch",
+      "summary": "A two-of-three correlation requiring all three rules",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #116",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-opensearch/pull/116#pullrequestreview-6502216987"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-opensearch",
+      "number": 116
+    },
+    {
+      "project": "SigmaHQ · Athena",
+      "summary": "Numeric and mixed event IDs in SQL comparisons",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #21",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-athena/pull/21#pullrequestreview-6502708582"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-athena",
+      "number": 21
+    },
+    {
+      "project": "SigmaHQ · Athena",
+      "summary": "DNS and network queries on typed data with missing fields",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #26",
+          "url": "https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#pullrequestreview-6502732435"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-backend-athena",
+      "number": 26
+    },
+    {
+      "project": "SigmaHQ · OCSF pipeline",
+      "summary": "Contradictory presence and absence checks for DNS transaction IDs",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #53",
+          "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-pipeline-ocsf",
+      "number": 53
+    },
+    {
+      "project": "SigmaHQ · OCSF pipeline",
+      "summary": "Distinguishing successful and failed Windows logons without a category",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #54",
+          "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/54#pullrequestreview-6465065645"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma-pipeline-ocsf",
+      "number": 54
+    },
+    {
+      "project": "OpenSearch · Python client",
+      "summary": "I reproduced a serialization error for timestamps stored in zero-dimensional NumPy arrays. The author adopted the correction and added tests for valid and missing timestamps.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1125",
+          "url": "https://github.com/opensearch-project/opensearch-py/pull/1125#pullrequestreview-6446620034"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/opensearch-project/opensearch-py/pull/1125#issuecomment-8090679365"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "opensearch-project/opensearch-py",
+      "number": 1125
+    },
+    {
+      "project": "OpenSearch · Security Analytics",
+      "summary": "I tested 12 combinations of successful and failed searches. The author reproduced five incorrect rule matches and added all 12 cases to the test suite.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1877",
+          "url": "https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "opensearch-project/security-analytics",
+      "number": 1877
+    },
+    {
+      "project": "SigmaHQ · Sigma specification",
+      "summary": "Splunk field selection after a schema rename",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #225",
+          "url": "https://github.com/SigmaHQ/sigma-specification/pull/225#pullrequestreview-6322153894"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/sigma-specification",
+      "number": 225
+    },
+    {
+      "project": "SigmaHQ · Sigma specification",
+      "summary": "EVTX test settings that the runner ignores",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #217",
+          "url": "https://github.com/SigmaHQ/sigma-specification/pull/217#pullrequestreview-6350363529"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/sigma-specification",
+      "number": 217
+    },
+    {
+      "project": "ElastAlert 2",
+      "summary": "I showed how a rejected audit record could block writes for unrelated chats. The author isolated the affected job and added regression tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1790",
+          "url": "https://github.com/jertel/elastalert2/pull/1790#pullrequestreview-6440516027"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/jertel/elastalert2/pull/1790#issuecomment-8003440715"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "jertel/elastalert2",
+      "number": 1790
+    },
+    {
+      "project": "ElastAlert 2",
+      "summary": "I found that an array lookup on plain text could return a single character. The author added tests for one-digit and two-digit indexes.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1796",
+          "url": "https://github.com/jertel/elastalert2/pull/1796#pullrequestreview-6472392551"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/jertel/elastalert2/pull/1796#issuecomment-7978099188"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "jertel/elastalert2",
+      "number": 1796
+    },
+    {
+      "project": "Elastic · Integrations",
+      "summary": "I reproduced a restart that skipped unread records from a TAXII feed. The author changed the checkpoint to advance only after the last page.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #23035",
+          "url": "https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "elastic/integrations",
+      "number": 23035
+    },
+    {
+      "project": "OpenCTI · Recorded Future",
+      "summary": "Alert checkpoints advancing after an unexpected empty page",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #9044",
+          "url": "https://github.com/OpenCTI-Platform/connectors/pull/9044#pullrequestreview-6438140354"
+        },
+        {
+          "label": "Author reply",
+          "url": "https://github.com/OpenCTI-Platform/connectors/pull/9044#issuecomment-7944614260"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "OpenCTI-Platform/connectors",
+      "number": 9044
+    },
+    {
+      "project": "DFIR-IRIS · Backend",
+      "summary": "Backup and restore compatibility with PostgreSQL 17 and 18",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #7",
+          "url": "https://github.com/dfir-iris/iris-backend/pull/7#pullrequestreview-6431004558"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "dfir-iris/iris-backend",
+      "number": 7
+    },
+    {
+      "project": "DFIR-IRIS · Backend",
+      "summary": "Alert sources with overlapping names and the same reference",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #15",
+          "url": "https://github.com/dfir-iris/iris-backend/pull/15#pullrequestreview-6429901789"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "dfir-iris/iris-backend",
+      "number": 15
+    },
+    {
+      "project": "DFIR-IRIS · Backend",
+      "summary": "I tested how alerts group when hostnames and addresses change. The author added a regression case that swaps addresses between two hosts and then adds a new address.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #18",
+          "url": "https://github.com/dfir-iris/iris-backend/pull/18#pullrequestreview-6367701734"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/dfir-iris/iris-backend/pull/18#issuecomment-7765581035"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "dfir-iris/iris-backend",
+      "number": 18
+    },
+    {
+      "project": "IntelOwl",
+      "summary": "I reproduced repeated parsing of Spamhaus address ranges. The author added a bounded cache and reported lookup time falling from 14.1 to 1.8 milliseconds in their test.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #4261",
+          "url": "https://github.com/intelowlproject/IntelOwl/pull/4261#pullrequestreview-6421366938"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/intelowlproject/IntelOwl/pull/4261#issuecomment-7862140584"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "intelowlproject/IntelOwl",
+      "number": 4261
+    },
+    {
+      "project": "IntelMQ",
+      "summary": "Removing nested fields from event records",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2733",
+          "url": "https://github.com/certtools/intelmq/pull/2733#pullrequestreview-6370601421"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "certtools/intelmq",
+      "number": 2733
+    },
+    {
+      "project": "IntelMQ",
+      "summary": "Large autonomous system numbers in PostgreSQL",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2729",
+          "url": "https://github.com/certtools/intelmq/pull/2729#pullrequestreview-6308045365"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "certtools/intelmq",
+      "number": 2729
+    },
+    {
+      "project": "MISP · Object templates",
+      "summary": "Software inventory records without a BOM identifier",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #571",
+          "url": "https://github.com/MISP/misp-objects/pull/571#pullrequestreview-6318791690"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "MISP/misp-objects",
+      "number": 571
+    },
+    {
+      "project": "MISP · STIX",
+      "summary": "Keeping the latest STIX relationship revision in galaxy notes",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #154",
+          "url": "https://github.com/MISP/misp-stix/pull/154#pullrequestreview-6500020652"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "MISP/misp-stix",
+      "number": 154
+    },
+    {
+      "project": "MISP · PyMISP",
+      "summary": "Date filters across client time zones",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1304",
+          "url": "https://github.com/MISP/PyMISP/pull/1304#pullrequestreview-6321140797"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "MISP/PyMISP",
+      "number": 1304
+    },
+    {
+      "project": "OASIS · STIX Python",
+      "summary": "Nested selectors for granular markings",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #644",
+          "url": "https://github.com/oasis-open/cti-python-stix2/pull/644#pullrequestreview-6238690233"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "oasis-open/cti-python-stix2",
+      "number": 644
+    },
+    {
+      "project": "OASIS · STIX validator",
+      "summary": "Interaction between disabled checks and rule groups",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #267",
+          "url": "https://github.com/oasis-open/cti-stix-validator/pull/267#pullrequestreview-6341711964"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "oasis-open/cti-stix-validator",
+      "number": 267
+    },
+    {
+      "project": "Google · Cloud Forensics Utils",
+      "summary": "Checking free space in the actual download directory",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #565",
+          "url": "https://github.com/google/cloud-forensics-utils/pull/565#pullrequestreview-6443753805"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "google/cloud-forensics-utils",
+      "number": 565
+    },
+    {
+      "project": "Google · Timesketch",
+      "summary": "Concurrent workers marking data sources ready before locking the timeline",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #3927",
+          "url": "https://github.com/google/timesketch/pull/3927#pullrequestreview-6446752074"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "google/timesketch",
+      "number": 3927
+    },
+    {
+      "project": "Dissect · FAT",
+      "summary": "Short filename fallback when a long filename fails its checksum",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #52",
+          "url": "https://github.com/fox-it/dissect.fat/pull/52#pullrequestreview-6433600696"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.fat",
+      "number": 52
+    },
+    {
+      "project": "Dissect · NTFS",
+      "summary": "Named data streams near the end of an NTFS file record",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #72",
+          "url": "https://github.com/fox-it/dissect.ntfs/pull/72#pullrequestreview-6431889833"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.ntfs",
+      "number": 72
+    },
+    {
+      "project": "Dissect · Target",
+      "summary": "I found that a missing Windows Registry value could interrupt USB timestamp extraction. The author isolated the missing value so the other timestamps remain available.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1999",
+          "url": "https://github.com/fox-it/dissect.target/pull/1999#pullrequestreview-6404419011"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/fox-it/dissect.target/pull/1999#issuecomment-7873406720"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.target",
+      "number": 1999
+    },
+    {
+      "project": "Dissect · Target",
+      "summary": "Amcache installation dates and MSI package codes",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2017",
+          "url": "https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.target",
+      "number": 2017
+    },
+    {
+      "project": "Dissect · Target",
+      "summary": "Recovering rotated authentication logs after a parsing error",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1973",
+          "url": "https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.target",
+      "number": 1973
+    },
+    {
+      "project": "Plaso",
+      "summary": "I tested duplicate paths and deletion dates in trash metadata. The author preserved the first entry of each type and added tests for unrelated lines.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5555",
+          "url": "https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "log2timeline/plaso",
+      "number": 5555
+    },
+    {
+      "project": "Plaso",
+      "summary": "Event ordering during the repeated hour",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #5516",
+          "url": "https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "log2timeline/plaso",
+      "number": 5516
+    },
+    {
+      "project": "Plaso",
+      "summary": "I checked files dated exactly on the filter boundaries. The author revised both labels to make clear that the start and end dates are included.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5508",
+          "url": "https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "log2timeline/plaso",
+      "number": 5508
+    },
+    {
+      "project": "Plaso",
+      "summary": "I verified how exported events were ordered during the repeated hour when daylight saving time ended. The author added a regression test for the clock change in New York.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5618",
+          "url": "https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "log2timeline/plaso",
+      "number": 5618
+    },
+    {
+      "project": "AWS Lambda Powertools · Python",
+      "summary": "Metric timestamps carried into the next invocation after a flush",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #8903",
+          "url": "https://github.com/aws-powertools/powertools-lambda-python/pull/8903#pullrequestreview-6418598603"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "aws-powertools/powertools-lambda-python",
+      "number": 8903
+    },
+    {
+      "project": "AWS Lambda Powertools · Python",
+      "summary": "Closing trace segments when an async iterator stops early",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #8956",
+          "url": "https://github.com/aws-powertools/powertools-lambda-python/pull/8956#pullrequestreview-6479680720"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "aws-powertools/powertools-lambda-python",
+      "number": 8956
+    },
+    {
+      "project": "AWS Lambda Powertools · Python",
+      "summary": "Concurrent calls during a failed circuit breaker election",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #8957",
+          "url": "https://github.com/aws-powertools/powertools-lambda-python/pull/8957#pullrequestreview-6484406576"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "aws-powertools/powertools-lambda-python",
+      "number": 8957
+    },
+    {
+      "project": "Coroot",
+      "summary": "Alert timing after a missing PostgreSQL report",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1099",
+          "url": "https://github.com/coroot/coroot/pull/1099#pullrequestreview-6488759823"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "coroot/coroot",
+      "number": 1099
+    },
+    {
+      "project": "Datadog · Python client",
+      "summary": "I reproduced a counter that combined timestamped and ordinary samples under one name. The author tested both arrival orders to ensure the values stay separate.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1033",
+          "url": "https://github.com/DataDog/datadogpy/pull/1033#pullrequestreview-6473994230"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/DataDog/datadogpy/pull/1033#issuecomment-7987319638"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "DataDog/datadogpy",
+      "number": 1033
+    },
+    {
+      "project": "Datadog · Serverless Functions",
+      "summary": "Skipped and failed logs in the forwarded log count",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1302",
+          "url": "https://github.com/DataDog/datadog-serverless-functions/pull/1302#pullrequestreview-6481510767"
+        },
+        {
+          "label": "Author reply",
+          "url": "https://github.com/DataDog/datadog-serverless-functions/pull/1302#issuecomment-7997774659"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "DataDog/datadog-serverless-functions",
+      "number": 1302
+    },
+    {
+      "project": "Django Simple History",
+      "summary": "Duplicate history records exactly at the cleanup cutoff",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1664",
+          "url": "https://github.com/django-commons/django-simple-history/pull/1664#pullrequestreview-6465066823"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "django-commons/django-simple-history",
+      "number": 1664
+    },
+    {
+      "project": "Fluent Bit",
+      "summary": "Testing nanosecond ordering when recovering stored chunks",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #12890",
+          "url": "https://github.com/fluent/fluent-bit/pull/12890#pullrequestreview-6440410985"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "fluent/fluent-bit",
+      "number": 12890
+    },
+    {
+      "project": "Grafana · Alerting",
+      "summary": "Resolving and reopening Jira alerts without creating duplicate issues",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #800",
+          "url": "https://github.com/grafana/alerting/pull/800#pullrequestreview-6434647014"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "grafana/alerting",
+      "number": 800
+    },
+    {
+      "project": "Grafana · Alerting",
+      "summary": "I checked what happens when a Jira update succeeds but the transition fails. The author added tests for which responses should trigger another attempt.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #810",
+          "url": "https://github.com/grafana/alerting/pull/810#pullrequestreview-6452813833"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/grafana/alerting/pull/810#issuecomment-7944610958"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "grafana/alerting",
+      "number": 810
+    },
+    {
+      "project": "Keep",
+      "summary": "I tested Zabbix messages that include a suppression duration. The author added three examples and kept the distinction between suppressed and active alerts.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #7041",
+          "url": "https://github.com/keephq/keep/pull/7041#pullrequestreview-6443556286"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/keephq/keep/pull/7041#issuecomment-7918564790"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "keephq/keep",
+      "number": 7041
+    },
+    {
+      "project": "Prometheus",
+      "summary": "Histogram bucket assignment for out-of-order and NaN exemplars",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #20890",
+          "url": "https://github.com/prometheus/prometheus/pull/20890#pullrequestreview-6402802792"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/prometheus",
+      "number": 20890
+    },
+    {
+      "project": "Prometheus",
+      "summary": "Time picker behavior when clocks roll back",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #20233",
+          "url": "https://github.com/prometheus/prometheus/pull/20233#pullrequestreview-6323949481"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/prometheus",
+      "number": 20233
+    },
+    {
+      "project": "Prometheus",
+      "summary": "Stale series after consecutive reloads of duplicate alert rules",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #21021",
+          "url": "https://github.com/prometheus/prometheus/pull/21021#pullrequestreview-6506744707"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/prometheus",
+      "number": 21021
+    },
+    {
+      "project": "Prometheus · Alertmanager",
+      "summary": "Receiver names in webhooks and dashboard links",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #5868",
+          "url": "https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/alertmanager",
+      "number": 5868
+    },
+    {
+      "project": "Prometheus · Alertmanager",
+      "summary": "I compared the outgoing OpsGenie payload for fixed and templated responder types. The author clarified which values the configuration change normalizes.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5866",
+          "url": "https://github.com/prometheus/alertmanager/pull/5866#pullrequestreview-6370600593"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/alertmanager/pull/5866#issuecomment-7770165535"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/alertmanager",
+      "number": 5866
+    },
+    {
+      "project": "Prometheus · Alertmanager",
+      "summary": "Webhook cancellation and dropped events",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #5775",
+          "url": "https://github.com/prometheus/alertmanager/pull/5775#pullrequestreview-6343428098"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/alertmanager",
+      "number": 5775
+    },
+    {
+      "project": "Prometheus · Alertmanager",
+      "summary": "Duplicate mute intervals in incident timelines",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #5813",
+          "url": "https://github.com/prometheus/alertmanager/pull/5813#pullrequestreview-6446662840"
+        },
+        {
+          "label": "Author reply",
+          "url": "https://github.com/prometheus/alertmanager/pull/5813#issuecomment-8061643573"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/alertmanager",
+      "number": 5813
+    },
+    {
+      "project": "Prometheus · Alertmanager",
+      "summary": "I flagged the missing receiver name in an alert inhibition record. The author added the field and specified when it can be empty.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5879",
+          "url": "https://github.com/prometheus/alertmanager/pull/5879#pullrequestreview-6476128517"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/alertmanager/pull/5879#issuecomment-7987251950"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/alertmanager",
+      "number": 5879
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "Histogram timestamps across OpenMetrics label groups",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1307",
+          "url": "https://github.com/prometheus/client_python/pull/1307#pullrequestreview-6429887408"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1307
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "I found that a correct gauge total could hide incorrect labels for worker IDs containing underscores. The author added a test that checks the labels directly.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1300",
+          "url": "https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6422119793"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/client_python/pull/1300#pullrequestreview-6472398193"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1300
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "I reproduced a timestamp ordering error at nanosecond precision. The author made parsing exact for scientific notation, and I retested the change.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1266",
+          "url": "https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322155617"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/client_python/pull/1266#issuecomment-7680316403"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/prometheus/client_python/pull/1266#pullrequestreview-6322212610"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1266
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "I tested when histogram errors include the metric that caused them. The author updated the checks to distinguish errors during collection from errors during output.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1280",
+          "url": "https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1280
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "I tested merging metric files returned by Python’s path library. The author normalized the paths before checking file suffixes.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1265",
+          "url": "https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1265
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "I showed how labels attached to a histogram example could change the parsed count. The author added my example with and without metric labels.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1308",
+          "url": "https://github.com/prometheus/client_python/pull/1308#pullrequestreview-6486982453"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/client_python/pull/1308#issuecomment-8028728531"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1308
+    },
+    {
+      "project": "Prometheus · Common",
+      "summary": "Alert ordering when timestamps tie",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1058",
+          "url": "https://github.com/prometheus/common/pull/1058#pullrequestreview-6418599587"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/common",
+      "number": 1058
+    },
+    {
+      "project": "Prometheus · Common",
+      "summary": "Exemplar label names after OpenMetrics encoding and decoding",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1075",
+          "url": "https://github.com/prometheus/common/pull/1075#pullrequestreview-6418600553"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/common",
+      "number": 1075
+    },
+    {
+      "project": "Prometheus · Node Exporter",
+      "summary": "Collector flags required for systemd alerts",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #3952",
+          "url": "https://github.com/prometheus/node_exporter/pull/3952#pullrequestreview-6353672618"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/node_exporter",
+      "number": 3952
+    },
+    {
+      "project": "Prometheus · OTLP translator",
+      "summary": "I reported a potential naming conflict between gauges and counters during an OpenMetrics migration. The author documented the risk and how to check for it.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #100",
+          "url": "https://github.com/prometheus/otlptranslator/pull/100#pullrequestreview-6365610710"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/otlptranslator/pull/100#issuecomment-7863680265"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/otlptranslator",
+      "number": 100
+    },
+    {
+      "project": "Prometheus · OTLP translator",
+      "summary": "Unit renaming and existing alert queries",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #93",
+          "url": "https://github.com/prometheus/otlptranslator/pull/93#pullrequestreview-6336186932"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/otlptranslator",
+      "number": 93
+    },
+    {
+      "project": "Prometheus Community · JSON Exporter",
+      "summary": "I tested numeric identifiers, empty labels and missing sensor readings. The author added tests that preserve labels and skip absent readings.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #455",
+          "url": "https://github.com/prometheus-community/json_exporter/pull/455#pullrequestreview-6322923068"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus-community/json_exporter/pull/455#issuecomment-7701352966"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/json_exporter",
+      "number": 455
+    },
+    {
+      "project": "Prometheus Community · JSON Exporter",
+      "summary": "I found that the string “null” could be mistaken for a missing JSON value. The author checked the value before rendering and added tests for both collection modes.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #498",
+          "url": "https://github.com/prometheus-community/json_exporter/pull/498#pullrequestreview-6491862247"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus-community/json_exporter/pull/498#issuecomment-8032385957"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/json_exporter",
+      "number": 498
+    },
+    {
+      "project": "Prometheus Community · PostgreSQL Exporter",
+      "summary": "Distinguishing long-running transaction alerts from different servers",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1502",
+          "url": "https://github.com/prometheus-community/postgres_exporter/pull/1502#pullrequestreview-6421357616"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/postgres_exporter",
+      "number": 1502
+    },
+    {
+      "project": "Prometheus Community · PostgreSQL Exporter",
+      "summary": "PostgreSQL 18 autovacuum limits in overdue vacuum alerts",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1519",
+          "url": "https://github.com/prometheus-community/postgres_exporter/pull/1519#pullrequestreview-6500021168"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/postgres_exporter",
+      "number": 1519
+    },
+    {
+      "project": "Prometheus Community · rsyslog Exporter",
+      "summary": "I identified percentile records that could overwrite action counters. The author changed how the exporter classifies those records and added a test.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #29",
+          "url": "https://github.com/prometheus-community/rsyslog_exporter/pull/29#pullrequestreview-6345224358"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus-community/rsyslog_exporter/pull/29#issuecomment-7726910055"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/rsyslog_exporter",
+      "number": 29
+    },
+    {
+      "project": "Prometheus · StatsD Exporter",
+      "summary": "I found that a gauge could expire before its first scheduled update. The author changed the exporter to recreate the gauge when it publishes the set.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #768",
+          "url": "https://github.com/prometheus/statsd_exporter/pull/768#pullrequestreview-6454582517"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/statsd_exporter/pull/768#issuecomment-7976190112"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/statsd_exporter",
+      "number": 768
+    },
+    {
+      "project": "Prometheus Community · smartctl Exporter",
+      "summary": "I tested a failing drive status accompanied by a log read error. The author added a regression case to ensure the drive failure remains visible.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #412",
+          "url": "https://github.com/prometheus-community/smartctl_exporter/pull/412#pullrequestreview-6490222979"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus-community/smartctl_exporter/pull/412#issuecomment-8033624866"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/smartctl_exporter",
+      "number": 412
+    },
+    {
+      "project": "Prometheus Community · Yet Another CloudWatch Exporter",
+      "summary": "Missing CloudWatch samples and alerts that depend on an absent series",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1966",
+          "url": "https://github.com/prometheus-community/yet-another-cloudwatch-exporter/pull/1966#pullrequestreview-6468320363"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/yet-another-cloudwatch-exporter",
+      "number": 1966
+    },
+    {
+      "project": "Prometheus Community · Pyrra",
+      "summary": "Label filters lost when listing different objective types together",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2091",
+          "url": "https://github.com/prometheus-community/pyrra/pull/2091#pullrequestreview-6496471743"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus-community/pyrra",
+      "number": 2091
+    },
+    {
+      "project": "Thanos",
+      "summary": "Distinguishing a metric header without a sample from a zero value",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #9209",
+          "url": "https://github.com/thanos-io/thanos/pull/9209#pullrequestreview-6487104497"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "thanos-io/thanos",
+      "number": 9209
+    },
+    {
+      "project": "DNSControl",
+      "summary": "Missing DNS glue warnings and ignore rules",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #5212",
+          "url": "https://github.com/DNSControl/dnscontrol/pull/5212#pullrequestreview-6347347504"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "DNSControl/dnscontrol",
+      "number": 5212
+    },
+    {
+      "project": "Gatus",
+      "summary": "Testing when a suite timeout stops the remaining checks",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1929",
+          "url": "https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "TwiN/gatus",
+      "number": 1929
+    },
+    {
+      "project": "Gatus",
+      "summary": "I checked how slow responses affect the recorded lifetime of a certificate. The author tied the saved expiration calculation to the time the check finished.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1973",
+          "url": "https://github.com/TwiN/gatus/pull/1973#pullrequestreview-6350364613"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/TwiN/gatus/pull/1973#issuecomment-7762290677"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "TwiN/gatus",
+      "number": 1973
+    },
+    {
+      "project": "Gatus",
+      "summary": "I reproduced a reload that counted results collected during maintenance toward an alert. The author revised the counter logic and tested both global and individual maintenance windows.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1791",
+          "url": "https://github.com/TwiN/gatus/pull/1791#pullrequestreview-6364059585"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/TwiN/gatus/pull/1791#issuecomment-7762336428"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "TwiN/gatus",
+      "number": 1791
+    },
+    {
+      "project": "Gatus",
+      "summary": "A new heartbeat arriving before the startup timer expires",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1718",
+          "url": "https://github.com/TwiN/gatus/pull/1718#pullrequestreview-6470704880"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "TwiN/gatus",
+      "number": 1718
+    },
+    {
+      "project": "Gatus",
+      "summary": "I showed that checking the number of alerts could miss a message naming the wrong step. The author added my sequence and checked the names in both failure and recovery messages.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1914",
+          "url": "https://github.com/TwiN/gatus/pull/1914#pullrequestreview-6465509750"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/TwiN/gatus/pull/1914#issuecomment-7965227865"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "TwiN/gatus",
+      "number": 1914
+    },
+    {
+      "project": "Backrest",
+      "summary": "I found that a large scheduling interval could conceal an invalid end hour. The author restored checks on both ends of the range and added boundary tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1521",
+          "url": "https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/garethgeorge/backrest/pull/1521#issuecomment-7935674872"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "garethgeorge/backrest",
+      "number": 1521
+    },
+    {
+      "project": "Backrest",
+      "summary": "Queued backup retries replaced during a schedule reset",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1503",
+          "url": "https://github.com/garethgeorge/backrest/pull/1503#pullrequestreview-6516705339"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "garethgeorge/backrest",
+      "number": 1503
+    },
+    {
+      "project": "Duplicati",
+      "summary": "I asked for a stronger check after an upload stream rewinds. The new test catches a misleading speed of one byte per second when the speed should be unknown.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #8450",
+          "url": "https://github.com/duplicati/duplicati/pull/8450#pullrequestreview-6451218229"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/duplicati/duplicati/pull/8450#issuecomment-7933741674"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "duplicati/duplicati",
+      "number": 8450
+    },
+    {
+      "project": "Duplicati",
+      "summary": "Misleading read totals after rewinding a stream",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #8486",
+          "url": "https://github.com/duplicati/duplicati/pull/8486#pullrequestreview-6465210964"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "duplicati/duplicati",
+      "number": 8486
+    },
+    {
+      "project": "K8up",
+      "summary": "Distinguishing snapshot listing failures from empty results",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1328",
+          "url": "https://github.com/k8up-io/k8up/pull/1328#pullrequestreview-6491875993"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "k8up-io/k8up",
+      "number": 1328
+    },
+    {
+      "project": "Kopia",
+      "summary": "I tested a backup scheduled during an hour skipped by a daylight saving change. The author addressed how to find the next valid snapshot time.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5872",
+          "url": "https://github.com/kopia/kopia/pull/5872#pullrequestreview-6323118802"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/kopia/kopia/pull/5872#issuecomment-7684930643"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "kopia/kopia",
+      "number": 5872
+    },
+    {
+      "project": "Kopia",
+      "summary": "I proposed an alert for repeated snapshot attempts that never finish. The author added the rule and documented when its observation window resets.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #5930",
+          "url": "https://github.com/kopia/kopia/pull/5930#pullrequestreview-6449283090"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/kopia/kopia/pull/5930#issuecomment-7963697430"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "kopia/kopia",
+      "number": 5930
+    },
+    {
+      "project": "resticprofile",
+      "summary": "I checked how backup freshness alerts behave after a retry fails, including what happens when the previous successful reading disappears.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #732",
+          "url": "https://github.com/creativeprojects/resticprofile/pull/732#pullrequestreview-6490223542"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8064265401"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8067638029"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "creativeprojects/resticprofile",
+      "number": 732
+    },
+    {
+      "project": "restic",
+      "summary": "Repeated time units in retention periods",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #22281",
+          "url": "https://github.com/restic/restic/pull/22281#pullrequestreview-6404419456"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "restic/restic",
+      "number": 22281
+    },
+    {
+      "project": "restic",
+      "summary": "I traced a missing snapshot summary to a change in how the copy operation handled metadata. I retested the revised behavior against the destination snapshot.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #21921",
+          "url": "https://github.com/restic/restic/pull/21921#pullrequestreview-6341953515"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/restic/restic/commit/31d9b29ddea14f7678d483437423f010735f2b64"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/restic/restic/pull/21921#issuecomment-7898190477"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "restic/restic",
+      "number": 21921
+    },
+    {
+      "project": "restic",
+      "summary": "I checked missing snapshots and duplicate listings during repository verification. The author incorporated regression coverage, and I retested the revised checks.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #21982",
+          "url": "https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/restic/restic/pull/21982#issuecomment-7904973756"
+        },
+        {
+          "label": "Retest",
+          "url": "https://github.com/restic/restic/pull/21982#issuecomment-7868729181"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "restic/restic",
+      "number": 21982
+    },
+    {
+      "project": "Azure/azure-cli",
+      "summary": "Pull request #34588",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #34588",
+          "url": "https://github.com/Azure/azure-cli/pull/34588"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "Azure/azure-cli",
+      "number": 34588
+    },
+    {
+      "project": "googleapis/google-cloud-python",
+      "summary": "Pull request #19151",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #19151",
+          "url": "https://github.com/googleapis/google-cloud-python/pull/19151"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "googleapis/google-cloud-python",
+      "number": 19151
+    },
+    {
+      "project": "helm/helm",
+      "summary": "Pull request #33200",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #33200",
+          "url": "https://github.com/helm/helm/pull/33200"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "helm/helm",
+      "number": 33200
+    },
+    {
+      "project": "Kopia",
+      "summary": "Pull request #5957",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #5957",
+          "url": "https://github.com/kopia/kopia/pull/5957"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "kopia/kopia",
+      "number": 5957
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Pull request #720",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #720",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/720"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "SigmaHQ/pySigma",
+      "number": 720
+    },
+    {
+      "project": "SPDX · Go tools",
+      "summary": "Pull request #336",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #336",
+          "url": "https://github.com/spdx/tools-golang/pull/336"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "spdx/tools-golang",
+      "number": 336
+    },
+    {
+      "project": "SPDX · Python tools",
+      "summary": "Pull request #927",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "PR #927",
+          "url": "https://github.com/spdx/tools-python/pull/927"
+        }
+      ],
+      "category": "Additional reviews",
+      "repo": "spdx/tools-python",
+      "number": 927
+    }
+  ]
+}
