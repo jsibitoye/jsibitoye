@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
-  <head>{{ partial "head.html" . }}</head>
+  <head>{{ partial "head.html" . }}
+    {{ with resources.Get "css/explore.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     {{ partial "header.html" . }}
@@ -11,5 +15,10 @@
     {{ end }}
     {{ if in .RelPermalink "continuity-checkpoint-cli" }}{{ with resources.Get "js/recovery-replay.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
     {{ if in .RelPermalink "learnehow-fieldops" }}{{ with resources.Get "js/fieldops-checklist.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
+    {{ if or (eq .RelPermalink "/experience/") (eq .RelPermalink "/contributions/") (eq .RelPermalink "/projects/ledgerscope/") }}
+      {{ with resources.Get "js/explore.js" | fingerprint }}
+        <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+      {{ end }}
+    {{ end }}
   </body>
 </html>
