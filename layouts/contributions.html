@@ -8,7 +8,8 @@
   <nav class="page-jumps" aria-label="On this page">
     <a href="#merged">Merged code</a>
     <a href="#microsoft">Microsoft work</a>
-    <a href="#reviews">Technical reviews</a>
+    <a href="#review-index">Search reviews</a>
+    <a href="#reviews">Selected findings</a>
     <a href="#maintainer">Maintainer credits</a>
     <a href="#applications">Applications I build</a>
     <a href="#policy">Internet governance</a>
@@ -45,8 +46,41 @@
       {{ end }}
     </div>
   </section>
+
+  {{ $records := site.Data.review_index.items }}
+  {{ $documented := where $records "status" "Author update" }}
+  {{ $repos := slice }}{{ range $records }}{{ $repos = $repos | append (lower .repo) }}{{ end }}
+  <section class="contribution-section pf-directory" id="review-index" data-pf-index aria-labelledby="index-title">
+    <p class="eyebrow">Public review index · {{ (time.AsTime site.Data.review_index.as_of).Format "January 2, 2006" }}</p>
+    <h2 id="index-title">What changed after review?</h2>
+    <div class="pf-ribbon">
+      <span><b>{{ len $records }}</b> Pull requests reviewed</span>
+      <span><b>{{ len (uniq $repos) }}</b> Public repositories</span>
+      <span><b>{{ len $documented }}</b> Documented author updates</span>
+    </div>
+    <p>Each entry links to a pull request I reviewed. An author update links to a change or reply addressing my findings. I count these separately from the patches I contributed.</p>
+    <div class="pf-tools" hidden>
+      <label>Search reviews<input type="search" placeholder="Project, topic or PR number" autocomplete="off"></label>
+      <label>Area<select data-area><option value="">All areas</option>
+        {{ range (slice "Detection and forensics" "Monitoring and infrastructure" "Security tools" "Software supply chain" "Standards and compliance" "Additional reviews") }}<option>{{ . }}</option>{{ end }}
+      </select></label>
+      <label>Evidence<select data-outcome><option value="">All reviews</option><option value="Author update">Author updates</option><option value="Reviewed">Review only</option></select></label>
+      <button type="button" data-reset-reviews>Clear filters</button>
+    </div>
+    <p role="status" class="pf-small" aria-live="polite"></p>
+    {{ range $records }}
+    <article class="pf-record" data-status="{{ .status }}" data-category="{{ .category }}" data-repo="{{ .repo }}">
+      <div><p class="eyebrow">{{ .category }}</p><h3>{{ .project }}</h3><p class="pf-small">{{ .repo }} · #{{ .number }}</p></div>
+      <div><p>{{ .summary }}</p><div class="pf-evidence">
+        {{ $repo := .repo }}{{ $no := .number }}{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only"> for {{ $repo }} #{{ $no }} (opens in a new tab)</span></a>{{ end }}
+      </div></div>
+    </article>
+    {{ end }}
+    <button type="button" class="pf-more" data-more hidden>More reviews</button>
+    <p class="pf-small">The count covers distinct public pull requests. The earlier MSTICPy tree-scoring review below survives in commits and is excluded from this total. <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md">View the source index</a></p>
+  </section>
   <section class="contribution-section" id="reviews" aria-labelledby="reviews-title">
-    <div class="section-heading"><div><p class="eyebrow">Technical review</p><h2 id="reviews-title">Findings that changed the code.</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Selected technical reviews</p><h2 id="reviews-title">Findings that changed the code.</h2></div></div>
     <div class="contribution-rows">
       {{ range site.Data.contributions.reviews }}{{ $project := .project }}
       <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status }}</p></div><p>{{ .summary }}</p><div class="evidence-links">{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only">: {{ $project }} (opens in a new tab)</span></a>{{ end }}</div></article>
