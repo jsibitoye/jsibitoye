@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-26",
+  "verified_as_of": "2026-12-28",
   "items": [
     {
       "id": "pysigma",
@@ -108,26 +108,33 @@
       "title": "More precise open-redirect findings",
       "summary": "Reduced false positives for fixed local redirect paths while retaining unsafe-target detection.",
       "detail": "I refined G710’s redirect analysis to recognize proven local path prefixes while keeping ambiguous or unsafe targets reportable. The change adds redirect classification, HTTP Location and SSA graph regression checks.",
-      "status": "Merged",
+      "status": "Released",
       "date": "2026-12-18",
-      "url": "https://github.com/securego/gosec/pull/1875"
+      "url": "https://github.com/securego/gosec/pull/1875",
+      "release": {
+        "version": "v2.31.0",
+        "url": "https://github.com/securego/gosec/releases/tag/v2.31.0"
+      }
     }
   ],
   "additional": [
     {
+      "project": "ALEAPP · Android user paths",
+      "summary": "Corrected Android user identification for raw disk images while keeping files on different partitions distinct.",
+      "url": "https://github.com/abrignoni/ALEAPP/pull/2614",
+      "date": "2026-12-27",
+      "status": "Merged · Authored"
+    },
+    {
       "project": "pySigma · SQLite backend",
       "summary": "Preserved the original failed dependency and error reason in nested detection correlations, with regression checks against duplicate errors.",
       "url": "https://github.com/SigmaHQ/pySigma-backend-sqlite/pull/25",
-      "date": "2026-12-24"
-    },
-    {
-      "project": "TrueNAS JBOD UI",
-      "summary": "I updated the health check and metrics so operators can tell when a backup report is missing or unreadable, separate from a reported backup failure. The maintainer merged my original commits in a follow-up pull request.",
-      "url": "https://github.com/gcs8/truenas-jbod-ui/pull/2122",
-      "date": "2026-12-23",
-      "status": "Merged · Original commits",
-      "validation_url": "https://github.com/gcs8/truenas-jbod-ui/pull/1885",
-      "validation_label": "My original submission"
+      "date": "2026-12-24",
+      "status": "Released",
+      "release": {
+        "version": "v2.4.0",
+        "url": "https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0"
+      }
     },
     {
       "project": "ForensicArtifacts · PowerShell transcripts",
@@ -213,7 +220,12 @@
       "url": "https://github.com/jtesta/ssh-audit/pull/417",
       "date": "2026-12-19",
       "validation_url": "https://github.com/jtesta/ssh-audit/issues/409#issuecomment-7885462572",
-      "validation_label": "Reporter verification"
+      "validation_label": "Reporter verification",
+      "status": "Released",
+      "release": {
+        "version": "v4.0.0",
+        "url": "https://github.com/jtesta/ssh-audit/releases/tag/v4.0.0"
+      }
     },
     {
       "project": "dfDateTime · Go timestamps",
@@ -222,9 +234,11 @@
       "date": "2026-12-19",
       "status": "Merged · Pre-release",
       "release": {
-        "version": "20261219",
-        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219"
-      }
+        "version": "20261225",
+        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261225"
+      },
+      "validation_url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219",
+      "validation_label": "Earlier pre-release"
     },
     {
       "project": "dfDateTime · timestamp cache",
@@ -233,9 +247,11 @@
       "date": "2026-12-19",
       "status": "Merged · Pre-release",
       "release": {
-        "version": "20261219",
-        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219"
-      }
+        "version": "20261225",
+        "url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261225"
+      },
+      "validation_url": "https://github.com/log2timeline/dfdatetime/releases/tag/20261219",
+      "validation_label": "Earlier pre-release"
     },
     {
       "project": "Trail of Bits · it-depends",
@@ -292,7 +308,7 @@
     }
   ],
   "merged_count": 32,
-  "project_count": 23,
+  "project_count": 22,
   "applications": [
     {
       "project": "LedgerScope",
@@ -404,6 +420,82 @@
     }
   ],
   "reviews": [
+    {
+      "project": "ForensicArtifacts · Firefox evidence",
+      "summary": "The author added a regression check for SQLite evidence paths; the Firefox path definitions were merged.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review #704",
+          "url": "https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203"
+        },
+        {
+          "label": "Merged Firefox paths",
+          "url": "https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9"
+        }
+      ]
+    },
+    {
+      "project": "Plaso · Date filters",
+      "summary": "I checked files dated exactly on the filter boundaries. The author revised both labels to make clear that the start and end dates are included.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review #5508",
+          "url": "https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270"
+        },
+        {
+          "label": "Merged wording and tests",
+          "url": "https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b"
+        }
+      ]
+    },
+    {
+      "project": "SigmaHQ · pySigma rule aliases",
+      "summary": "I showed that a rule referenced by both name and ID could overwrite a field. The author added checks for conflicting aliases and duplicate assignments.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review #706",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040"
+        },
+        {
+          "label": "Merged fix",
+          "url": "https://github.com/SigmaHQ/pySigma/commit/bf427ea301c8b4caac10c3312fd14183b7bd5540"
+        }
+      ]
+    },
+    {
+      "project": "SigmaHQ · pySigma integer precision",
+      "summary": "I tested a large whole number written with a trailing decimal. The author preserved integer precision so neighboring values no longer compare as equal.",
+      "status": "Review incorporated · Merged",
+      "links": [
+        {
+          "label": "Review #626",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/626#pullrequestreview-6468243260"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356"
+        },
+        {
+          "label": "Merged fix",
+          "url": "https://github.com/SigmaHQ/pySigma/commit/5b7a3d126e5cb543cd33a865528d0f76ec05a15d"
+        }
+      ]
+    },
     {
       "project": "SigmaHQ · pySigma",
       "summary": "I asked for a test that saves and reloads a rule through YAML. It now checks that “on” stays a string and that related rules keep their order and types.",
@@ -588,6 +680,38 @@
       "title": "Community-priority evaluation",
       "summary": "Consistent standards for supporting evidence.",
       "url": "https://www.icann.org/en/public-comment/proceeding/draft-evaluation-guide-for-community-priority-evaluation-cpe-draft-evaluation-guide-for-community-priority-evaluation-24-03-2026/submissions"
+    }
+  ],
+  "storage": [
+    {
+      "project": "TrueNAS JBOD UI",
+      "summary": "I updated the health check and metrics so operators can tell when a backup report is missing or unreadable, separate from a reported backup failure. The maintainer merged my original commits in a follow-up pull request.",
+      "url": "https://github.com/gcs8/truenas-jbod-ui/pull/2122",
+      "date": "2026-12-23",
+      "status": "Released · Original commits",
+      "validation_url": "https://github.com/gcs8/truenas-jbod-ui/pull/1885",
+      "validation_label": "My original submission",
+      "release": {
+        "version": "v0.24.9",
+        "url": "https://github.com/gcs8/truenas-jbod-ui/releases/tag/v0.24.9"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "project": "CERT/CC · SSVC",
+      "summary": "Proposed preserving version information from Git history so differently versioned builds do not share a package version.",
+      "status": "Reviewer approved · Open PR",
+      "links": [
+        {
+          "label": "Open submission",
+          "url": "https://github.com/CERTCC/SSVC/pull/1292"
+        },
+        {
+          "label": "Approving review",
+          "url": "https://github.com/CERTCC/SSVC/pull/1292#pullrequestreview-6356968389"
+        }
+      ]
     }
   ]
 }

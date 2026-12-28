@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "items": [
     {
       "project": "Microsoft · SARIF Tools",
@@ -549,12 +549,16 @@
     },
     {
       "project": "OCSF · Examples",
-      "summary": "Session start times across a daylight saving transition",
-      "status": "Reviewed",
+      "summary": "The author reproduced my timezone discrepancy and corrected the timestamp documentation.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #125",
           "url": "https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ocsf/examples/pull/125#issuecomment-8132061904"
         }
       ],
       "category": "Standards and compliance",
@@ -965,6 +969,10 @@
         {
           "label": "Author update",
           "url": "https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356"
+        },
+        {
+          "label": "Merged fix",
+          "url": "https://github.com/SigmaHQ/pySigma/commit/5b7a3d126e5cb543cd33a865528d0f76ec05a15d"
         }
       ],
       "category": "Detection and forensics",
@@ -1029,6 +1037,10 @@
         {
           "label": "Author update",
           "url": "https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040"
+        },
+        {
+          "label": "Merged fix",
+          "url": "https://github.com/SigmaHQ/pySigma/commit/bf427ea301c8b4caac10c3312fd14183b7bd5540"
         }
       ],
       "category": "Detection and forensics",
@@ -1037,12 +1049,16 @@
     },
     {
       "project": "SigmaHQ · pySigma",
-      "summary": "Reporting field and condition errors together in one rule",
-      "status": "Reviewed",
+      "summary": "The author added the mixed-rule setup from my review to the regression tests.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #710",
           "url": "https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101"
         }
       ],
       "category": "Detection and forensics",
@@ -1189,12 +1205,16 @@
     },
     {
       "project": "SigmaHQ · OCSF pipeline",
-      "summary": "Contradictory presence and absence checks for DNS transaction IDs",
-      "status": "Reviewed",
+      "summary": "The author reproduced my findings and corrected field matching.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #53",
           "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#issuecomment-8132061629"
         }
       ],
       "category": "Detection and forensics",
@@ -1659,6 +1679,10 @@
         {
           "label": "Author update",
           "url": "https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270"
+        },
+        {
+          "label": "Merged wording and tests",
+          "url": "https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b"
         }
       ],
       "category": "Detection and forensics",
@@ -2653,29 +2677,37 @@
     },
     {
       "project": "Kopia",
-      "summary": "Pull request #5957",
-      "status": "Reviewed",
+      "summary": "The author updated the Windows test skip so the remaining checks still run.",
+      "status": "Author update",
       "links": [
         {
-          "label": "PR #5957",
-          "url": "https://github.com/kopia/kopia/pull/5957"
+          "label": "Review #5957",
+          "url": "https://github.com/kopia/kopia/pull/5957#pullrequestreview-6517605682"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/kopia/kopia/pull/5957#issuecomment-8145072035"
         }
       ],
-      "category": "Additional reviews",
+      "category": "Monitoring and infrastructure",
       "repo": "kopia/kopia",
       "number": 5957
     },
     {
       "project": "SigmaHQ · pySigma",
-      "summary": "Pull request #720",
-      "status": "Reviewed",
+      "summary": "The author added rule-level tests for alternative empty and null values.",
+      "status": "Author update",
       "links": [
         {
-          "label": "PR #720",
-          "url": "https://github.com/SigmaHQ/pySigma/pull/720"
+          "label": "Review #720",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610"
         }
       ],
-      "category": "Additional reviews",
+      "category": "Detection and forensics",
       "repo": "SigmaHQ/pySigma",
       "number": 720
     },
@@ -2695,17 +2727,385 @@
     },
     {
       "project": "SPDX · Python tools",
-      "summary": "Pull request #927",
+      "summary": "The author added a regression case to preserve a literal URL through conversion.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #927",
+          "url": "https://github.com/spdx/tools-python/pull/927#pullrequestreview-6517904622"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/spdx/tools-python/pull/927#issuecomment-8114110179"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "spdx/tools-python",
+      "number": 927
+    },
+    {
+      "project": "pydantic/pydantic-extra-types",
+      "summary": "Strict-mode error codes for boolean timestamps in Python and JSON",
       "status": "Reviewed",
       "links": [
         {
-          "label": "PR #927",
-          "url": "https://github.com/spdx/tools-python/pull/927"
+          "label": "Review #547",
+          "url": "https://github.com/pydantic/pydantic-extra-types/pull/547#pullrequestreview-6523877275"
         }
       ],
-      "category": "Additional reviews",
-      "repo": "spdx/tools-python",
-      "number": 927
+      "category": "Standards and compliance",
+      "repo": "pydantic/pydantic-extra-types",
+      "number": 547
+    },
+    {
+      "project": "SPDX · Go tools",
+      "summary": "Empty package verification codes after two JSON round trips in SPDX 2.1–2.3",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #333",
+          "url": "https://github.com/spdx/tools-golang/pull/333#pullrequestreview-6528998168"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "spdx/tools-golang",
+      "number": 333
+    },
+    {
+      "project": "SPDX · Go tools",
+      "summary": "The author added four round-trip checks for document identifier preservation.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #337",
+          "url": "https://github.com/spdx/tools-golang/pull/337#pullrequestreview-6527194677"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/spdx/tools-golang/pull/337#issuecomment-8143419856"
+        }
+      ],
+      "category": "Standards and compliance",
+      "repo": "spdx/tools-golang",
+      "number": 337
+    },
+    {
+      "project": "SigmaHQ/sigma",
+      "summary": "Distinguishing Kubernetes service account creation from token requests",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #6870",
+          "url": "https://github.com/SigmaHQ/sigma/pull/6870#pullrequestreview-6528991821"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/sigma",
+      "number": 6870
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "The author added six regression cases verifying that valid queries are preserved and remain in order.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #723",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 723
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "The author added my mixed-feed case to the event grouping tests.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #721",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/721#issuecomment-8147737528"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 721
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Preserving case-sensitive matches when mapping and reloading rule values",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #724",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/724#pullrequestreview-6530945101"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 724
+    },
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "Keeping the code filter active when matching hours across midnight",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #732",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 732
+    },
+    {
+      "project": "OpenCTI · Recorded Future",
+      "summary": "ATT&CK detection links to techniques missing from the imported bundle",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #9103",
+          "url": "https://github.com/OpenCTI-Platform/connectors/pull/9103#pullrequestreview-6523891478"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "OpenCTI-Platform/connectors",
+      "number": 9103
+    },
+    {
+      "project": "MISP · STIX",
+      "summary": "Keeping each actor’s links to shared tools exactly once during STIX imports",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #151",
+          "url": "https://github.com/MISP/misp-stix/pull/151#pullrequestreview-6523890473"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "MISP/misp-stix",
+      "number": 151
+    },
+    {
+      "project": "Dissect · Target",
+      "summary": "Preserving nonbreaking spaces in IIS log paths without shifting later fields",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2036",
+          "url": "https://github.com/fox-it/dissect.target/pull/2036#pullrequestreview-6528995036"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.target",
+      "number": 2036
+    },
+    {
+      "project": "Dissect · Target",
+      "summary": "Finding mounted files while preserving virtual files with the same name",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #2037",
+          "url": "https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "fox-it/dissect.target",
+      "number": 2037
+    },
+    {
+      "project": "ForensicArtifacts/artifacts",
+      "summary": "The author added a regression check for SQLite evidence paths; the Firefox path definitions were merged.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #704",
+          "url": "https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203"
+        },
+        {
+          "label": "Merged Firefox paths",
+          "url": "https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "ForensicArtifacts/artifacts",
+      "number": 704
+    },
+    {
+      "project": "apache/otava",
+      "summary": "Handling null metrics at SQL import window boundaries",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #229",
+          "url": "https://github.com/apache/otava/pull/229#pullrequestreview-6523876267"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "apache/otava",
+      "number": 229
+    },
+    {
+      "project": "boto/s3transfer",
+      "summary": "Duplicate bytes after retries on a non-seekable download stream",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #446",
+          "url": "https://github.com/boto/s3transfer/pull/446#pullrequestreview-6528983095"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "boto/s3transfer",
+      "number": 446
+    },
+    {
+      "project": "boto/s3transfer",
+      "summary": "Concurrent range downloads stalling when the request queue fills",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #449",
+          "url": "https://github.com/boto/s3transfer/pull/449#pullrequestreview-6528986432"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "boto/s3transfer",
+      "number": 449
+    },
+    {
+      "project": "boto/s3transfer",
+      "summary": "Which transfer error surfaces at shutdown when requests finish out of order",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #454",
+          "url": "https://github.com/boto/s3transfer/pull/454#pullrequestreview-6530952948"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "boto/s3transfer",
+      "number": 454
+    },
+    {
+      "project": "GoogleCloudPlatform/gce-rescue",
+      "summary": "Distinguishing a disk mount timeout from a confirmed mount in JSON output",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #355",
+          "url": "https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "GoogleCloudPlatform/gce-rescue",
+      "number": 355
+    },
+    {
+      "project": "googleapis/google-cloud-python",
+      "summary": "The author added paired regression tests for the repeated local hour.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #19735",
+          "url": "https://github.com/googleapis/google-cloud-python/pull/19735#pullrequestreview-6523882238"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/googleapis/google-cloud-python/pull/19735#issuecomment-8141956891"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "googleapis/google-cloud-python",
+      "number": 19735
+    },
+    {
+      "project": "grafana/mcp-grafana",
+      "summary": "The author added a regression test for a partial pagination failure.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #1999",
+          "url": "https://github.com/grafana/mcp-grafana/pull/1999#pullrequestreview-6523077046"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/grafana/mcp-grafana/pull/1999#issuecomment-8142694671"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "grafana/mcp-grafana",
+      "number": 1999
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "Keeping histogram sums and counts consistent when bucket bounds change",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1321",
+          "url": "https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1321
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "Millisecond truncation at nanosecond boundaries in text exports",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1322",
+          "url": "https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1322
+    },
+    {
+      "project": "Prometheus · Python client",
+      "summary": "Reviewed parser handling of spaces in OpenMetrics scalar and histogram records.",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #1320",
+          "url": "https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249"
+        }
+      ],
+      "category": "Monitoring and infrastructure",
+      "repo": "prometheus/client_python",
+      "number": 1320
+    },
+    {
+      "project": "OpenCTI · Recorded Future",
+      "summary": "Reviewed preservation of software identifiers through CPE conversion.",
+      "status": "Reviewed",
+      "links": [
+        {
+          "label": "Review #9178",
+          "url": "https://github.com/OpenCTI-Platform/connectors/pull/9178#pullrequestreview-6533203576"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "OpenCTI-Platform/connectors",
+      "number": 9178
     }
   ]
 }

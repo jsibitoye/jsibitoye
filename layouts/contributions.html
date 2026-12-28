@@ -8,6 +8,8 @@
   <nav class="page-jumps" aria-label="On this page">
     <a href="#merged">Merged code</a>
     <a href="#microsoft">Microsoft work</a>
+    <a href="#storage">Storage</a>
+    <a href="#pending">Pending submissions</a>
     <a href="#review-index">Search reviews</a>
     <a href="#reviews">Selected findings</a>
     <a href="#maintainer">Maintainer credits</a>
@@ -40,6 +42,24 @@
       {{ end }}
     </div>
   </section>
+  <section class="contribution-section" id="storage" aria-labelledby="storage-title">
+    <h2 id="storage-title">Merged storage infrastructure</h2>
+    <div class="contribution-rows">
+      {{ range site.Data.contributions.storage }}
+      <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status | default "Merged" }}</p></div><p>{{ .summary }}</p><div class="evidence-links"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Merged patch<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ with .release }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Release {{ .version }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}{{ if .validation_url }}<a href="{{ .validation_url }}" target="_blank" rel="noopener noreferrer">{{ .validation_label }}<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ end }}</div></article>
+      {{ end }}
+    </div>
+  </section>
+  <section class="contribution-section" id="pending" aria-labelledby="pending-title">
+    <div class="section-heading"><div><p class="eyebrow">Submitted for review</p><h2 id="pending-title">Pending submissions.</h2></div></div>
+    <p class="contribution-intro">Open submissions are excluded from the merged totals.</p>
+    <div class="contribution-rows">
+      {{ range site.Data.contributions.pending }}{{ $project := .project }}
+      <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status }}</p></div><p>{{ .summary }}</p><div class="evidence-links">{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only">: {{ $project }} (opens in a new tab)</span></a>{{ end }}</div></article>
+      {{ end }}
+    </div>
+  </section>
+
   <section class="contribution-section" id="microsoft" aria-labelledby="microsoft-title">
     <div class="section-heading"><div><p class="eyebrow">Code & regression tests</p><h2 id="microsoft-title">Microsoft open-source work.</h2></div></div>
     <p class="contribution-intro">Seven code submissions and an incorporated review across six Microsoft projects.</p>

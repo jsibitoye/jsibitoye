@@ -68,6 +68,10 @@ for(const theme of ["dark","light"]){
  }
 }
 assert.match(await page.locator("#impact").innerText(),/275/);
+assert.match(await page.locator("#impact-title").innerText(),/December 28, 2026/);
+assert.deepEqual(await page.locator("#impact dl dd").allTextContents(),["275","3,031","7","12"]);
+assert.deepEqual(await page.locator("#impact figure ol li b").allTextContents(),["66","63","54","27","24"]);
+assert.deepEqual(await page.locator("#impact figure ol li rect").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("width"))),["66","63","54","27","24"]);
 assert.equal(await page.locator('#impact dl dd').count(),4);
 assert.equal(await page.locator('#finance-paper a[href*="ledgerscope"]').count(),1);
 assert.equal(await page.locator('#finance-paper a[href*="payment-risk-research"]').count(),1);
@@ -176,12 +180,12 @@ assert.match(await page.locator("#velociraptor .accepted-status").innerText(),/R
 assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),6);
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
-assert.equal(await page.locator("#reviews .contribution-row:visible").count(),13);
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),17);
 const reviewRecords = JSON.parse(await fs.readFile("data/review_index.json","utf8")).items;
 assert.equal(reviewRecords.length,new Set(reviewRecords.map(r=>r.repo.toLowerCase()+"#"+r.number)).size);
-assert.ok(reviewRecords.length >= 169);
+assert.ok(reviewRecords.length >= 193);
 const updates = reviewRecords.filter(x=>x.links.some(link=>link.label==="Author update"));
-assert.ok(updates.length>=66);
+assert.ok(updates.length>=78);
 assert.deepEqual(reviewRecords.filter(x=>x.status==="Author update"),updates);
 const repositoryCount = new Set(reviewRecords.map(r=>r.repo.toLowerCase())).size;
 assert.deepEqual(await page.locator("#review-index .pf-ribbon b").allTextContents(),[reviewRecords.length,repositoryCount,updates.length].map(String));
@@ -226,25 +230,33 @@ await checkEvidence(page.locator("#velociraptor"),[
 ]);
 const contributionData = JSON.parse(await fs.readFile("data/contributions.json", "utf8"));
 const merged = [...contributionData.items, ...contributionData.additional];
+const allMerged = [...merged, ...contributionData.storage];
+assert.equal(allMerged.length,new Set(allMerged.map(x=>x.url.toLowerCase())).size);
+assert.ok(contributionData.pending.every(x=>x.status.includes("Open PR") && x.links.every(link=>!allMerged.some(y=>link.url.toLowerCase().split("#")[0]===y.url.toLowerCase()))));
+assert.equal(await page.locator("#storage .contribution-row").count(),contributionData.storage.length);
+assert.equal(await page.locator("#pending .contribution-row").count(),contributionData.pending.length);
 const urls = new Set(merged.map(x=>x.url.toLowerCase()));
 const projects = new Set([...urls].map(x=>new URL(x).pathname.split("/").slice(1,3).join("/")));
 assert.equal(merged.length,urls.size,"Duplicate merged contribution");
 assert.equal(contributionData.merged_count,urls.size);
 assert.equal(contributionData.project_count,projects.size);
-assert.ok(urls.size >= 32 && projects.size >= 23);
+assert.ok(urls.size >= 32 && projects.size >= 22);
 assert.equal(await page.locator("#merged .contribution-story, .additional-contributions .contribution-row").count(),urls.size);
 assert.match(await page.locator(".contributions-page .page-heading").innerText(),new RegExp(urls.size+" merged security-tool changes across "+projects.size+" projects"));
 assert.match(await page.locator("#regipy .accepted-status").innerText(),/Released.*Authored patch.*6\.6\.0/);
 await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d","mkorman90/regipy/pull/364","mkorman90/regipy/releases/tag/6.6.0"]);
-await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875"]);
+await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875","securego/gosec/releases/tag/v2.31.0"]);
+await checkEvidence(page.locator("#storage"),["gcs8/truenas-jbod-ui/pull/2122","gcs8/truenas-jbod-ui/pull/1885","gcs8/truenas-jbod-ui/releases/tag/v0.24.9"]);
+await checkEvidence(page.locator("#pending"),["CERTCC/SSVC/pull/1292","CERTCC/SSVC/pull/1292#pullrequestreview-6356968389"]);
 await checkEvidence(page.locator(".additional-contributions"),[
-  "gcs8/truenas-jbod-ui/pull/2122","gcs8/truenas-jbod-ui/pull/1885",
+  "abrignoni/ALEAPP/pull/2614","jtesta/ssh-audit/releases/tag/v4.0.0","SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0","log2timeline/dfdatetime/releases/tag/20261225",
   "SigmaHQ/pySigma-backend-sqlite/pull/25","ForensicArtifacts/artifacts/pull/700","ForensicArtifacts/artifacts/pull/689","ForensicArtifacts/artifacts/pull/695","ForensicArtifacts/artifacts/pull/696","abrignoni/iLEAPP/pull/3213","abrignoni/ALEAPP/pull/2599","abrignoni/DLEAPP/pull/1117","abrignoni/VLEAPP/pull/547","abrignoni/RLEAPP/pull/806","abrignoni/iLEAPP/pull/3265","abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b","abrignoni/ALEAPP/pull/2604","abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3",
   "kalink0/crush-forensics/pull/248","jtesta/ssh-audit/issues/409#issuecomment-7885462572","jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
   "log2timeline/dfdatetime/releases/tag/20261219","trailofbits/it-depends/pull/312",
   "seanthegeek/pySigma-backend-google-secops/pull/152","abrignoni/iLEAPP/pull/3166","abrignoni/iLEAPP/releases/tag/v2026.5.1"
 ]);
 await checkEvidence(page.locator("#reviews"),[
+  "SigmaHQ/pySigma/commit/5b7a3d126e5cb543cd33a865528d0f76ec05a15d","SigmaHQ/pySigma/commit/bf427ea301c8b4caac10c3312fd14183b7bd5540","log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b","ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9",
   "SigmaHQ/pySigma/pull/702","SigmaHQ/pySigma/pull/698","jertel/elastalert2/pull/1796",
   "microsoft/msticpy/pull/982","duplicati/duplicati/pull/8450",
   "microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96","microsoft/msticpy/commit/74e56761807d1b65958a23dec23a3bcd7eaa0fcd","oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415"
