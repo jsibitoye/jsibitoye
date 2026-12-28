@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{ $tool := eq .Section "tools" }}
+{{ $section := .CurrentSection }}
+<div class="container hb-shell">
+  <nav aria-label="Engineering handbook" class="hb-nav">
+    {{ range slice "guides" "case-studies" "tools" }}
+      {{ with site.GetPage (printf "/%s" .) }}<a href="{{ .RelPermalink }}"{{ if eq $section.RelPermalink .RelPermalink }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ .Params.label }}</a>{{ end }}
+    {{ end }}
+  </nav>
+  {{ if .IsSection }}
+    <header class="hb-intro">
+      <div><p class="eyebrow">Cybersecurity &amp; network engineering</p>
+      <h1>{{ .Params.lead }} <span class="serif-accent">{{ .Params.accent }}.</span></h1>
+      <p>{{ .Description }}</p></div>
+      {{ partial "signal.html" . }}
+    </header>
+    <div class="hb-list">
+      {{ range $i, $p := .RegularPages.ByWeight }}
+        <article class="hb-entry">
+          <div class="hb-number"><span>{{ printf "%02d" (add $i 1) }}</span>{{ .Params.topic }}</div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow" }}</a></h2>
+          <p>{{ .Description }}</p>
+        </article>
+      {{ end }}
+    </div>
+  {{ else }}
+    <article class="hb-post{{ if $tool }} hb-tool{{ end }}">
+      <header>
+        <p class="eyebrow">{{ .Params.topic }}</p>
+        <h1>{{ .Title }}</h1>
+        <p class="hb-summary">{{ .Description }}</p>
+        <div class="hb-byline"><a href="/experience/">Joshua Seyi Ibitoye</a><span aria-hidden="true">·</span>{{ if $tool }}In-browser tool{{ else }}{{ .ReadingTime }} min read{{ end }}</div>
+      </header>
+      {{ if $tool }}
+        <div class="hb-local">{{ partial "icon.html" "shield" }} <span>Inputs stay in this tab. Use examples without personal or client information.</span></div>
+        <div id="engineering-tool" data-tool="{{ .File.ContentBaseName }}"><noscript>Enable JavaScript to use the calculator. The worked example below is available without it.</noscript></div>
+        <div class="hb-copy">{{ .Content }}</div>
+      {{ else }}
+        {{ with .Params.flow }}
+          <ol class="hb-flow" aria-label="Steps in this example">
+            {{ range $i, $item := . }}<li><span>{{ printf "%02d" (add $i 1) }}</span>{{ . }}</li>{{ end }}
+          </ol>
+        {{ end }}
+        <div class="hb-reading">
+          <div class="hb-copy">{{ .Content }}</div>
+          <aside class="hb-rail" aria-label="Reading guide">
+            <p class="eyebrow">On this page</p>
+            {{ .TableOfContents }}
+            {{ with site.GetPage (printf "/tools/%s" .Params.tool) }}
+              <a class="hb-try" href="{{ .RelPermalink }}"><span>Try the tool {{ partial "icon.html" "arrow" }}</span>{{ .Title }}</a>
+            {{ end }}
+          </aside>
+        </div>
+      {{ end }}
+      <footer class="hb-end">
+        <a href="{{ $section.RelPermalink }}">All {{ lower $section.Params.label }}</a>
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow" }}</a>{{ else }}<a href="/contributions/">Open-source contributions {{ partial "icon.html" "arrow" }}</a>{{ end }}
+      </footer>
+    </article>
+  {{ end }}
+</div>
+{{ end }}

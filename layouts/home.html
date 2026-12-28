@@ -11,6 +11,21 @@
   <a href="/contributions/#merged"><b>{{ site.Data.contributions.merged_count }}</b><span>Merged security contributions ↗</span></a>
 </nav>
 {{ partial "contributions.html" (dict "limit" 3 "container" true) }}
+<section class="hb-feature" aria-labelledby="hb-feature-title">
+  <div class="container hb-feature-body">
+    <div><p class="eyebrow">Engineering handbook</p>
+      <h2 id="hb-feature-title">Cybersecurity and<br><span class="serif-accent">network engineering.</span></h2>
+      <p>Follow a network migration, trace a Windows event back to its source or calculate the loss on a fiber link.</p>
+      <nav aria-label="Engineering handbook"><a href="/guides/">All guides</a><a href="/case-studies/">Case studies</a><a href="/tools/">Interactive tools</a></nav>
+    </div>
+    <div class="hb-feature-links">
+      <a href="/guides/network-engineer/">{{ partial "icon.html" "network" }}What does a network engineer do? {{ partial "icon.html" "arrow" }}</a>
+      <a href="/guides/cybersecurity/">{{ partial "icon.html" "shield" }}What is cybersecurity? {{ partial "icon.html" "arrow" }}</a>
+      <a href="/case-studies/evtx/">{{ partial "icon.html" "database" }}How an EVTX parser turned true into false {{ partial "icon.html" "arrow" }}</a>
+      <a href="/tools/fiber/">{{ partial "icon.html" "terminal" }}Fiber-optic link budget calculator {{ partial "icon.html" "arrow" }}</a>
+    </div>
+  </div>
+</section>
 <section class="section container" id="projects" aria-labelledby="work-title"><div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Cybersecurity projects.</h2></div><a class="text-link" href="{{ "/projects/" | relURL }}">All projects</a></div><div class="projects-grid portfolio-projects">{{ range slice "/projects/account-abuse-monitor" "/projects/credit-card-fraud-detection" }}{{ with site.GetPage . }}{{ partial "project-card.html" (dict "page" . "heading" "h3") }}{{ end }}{{ end }}</div><div class="explore-line"><span>{{ partial "icon.html" "book" }} Keep exploring</span><a href="{{ "/research/" | relURL }}">Cybersecurity research &amp; publications</a><a href="{{ "/projects/continuity-checkpoint-cli/#continuity-replay" | relURL }}">Try the recovery replay</a><a href="{{ "/projects/evidence-handoff/" | relURL }}">Explore Evidence Handoff</a></div></section>
 <section class="section container community-preview" aria-labelledby="community-preview-title"><div><p class="eyebrow">Background & community</p><h2 id="community-preview-title">Network operations<br><span class="serif-accent">and security.</span></h2><a class="text-link" href="{{ "/contributions/#policy" | relURL }}">Internet governance contributions {{ partial "icon.html" "arrow" }}</a></div><div class="community-highlights"><a href="{{ "/credentials/#recognition" | relURL }}">{{ partial "icon.html" "globe" }}<span><strong>Media &amp; recognition</strong><small>ICANN85 Fellow · Speaking · Press</small></span>{{ partial "icon.html" "arrow" }}</a><a href="{{ "/credentials/#certifications" | relURL }}">{{ partial "icon.html" "shield" }}<span><strong>Cloud & security credentials</strong><small>AWS · Microsoft · CompTIA · EC-Council</small></span>{{ partial "icon.html" "arrow" }}</a><a href="/experience/#networking">{{ partial "icon.html" "globe" }}<span><strong>Networking &amp; fiber optics</strong><small>Segmentation · Network migration · Fusion splicing</small></span>{{ partial "icon.html" "arrow" }}</a><a href="/experience/#career">{{ partial "icon.html" "users" }}<span><strong>Career &amp; education</strong><small>Experience · M.Sc. Cybersecurity · B.Tech.</small></span>{{ partial "icon.html" "arrow" }}</a></div></section>
 <div class="container pf-hub"><a href="/projects/self-healing-network-prototype/">Explore network recovery</a><a href="/resume/#profile">Request my professional profile</a><a href="/projects/ledgerscope/#demo">Try the LedgerScope demo</a></div>

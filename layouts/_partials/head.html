@@ -1,6 +1,6 @@
 {{ $title := printf "%s | Joshua Ibitoye" .Title }}
 {{ $description := .Description | default .Params.summary | default site.Params.description | plainify }}
-{{ $public := or .IsHome (findRE "^/(experience|contributions|projects|research|publications|credentials|notes)/" .RelPermalink) }}
+{{ $public := or .IsHome (findRE "^/(experience|contributions|projects|research|publications|credentials|notes|guides|case-studies|tools)/" .RelPermalink) }}
 {{ if .IsHome }}
   {{ $title = "Joshua Seyi Ibitoye | Network Engineer & Cybersecurity Researcher" }}
   {{ $description = "Explore Joshua Ibitoye’s work in network security, incident response, threat detection and digital forensics, with projects in network recovery and fiber optics." }}
@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end }}
 {{ if in .RelPermalink "continuity-checkpoint-cli" }}{{ with resources.Get "css/recovery-replay.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
-<meta property="og:type" content="{{ if and .IsPage (in (slice "projects" "publications" "notes") .Section) }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (in (slice "projects" "publications" "notes" "guides" "case-studies") .Section) }}article{{ else }}website{{ end }}">
 <meta property="og:site_name" content="Joshua Seyi Ibitoye">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
@@ -52,8 +52,15 @@
 
 {{ if .IsHome }}
   {{ $url := site.Home.Permalink }}
-  {{ $person := dict "@type" "Person" "@id" (printf "%s#person" $url) "name" "Joshua Seyi Ibitoye" "alternateName" (slice "Joshua Ibitoye" "Josh Ibitoye") "url" $url "jobTitle" "Network Engineer and Cybersecurity Researcher" "sameAs" (slice site.Params.github site.Params.linkedin site.Params.orcid) "knowsAbout" (slice "Network engineering" "Cybersecurity" "Incident response" "Detection engineering" "Digital forensics" "Cloud security") }}
-  {{ $site := dict "@type" "WebSite" "@id" (printf "%s#website" $url) "url" $url "name" "Joshua Seyi Ibitoye" "alternateName" (slice "Joshua Ibitoye" "Josh Ibitoye") "publisher" (dict "@id" (printf "%s#person" $url)) }}
+  {{ $person := dict "@type" "Person" "@id" (printf "%s#person" $url) "name" "Joshua Seyi Ibitoye" "alternateName" (slice "Joshua Ibitoye" "J.S. Ibitoye" "Josh Ibitoye") "url" $url "jobTitle" "Network Engineer and Cybersecurity Researcher" "sameAs" (slice site.Params.github site.Params.linkedin site.Params.orcid "https://www.researchgate.net/profile/Joshua-Ibitoye-2" "https://scholar.google.com/citations?hl=en&user=1iou2DEAAAAJ" "https://www.credly.com/users/jsibitoye" "https://semo.academia.edu/jsibitoye") "knowsAbout" (slice "Network engineering" "Cybersecurity" "Incident response" "Detection engineering" "Digital forensics" "Cloud security") }}
+  {{ $site := dict "@type" "WebSite" "@id" (printf "%s#website" $url) "url" $url "name" "Joshua Seyi Ibitoye" "alternateName" (slice "Joshua Ibitoye" "J.S. Ibitoye" "Josh Ibitoye") "publisher" (dict "@id" (printf "%s#person" $url)) }}
   {{ $profile := dict "@type" "ProfilePage" "url" $url "name" $title "mainEntity" $person "isPartOf" (dict "@id" (printf "%s#website" $url)) }}
   <script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@graph" (slice $site $profile)) | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ if and .IsPage (in (slice "guides" "case-studies" "tools") .Section) }}
+  {{ $home := site.Home.Permalink }}
+  {{ $author := dict "@type" "Person" "@id" (printf "%s#person" $home) "name" "Joshua Seyi Ibitoye" "url" $home }}
+  {{ $meta := dict "@context" "https://schema.org" "@type" (cond (eq .Section "tools") "WebPage" "TechArticle") "url" .Permalink "headline" .Title "name" .Title "description" $description "inLanguage" "en" "author" $author "isPartOf" (dict "@id" (printf "%s#website" $home)) }}
+  <script type="application/ld+json">{{ $meta | jsonify | safeJS }}</script>
 {{ end }}

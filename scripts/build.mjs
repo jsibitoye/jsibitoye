@@ -47,14 +47,14 @@ checkPublishedFiles('public');
 const urls = [];
 for (const path of readdirSync('public', { recursive: true })) {
   const rel = path.replaceAll('\\', '/');
-  if (!/^(?:(?:experience|projects|research|publications|contributions|credentials|notes)\/(?:[a-z0-9-]+\/)*)?index\.html$/.test(rel)) continue;
+  if (!/^(?:(?:experience|projects|research|publications|contributions|credentials|notes|guides|case-studies|tools)\/(?:[a-z0-9-]+\/)*)?index\.html$/.test(rel)) continue;
   const html = readFileSync(join('public', path), 'utf8').split(/<\/head>/i)[0];
   if (/<meta[^>]*(?:noindex|http-equiv=["']?refresh)/i.test(html)) continue;
   const canonical = html.match(/<link\b[^>]*\brel=["']?canonical\b[^>]*>/i)?.[0].match(/\bhref=["']?([^"'\s>]+)/i)?.[1];
   const url = new URL(rel.slice(0,-'index.html'.length),siteUrl);
   if (canonical === url.href) urls.push(url.href);
 }
-for (const route of ['', 'experience/', 'projects/', 'research/', 'contributions/']) {
+for (const route of ['', 'experience/', 'projects/', 'research/', 'contributions/', 'guides/', 'tools/', 'case-studies/']) {
   if (!urls.includes(new URL(route,siteUrl).href)) throw new Error('Missing public canonical page: /' + route);
 }
 const elements=urls.sort().map(url=>'  <url><loc>'+url.replaceAll('&','&amp;')+'</loc></url>');

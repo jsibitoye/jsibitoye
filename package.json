@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "check": "node --test scripts/test-*.mjs && python3 scripts/check-site.py"
+    "check": "node --test scripts/test-*.mjs scripts/engineering-tools-test.cjs && python3 scripts/check-site.py"
   },
   "devDependencies": {
     "hugo-extended": "0.150.1"

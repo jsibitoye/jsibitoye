@@ -23,6 +23,9 @@
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Merged code<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>
           {{ with .release }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Release {{ .version }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}
           {{ if .validation_url }}<a href="{{ .validation_url }}" target="_blank" rel="noopener noreferrer">{{ .validation_label }}<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ end }}
+          {{ if in (slice "evtx" "pysigma" "regipy" "velociraptor") .id }}
+            {{ with site.GetPage (printf "/case-studies/%s" .id) }}<a href="{{ .RelPermalink }}">Read case study<span class="sr-only"> on {{ .Title }}</span></a>{{ end }}
+          {{ end }}
           {{ if .related_url }}<a href="{{ .related_url }}" target="_blank" rel="noopener noreferrer">{{ .related_label }}<span class="sr-only">: {{ .project }} (opens in a new tab)</span></a>{{ end }}
         </div>
       </div>

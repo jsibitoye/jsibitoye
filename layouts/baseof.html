@@ -4,6 +4,13 @@
     {{ with resources.Get "css/explore.css" | minify | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
+    {{ with resources.Get "css/handbook.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+    {{ if and .IsPage (eq .Section "tools") }}
+      <link rel="stylesheet" href="/engineering-tools.css?v={{ sha256 (readFile "static/engineering-tools.css") }}">
+      <script src="/engineering-tools.js?v={{ sha256 (readFile "static/engineering-tools.js") }}" defer></script>
+    {{ end }}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -435,6 +435,59 @@ for(const width of [320,390]){
   assert.deepEqual(overflow,[],"Fraud case study overflow at "+width+"px: "+JSON.stringify(overflow));
   console.log("Fraud results, accessible headers and mobile layout pass",width);
 }
+// Check each public handbook URL through the same local-only browser route.
+const examples = {
+  subnet:"192.0.2.64/26", vlan:"816 unallocated addresses", fiber:"7.1 dB remaining",
+  latency:"1% observed loss", risk:"12 / 25", timeline:"3 events",
+  timestamp:"2025-01-01T00:00:00Z", cloud:"0 of 12 verified"
+};
+for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools":8})){
+  const base="/"+section+"/";
+  assert.ok(routes.includes(base),base);
+  await page.setViewportSize({width:320,height:880});
+  await page.goto(origin+base);
+  await checkLayout(320);
+  await checkPolicy(true);
+  const entries=await page.locator(".hb-entry h2 a").evaluateAll(nodes=>nodes.map(a=>a.pathname));
+  assert.ok(new Set(entries).size>=count,section+" catalog incomplete");
+  for(const dest of entries){
+    assert.ok(routes.includes(dest),dest);
+    await page.goto(origin+dest);
+    await checkPolicy(true);
+    await checkLayout(320);
+    assert.equal(await page.locator("h1").count(),1);
+    assert.equal(await page.locator('a[download],a[href^="mailto:"],a[href$=".pdf" i]').count(),0);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),discovery.origin+dest);
+    const info=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(info.author.name,"Joshua Seyi Ibitoye");
+    assert.equal(info.url,discovery.origin+dest);
+    if(section==="tools"){
+      const tool=page.locator("#engineering-tool");
+      const id=await tool.getAttribute("data-tool");
+      assert.equal(dest,base+id+"/");
+      assert.ok(await tool.locator(".et-answer").isVisible(),dest);
+      if(examples[id])assert.equal(await tool.locator(".et-answer").innerText(),examples[id],dest);
+      if(id==="subnet"){
+        await tool.locator("#et-block").fill("2001:db8:4::20/64");
+        await tool.locator(".et-run").click();
+        assert.equal(await tool.locator(".et-answer").innerText(),"2001:db8:4::/64");
+        await tool.locator(".et-reset").click();
+        assert.equal(await tool.locator(".et-answer").innerText(),examples.subnet);
+      }
+      if(id==="cloud"){
+        await tool.locator('input[type=checkbox]').first().check();
+        assert.match(await tool.locator(".et-answer").innerText(),/^1 of /);
+      }
+    }else{
+      assert.ok(await page.locator(".hb-flow li").count()>=3,dest);
+      assert.ok(await page.locator(".hb-copy h2").count()>=2,dest);
+      assert.ok(routes.includes(await page.locator(".hb-try").getAttribute("href")),dest);
+    }
+    await page.setViewportSize({width:1100,height:880});
+    await checkLayout(1100);
+  }
+  console.log("Public sitemap, article structure, controls and layout pass",section,entries.length);
+}
 assert.deepEqual(errors,[]);
 console.log("PASS: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}

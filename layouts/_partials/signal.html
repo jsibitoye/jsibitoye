@@ -1,0 +1,29 @@
+{{/* Decorative switch fabric, trace or spectrum for the three handbook sections. */}}
+<svg class="hb-illustration" viewBox="0 0 360 208" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hb-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#afd2ad" opacity=".34"/></pattern>
+  </defs>
+  <rect width="360" height="208" rx="14" fill="#163c35"/>
+  <rect width="360" height="208" rx="14" fill="url(#hb-dots)"/>
+  <g stroke="#99c8ae" stroke-width="1.6">
+  {{ if eq .Section "guides" }}
+    <path d="M0 104H53Q76 104 88 84L106 55Q115 40 137 40H231M0 104H217M53 104Q76 104 88 124L106 153Q115 168 137 168H231M250 40C276 40 269 104 306 104H360M250 168C276 168 269 104 306 104"/>
+    <path d="M53 104H139C169 104 161 40 189 40H244C276 40 269 104 306 104H360" stroke="#e2efb5" stroke-width="3.5"/>
+    <g fill="#163c35"><circle cx="53" cy="104" r="10"/><circle cx="139" cy="104" r="6"/><circle cx="306" cy="104" r="10"/>
+      <rect x="211" y="26" width="40" height="28" rx="6" fill="#e2efb5"/><rect x="211" y="90" width="40" height="28" rx="6"/><rect x="211" y="154" width="40" height="28" rx="6"/></g>
+    <path d="M222 40h18m-6-6 6 6-6 6" stroke="#163c35" stroke-width="2"/>
+    <path d="M222 104h18M222 168h18"/><circle cx="53" cy="104" r="3" fill="#e2efb5"/><circle cx="306" cy="104" r="3" fill="#e2efb5"/>
+  {{ else if eq .Section "case-studies" }}
+    <path d="M0 104H55l7-15 8 30 8-15H144M218 104H360M29 64h78m144 0h80M29 144h78m144 0h80" stroke-dasharray="6 4"/>
+    <path d="M223 148l44 38" stroke="#e2efb5" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="180" cy="104" r="64" fill="#102e28" stroke-width="3" stroke="#e2efb5"/>
+    <path d="M124 104H148l9-14 7 19 14-45 12 77 11-37H236" stroke-width="3" stroke="#e2efb5" stroke-linejoin="round"/>
+    <circle cx="178" cy="64" r="5" fill="#e2efb5"/>
+  {{ else }}
+    <path d="M0 57H360M0 104H360M0 151H360" stroke-dasharray="3 6"/>
+    <path d="M44 57H316M44 104H316M44 151H316" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 57H212M44 104H105M44 151H265" stroke-width="5" stroke-linecap="round" stroke="#e2efb5"/>
+    <g fill="#e2efb5" stroke="#163c35" stroke-width="4"><circle cx="212" cy="57" r="14"/><circle cx="105" cy="104" r="14"/><circle cx="265" cy="151" r="14"/></g>
+  {{ end }}
+  </g>
+</svg>

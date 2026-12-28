@@ -1,10 +1,12 @@
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Josh Ibitoye — home"><span class="monogram" aria-hidden="true">ji.</span><span>Josh Ibitoye</span></a>
+    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Joshua Seyi Ibitoye — home"><span class="monogram" aria-hidden="true">ji.</span><span>Joshua Seyi Ibitoye</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span data-menu-label>Menu</span> {{ partial "icon.html" "menu" }}</button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="{{ "/contributions/" | relURL }}"{{ if eq .RelPermalink "/contributions/" }} aria-current="page"{{ end }}>Contributions</a>
       <a href="{{ "/projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="page"{{ end }}>Work</a>
+      <a href="/guides/"{{ if in (slice "guides" "case-studies") .Section }} aria-current="page"{{ end }}>Guides</a>
+      <a href="/tools/"{{ if eq .Section "tools" }} aria-current="page"{{ end }}>Tools</a>
       <a href="{{ "/research/" | relURL }}"{{ if or (eq .RelPermalink "/research/") (eq .Section "publications") }} aria-current="page"{{ end }}>Research</a>
       <a href="{{ "/credentials/" | relURL }}"{{ if or (eq .RelPermalink "/credentials/") (eq .RelPermalink "/learning/") }} aria-current="page"{{ end }}>Credentials</a>
       <a href="{{ "/experience/" | relURL }}"{{ if eq .RelPermalink "/experience/" }} aria-current="page"{{ end }}>About</a>
