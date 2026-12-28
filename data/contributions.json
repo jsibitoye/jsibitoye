@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-26",
+  "verified_as_of": "2026-12-27",
   "items": [
     {
       "id": "pysigma",
@@ -114,6 +114,14 @@
     }
   ],
   "additional": [
+    {
+      "project": "ALEAPP · Android raw images",
+      "summary": "Corrected Android user identification at raw-volume roots while keeping evidence from separate partitions distinct. The maintainer reported that the regression tests passed and that 3.9 million existing paths across 50 test extractions retained their keys and user assignments.",
+      "url": "https://github.com/abrignoni/ALEAPP/pull/2614",
+      "date": "2026-12-27",
+      "validation_url": "https://github.com/abrignoni/ALEAPP/pull/2614#issuecomment-8112437216",
+      "validation_label": "Maintainer validation"
+    },
     {
       "project": "pySigma · SQLite backend",
       "summary": "Preserved the original failed dependency and error reason in nested detection correlations, with regression checks against duplicate errors.",
@@ -291,7 +299,7 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 32,
+  "merged_count": 33,
   "project_count": 23,
   "applications": [
     {

@@ -1,6 +1,24 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "items": [
+    {
+      "project": "SigmaHQ · pySigma",
+      "summary": "I tested mixed batches containing an invalid scalar membership rule. The author added all six regression cases, checking that valid queries remain unchanged and ordered while the invalid rule records one error.",
+      "status": "Author update",
+      "links": [
+        {
+          "label": "Review #723",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164"
+        }
+      ],
+      "category": "Detection and forensics",
+      "repo": "SigmaHQ/pySigma",
+      "number": 723
+    },
     {
       "project": "Microsoft · SARIF Tools",
       "summary": "A major finding appeared as informational in a Code Climate export. I reproduced it with a valid SARIF file. The author corrected the rule lookup and added tests.",
@@ -549,12 +567,16 @@
     },
     {
       "project": "OCSF · Examples",
-      "summary": "Session start times across a daylight saving transition",
-      "status": "Reviewed",
+      "summary": "I found that a session crossing a daylight saving change could be one hour early. The author reproduced the example and revised time-zone conversion and fallback guidance.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #125",
           "url": "https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/ocsf/examples/pull/125#issuecomment-8132061904"
         }
       ],
       "category": "Standards and compliance",
@@ -1189,12 +1211,16 @@
     },
     {
       "project": "SigmaHQ · OCSF pipeline",
-      "summary": "Contradictory presence and absence checks for DNS transaction IDs",
-      "status": "Reviewed",
+      "summary": "I found that missing DNS identifiers could match when one of two mapped fields still existed. The author corrected the Boolean logic and added regression tests.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #53",
           "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#issuecomment-8132061629"
         }
       ],
       "category": "Detection and forensics",
