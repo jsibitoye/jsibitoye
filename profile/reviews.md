@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **179 pull requests across 96 public repositories**. For 73 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **184 pull requests across 96 public repositories**. For 77 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -137,6 +137,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#334 · Nested license alternatives in RDF across different read orders](https://github.com/spdx/tools-golang/pull/334#pullrequestreview-6488775867) · [Author update](https://github.com/spdx/tools-golang/pull/334#issuecomment-8014609333)
 - [#336 · Keeping repeated annotations attached to the right packages and files](https://github.com/spdx/tools-golang/pull/336#pullrequestreview-6517614556)
+- [#337 · Preserving external document IDs with plus signs across JSON and tag-value conversions](https://github.com/spdx/tools-golang/pull/337#pullrequestreview-6527194677) · [Author update](https://github.com/spdx/tools-golang/pull/337#issuecomment-8143419856) · [Round-trip tests](https://github.com/spdx/tools-golang/commit/4eaa2cb07f67fb2e11e77739026027c529083582)
 
 **YANG models**
 
@@ -195,6 +196,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
 - [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d)
+- [#721 · Grouping events by tenant and service across nested lists and flat fields](https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968)
+- [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 
 **SigmaHQ · Elasticsearch**
 
@@ -295,7 +298,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Dissect · FAT**
 
-- [#52 · Short filename fallback when a long filename fails its checksum](https://github.com/fox-it/dissect.fat/pull/52#pullrequestreview-6433600696)
+- [#52 · Short filename fallback when a long filename fails its checksum](https://github.com/fox-it/dissect.fat/pull/52#pullrequestreview-6433600696) · [Author reply](https://github.com/fox-it/dissect.fat/pull/52#issuecomment-7991177571)
 
 **Dissect · NTFS**
 
@@ -310,13 +313,13 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Forensic Artifacts**
 
-- [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705)
+- [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705) · [Merged Firefox paths](https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9)
 
 **Plaso**
 
 - [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576) · [Author update](https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275)
 - [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790) · [Author reply](https://github.com/log2timeline/plaso/pull/5516#issuecomment-8048053331)
-- [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270)
+- [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270) · [Merged wording and tests](https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b)
 - [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
 
 ## Monitoring and infrastructure
@@ -345,7 +348,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Datadog · Serverless Functions**
 
-- [#1302 · Skipped and failed logs in the forwarded log count](https://github.com/DataDog/datadog-serverless-functions/pull/1302#pullrequestreview-6481510767) · [Author reply](https://github.com/DataDog/datadog-serverless-functions/pull/1302#issuecomment-7997774659)
+- [#1302 · Skipped and failed logs in the forwarded log count](https://github.com/DataDog/datadog-serverless-functions/pull/1302#pullrequestreview-6481510767) · [Author reply](https://github.com/DataDog/datadog-serverless-functions/pull/1302#issuecomment-7997774659) · [My follow-up PR](https://github.com/DataDog/datadog-serverless-functions/pull/1303)
 
 **Django Simple History**
 
@@ -357,12 +360,12 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Google Cloud · GCE Rescue**
 
-- [#355 · Distinguishing a disk mount timeout from a confirmed mount in JSON output](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160) · [Author reply](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8131059937)
+- [#355 · Distinguishing a disk mount timeout from a confirmed mount in JSON output](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160) · [Author reply](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8131059937) · [Maintainer request](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8143975500) · [Proposed change in #357](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8143976080)
 
 **Google Cloud · Python**
 
 - [#19151 · Reusing a multi-stream downloader after a batch timeout](https://github.com/googleapis/google-cloud-python/pull/19151#pullrequestreview-6517911250)
-- [#19735 · Preserving distinct UTC timestamps when the local hour repeats](https://github.com/googleapis/google-cloud-python/pull/19735#pullrequestreview-6523882238)
+- [#19735 · Preserving distinct UTC timestamps when the local hour repeats](https://github.com/googleapis/google-cloud-python/pull/19735#pullrequestreview-6523882238) · [Author update](https://github.com/googleapis/google-cloud-python/pull/19735#issuecomment-8141956891) · [Regression test](https://github.com/googleapis/google-cloud-python/commit/2e041dc77aa2f1d050d9723ebc730e66935f646b)
 
 **Grafana · Alerting**
 
@@ -371,7 +374,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Grafana · MCP server**
 
-- [#1999 · Distinguishing a failed page request from the end of an OnCall alert list](https://github.com/grafana/mcp-grafana/pull/1999#pullrequestreview-6523077046)
+- [#1999 · Distinguishing a failed page request from the end of an OnCall alert list](https://github.com/grafana/mcp-grafana/pull/1999#pullrequestreview-6523077046) · [Author update](https://github.com/grafana/mcp-grafana/pull/1999#issuecomment-8142694671) · [Regression test](https://github.com/grafana/mcp-grafana/commit/9b9263f9a0a49561fbe2df294a07da1661853bfd)
 
 **Helm**
 
@@ -403,6 +406,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
 - [#1308 · Exemplar labels changing the parsed histogram count](https://github.com/prometheus/client_python/pull/1308#pullrequestreview-6486982453) · [Author update](https://github.com/prometheus/client_python/pull/1308#issuecomment-8028728531)
+- [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349)
+- [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
 
 **Prometheus · Common**
 
@@ -482,7 +487,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#5872 · Snapshots scheduled in a skipped hour](https://github.com/kopia/kopia/pull/5872#pullrequestreview-6323118802) · [Author update](https://github.com/kopia/kopia/pull/5872#issuecomment-7684930643)
 - [#5930 · Alerting when repeated snapshot attempts never finish](https://github.com/kopia/kopia/pull/5930#pullrequestreview-6449283090) · [Author update](https://github.com/kopia/kopia/pull/5930#issuecomment-7963697430)
-- [#5957 · Windows timestamps and incremental restores by object ID](https://github.com/kopia/kopia/pull/5957#pullrequestreview-6517605682)
+- [#5957 · Windows timestamps and incremental restores by object ID](https://github.com/kopia/kopia/pull/5957#pullrequestreview-6517605682) · [Author update](https://github.com/kopia/kopia/pull/5957#issuecomment-8145072035) · [Windows test coverage](https://github.com/kopia/kopia/commit/7113fab882b4eb4dbfbc5722120bc81a468508b8)
 
 **resticprofile**
 
