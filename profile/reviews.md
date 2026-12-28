@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **191 pull requests across 98 public repositories**. For 78 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **195 pull requests across 99 public repositories**. For 80 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -250,6 +250,14 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457) · [Author update](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724)
 
+**MITRE ATT&CK · Python**
+
+- [#253 · Partial CSV exports and blank rows when redirecting output on Windows](https://github.com/mitre-attack/mitreattack-python/pull/253#pullrequestreview-6535302007)
+
+**OpenCTI · CPE**
+
+- [#9178 · Changes to software IDs when reimporting CPE names with escaped colons](https://github.com/OpenCTI-Platform/connectors/pull/9178#pullrequestreview-6533203576)
+
 **OpenCTI · MITRE ATT&CK**
 
 - [#9103 · ATT&CK detection links to techniques missing from the imported bundle](https://github.com/OpenCTI-Platform/connectors/pull/9103#pullrequestreview-6523891478)
@@ -320,6 +328,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Forensic Artifacts**
 
+- [#703 · Missing recursive wildcard warnings for Linux paths in cross-platform definitions](https://github.com/ForensicArtifacts/artifacts/pull/703#pullrequestreview-6535295779)
 - [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705) · [Merged Firefox paths](https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9)
 
 **Plaso**
@@ -419,7 +428,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
 - [#1308 · Exemplar labels changing the parsed histogram count](https://github.com/prometheus/client_python/pull/1308#pullrequestreview-6486982453) · [Author update](https://github.com/prometheus/client_python/pull/1308#issuecomment-8028728531)
-- [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349)
+- [#1320 · Missing separators after labels in OpenMetrics native histograms](https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249)
+- [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349) · [Author update](https://github.com/prometheus/client_python/pull/1321#issuecomment-8158515231) · [Regression test](https://github.com/prometheus/client_python/commit/074a614638a58b43ec878601cceded99fbd2b5d8)
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
 
 **Prometheus · Common**
@@ -485,7 +495,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Backrest**
 
 - [#1521 · Invalid end hours in backup schedules with large cron steps](https://github.com/garethgeorge/backrest/pull/1521#pullrequestreview-6440354278) · [Author update](https://github.com/garethgeorge/backrest/pull/1521#issuecomment-7935674872)
-- [#1503 · Queued backup retries replaced during a schedule reset](https://github.com/garethgeorge/backrest/pull/1503#pullrequestreview-6516705339)
+- [#1503 · Queued backup retries replaced during a schedule reset](https://github.com/garethgeorge/backrest/pull/1503#pullrequestreview-6516705339) · [Author update](https://github.com/garethgeorge/backrest/pull/1503#issuecomment-8158154453) · [Fix and regression test](https://github.com/garethgeorge/backrest/commit/f00194f53c9278a6b0d6507e83e9eb2b1ce984c8)
 
 **Duplicati**
 

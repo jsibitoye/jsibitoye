@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[61 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 35 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[63 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 37 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**32 changes merged across 22 projects**. I authored 28 of these changes and co-authored 4.
+**34 changes merged across 23 projects**. I authored 30 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -28,6 +28,8 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Forensics and threat intelligence
 
+- **[Microsoft MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserved fractional measurements and missing samples in time series results and plots without changing anomaly scores.
+- **[pySigma #711](https://github.com/SigmaHQ/pySigma/pull/711)** · When collecting errors, pySigma now continues converting valid rules after a detection fails to load. It flags correlations that depend on the failed rule.
 - **[ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)** · Fixed how ALEAPP identifies Android users from paths on raw disk images. Files with the same path on different partitions stay distinct.
 - **LEAPP evidence lookup** · When two files end up with the same name during extraction, the lookup now checks the original evidence path on retry. The [maintainer verified all three reported cases](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) and noted one remaining wildcard edge case. The five merged PRs were [iLEAPP #3213](https://github.com/abrignoni/iLEAPP/pull/3213), [ALEAPP #2599](https://github.com/abrignoni/ALEAPP/pull/2599), [RLEAPP #806](https://github.com/abrignoni/RLEAPP/pull/806), [VLEAPP #547](https://github.com/abrignoni/VLEAPP/pull/547) and [DLEAPP #1117](https://github.com/abrignoni/DLEAPP/pull/1117).
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
@@ -68,13 +70,14 @@ The Common Security Advisory Framework team credited my contributions in 2 fixes
 
 ## Microsoft
 
-I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch received [an approving review](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
+**[MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Microsoft [merged my fix](https://github.com/microsoft/msticpy/commit/cc1cdde3f0037e2e29e28db86d7ed7ad00a0e127) on December 28, 2026. The network traffic example now plots all 840 distinct measurements. Converting them to integers had reduced them to two values.
+
+I have **6 open PRs across 4 Microsoft projects**. My Component Detection patch received [an approving review](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
 - **[Component Detection #1915](https://github.com/microsoft/component-detection/pull/1915)** · Trace packages in nested vcpkg installations to the correct source manifest.
 - **[DevSkim #802](https://github.com/microsoft/DevSkim/pull/802)** · Distinguish .NET 11 from the obsolete .NET Framework 1.1.
 - **[MSAL for Python #999](https://github.com/AzureAD/microsoft-authentication-library-for-python/pull/999)** · Clear a single managed identity’s cached tokens while preserving the other identities’ entries.
 - **Application Inspector** · Correct [multiline XML match locations](https://github.com/microsoft/ApplicationInspector/pull/668), [icons in tags-only reports](https://github.com/microsoft/ApplicationInspector/pull/669) and [per-tag limits across files](https://github.com/microsoft/ApplicationInspector/pull/670).
-- **[MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserve all 840 distinct measurements in a network traffic example where rounding left only two values.
 
 <!-- recent-microsoft -->
 <!-- /recent-microsoft -->
@@ -85,7 +88,7 @@ I have **7 open PRs across 5 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[191 pull requests across 98 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 78 of those PRs.
+I reviewed **[195 pull requests across 99 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 80 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
