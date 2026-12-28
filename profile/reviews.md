@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **189 pull requests across 98 public repositories**. For 77 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **191 pull requests across 98 public repositories**. For 78 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -109,7 +109,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#1872 · When an attestation closes an event chain](https://github.com/ocsf/ocsf-schema/pull/1872#pullrequestreview-6370603450) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1872#issuecomment-7779974526)
 - [#1869 · Authorization decisions and their numeric IDs](https://github.com/ocsf/ocsf-schema/pull/1869#pullrequestreview-6370602320) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1869#issuecomment-7779975780)
-- [#1876 · AI agent fields and actor requirements in class 6005](https://github.com/ocsf/ocsf-schema/pull/1876#pullrequestreview-6452788576)
+- [#1876 · AI agent fields and actor requirements in class 6005](https://github.com/ocsf/ocsf-schema/pull/1876#pullrequestreview-6452788576) · [Author reply](https://github.com/ocsf/ocsf-schema/pull/1876#issuecomment-8153442128)
 
 **OCSF · Examples**
 
@@ -135,6 +135,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **SPDX · Go tools**
 
+- [#333 · Empty package verification codes after two JSON round trips in SPDX 2.1–2.3](https://github.com/spdx/tools-golang/pull/333#pullrequestreview-6528998168)
 - [#334 · Nested license alternatives in RDF across different read orders](https://github.com/spdx/tools-golang/pull/334#pullrequestreview-6488775867) · [Author update](https://github.com/spdx/tools-golang/pull/334#issuecomment-8014609333)
 - [#336 · Keeping repeated annotations attached to the right packages and files](https://github.com/spdx/tools-golang/pull/336#pullrequestreview-6517614556)
 - [#337 · Preserving external document IDs with plus signs across JSON and tag-value conversions](https://github.com/spdx/tools-golang/pull/337#pullrequestreview-6527194677) · [Author update](https://github.com/spdx/tools-golang/pull/337#issuecomment-8143419856) · [Round-trip tests](https://github.com/spdx/tools-golang/commit/4eaa2cb07f67fb2e11e77739026027c529083582)
@@ -183,6 +184,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 ## Detection and forensics
 
+**SigmaHQ · Detection rules**
+
+- [#6870 · Distinguishing Kubernetes service account creation from token requests](https://github.com/SigmaHQ/sigma/pull/6870#pullrequestreview-6528991821) · [Author reply](https://github.com/SigmaHQ/sigma/pull/6870#issuecomment-8147442727)
+
 **SigmaHQ · pySigma**
 
 - [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325) · [Author update](https://github.com/SigmaHQ/pySigma/pull/698#issuecomment-7864956979)
@@ -196,7 +201,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
 - [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d)
-- [#721 · Grouping events by tenant and service across nested lists and flat fields](https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968)
+- [#721 · Grouping events by tenant and service across nested lists and flat fields](https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968) · [Author update](https://github.com/SigmaHQ/pySigma/pull/721#issuecomment-8147737528) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/28b7a94fdad43a28773da987197485341107c4bf)
+- [#724 · Preserving case-sensitive matches when mapping and reloading rule values](https://github.com/SigmaHQ/pySigma/pull/724#pullrequestreview-6530945101)
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 
 **SigmaHQ · Elasticsearch**
@@ -309,6 +315,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1999 · Missing registry values and Windows 7 USB timestamps](https://github.com/fox-it/dissect.target/pull/1999#pullrequestreview-6404419011) · [Author update](https://github.com/fox-it/dissect.target/pull/1999#issuecomment-7873406720)
 - [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
 - [#1973 · Recovering rotated authentication logs after a parsing error](https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687)
+- [#2036 · Preserving nonbreaking spaces in IIS log paths without shifting later fields](https://github.com/fox-it/dissect.target/pull/2036#pullrequestreview-6528995036)
 - [#2037 · Finding mounted files while preserving virtual files with the same name](https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483)
 
 **Forensic Artifacts**
@@ -337,6 +344,12 @@ Each project entry links to my review. **Author update** links to a change the a
 **Azure CLI**
 
 - [#34588 · Checking namespace and metadata flags independently in Azure Monitor requests](https://github.com/Azure/azure-cli/pull/34588#pullrequestreview-6517908887)
+
+**Boto · S3 Transfer**
+
+- [#446 · Duplicate bytes after retries on a non-seekable download stream](https://github.com/boto/s3transfer/pull/446#pullrequestreview-6528983095)
+- [#449 · Concurrent range downloads stalling when the request queue fills](https://github.com/boto/s3transfer/pull/449#pullrequestreview-6528986432)
+- [#454 · Which transfer error surfaces at shutdown when requests finish out of order](https://github.com/boto/s3transfer/pull/454#pullrequestreview-6530952948)
 
 **Coroot**
 
@@ -431,7 +444,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Prometheus Community · PostgreSQL Exporter**
 
 - [#1502 · Distinguishing long-running transaction alerts from different servers](https://github.com/prometheus-community/postgres_exporter/pull/1502#pullrequestreview-6421357616)
-- [#1519 · PostgreSQL 18 autovacuum limits in overdue vacuum alerts](https://github.com/prometheus-community/postgres_exporter/pull/1519#pullrequestreview-6500021168)
+- [#1519 · PostgreSQL 18 autovacuum limits in overdue vacuum alerts](https://github.com/prometheus-community/postgres_exporter/pull/1519#pullrequestreview-6500021168) · [Author reply](https://github.com/prometheus-community/postgres_exporter/pull/1519#issuecomment-8048306005)
 
 **Prometheus Community · rsyslog Exporter**
 
@@ -463,7 +476,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Gatus**
 
-- [#1929 · Testing when a suite timeout stops the remaining checks](https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431)
+- [#1929 · Testing when a suite timeout stops the remaining checks](https://github.com/TwiN/gatus/pull/1929#pullrequestreview-6420446431) · [Author reply](https://github.com/TwiN/gatus/pull/1929#issuecomment-8149599495)
 - [#1973 · Certificate expiry calculations on slow responses](https://github.com/TwiN/gatus/pull/1973#pullrequestreview-6350364613) · [Author update](https://github.com/TwiN/gatus/pull/1973#issuecomment-7762290677)
 - [#1791 · Alert counters after maintenance and reload](https://github.com/TwiN/gatus/pull/1791#pullrequestreview-6364059585) · [Author update](https://github.com/TwiN/gatus/pull/1791#issuecomment-7762336428)
 - [#1718 · A new heartbeat arriving before the startup timer expires](https://github.com/TwiN/gatus/pull/1718#pullrequestreview-6470704880)
@@ -500,15 +513,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [boto/s3transfer #446](https://github.com/boto/s3transfer/pull/446)
-- [boto/s3transfer #449](https://github.com/boto/s3transfer/pull/449)
-- [fox-it/dissect.target #2036](https://github.com/fox-it/dissect.target/pull/2036)
-- [SigmaHQ/sigma #6870](https://github.com/SigmaHQ/sigma/pull/6870)
-- [spdx/tools-golang #333](https://github.com/spdx/tools-golang/pull/333)
-
 <!-- /recent-reviews -->
 
 ---
