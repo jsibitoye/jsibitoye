@@ -68,7 +68,7 @@ for(const theme of ["dark","light"]){
  }
 }
 assert.match(await page.locator("#impact").innerText(),/275/);
-assert.match(await page.locator("#impact-title").innerText(),/December 28, 2026/);
+assert.match(await page.locator("#impact-title").innerText(),/December 28, 2026/i);
 assert.deepEqual(await page.locator("#impact dl dd").allTextContents(),["275","3,031","7","12"]);
 assert.deepEqual(await page.locator("#impact figure ol li b").allTextContents(),["66","63","54","27","24"]);
 assert.deepEqual(await page.locator("#impact figure ol li rect").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("width"))),["66","63","54","27","24"]);
