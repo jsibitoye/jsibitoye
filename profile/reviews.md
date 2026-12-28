@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **179 pull requests across 96 public repositories**. For 71 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **179 pull requests across 96 public repositories**. For 73 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -101,6 +101,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#1364 · Minute carry when converting a half-hour time zone offset to UTC](https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1364#pullrequestreview-6470676281)
 
+**Pydantic · Extra Types**
+
+- [#547 · Strict-mode error codes for boolean timestamps in Python and JSON](https://github.com/pydantic/pydantic-extra-types/pull/547#pullrequestreview-6523877275)
+
 **OCSF · Schema**
 
 - [#1872 · When an attestation closes an event chain](https://github.com/ocsf/ocsf-schema/pull/1872#pullrequestreview-6370603450) · [Author update](https://github.com/ocsf/ocsf-schema/pull/1872#issuecomment-7779974526)
@@ -110,7 +114,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **OCSF · Examples**
 
 - [#117 · Distinguishing a DNS query flag from a truncated response](https://github.com/ocsf/examples/pull/117#pullrequestreview-6479679677) · [Author update](https://github.com/ocsf/examples/pull/117#issuecomment-7997337908)
-- [#125 · Session start times across a daylight saving transition](https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145)
+- [#125 · Session start times across a daylight saving transition](https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145) · [Author update](https://github.com/ocsf/examples/pull/125#issuecomment-8132061904) · [Revised guidance](https://github.com/ocsf/examples/commit/f2aab5321d740761754974469c333aee1a3e8d6c)
 
 **CVE Program · CVE schema**
 
@@ -183,11 +187,11 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#698 · Case sensitivity across expanding modifiers](https://github.com/SigmaHQ/pySigma/pull/698#pullrequestreview-6373852325) · [Author update](https://github.com/SigmaHQ/pySigma/pull/698#issuecomment-7864956979)
 - [#690 · Log source fields lost during a partial update](https://github.com/SigmaHQ/pySigma/pull/690#pullrequestreview-6339209722) · [Author update](https://github.com/SigmaHQ/pySigma/pull/690#issuecomment-7731302511)
 - [#634 · Correlation rules with mixed IDs and names](https://github.com/SigmaHQ/pySigma/pull/634#pullrequestreview-6343542142) · [Author update](https://github.com/SigmaHQ/pySigma/pull/695)
-- [#626 · Preserving large integer counters written with a decimal suffix](https://github.com/SigmaHQ/pySigma/pull/626#pullrequestreview-6468243260) · [Author update](https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356)
+- [#626 · Preserving large integer counters written with a decimal suffix](https://github.com/SigmaHQ/pySigma/pull/626#pullrequestreview-6468243260) · [Author update](https://github.com/SigmaHQ/pySigma/pull/626#issuecomment-7983329356) · [Merged fix](https://github.com/SigmaHQ/pySigma/commit/5b7a3d126e5cb543cd33a865528d0f76ec05a15d)
 - [#702 · Preserving taxonomy strings and relationship order in YAML](https://github.com/SigmaHQ/pySigma/pull/702#pullrequestreview-6486989981) · [Author update](https://github.com/SigmaHQ/pySigma/pull/702#issuecomment-8013650415)
 - [#704 · Grouping logons by user and workstation aliases](https://github.com/SigmaHQ/pySigma/pull/704#pullrequestreview-6443781238)
 - [#705 · Nested conditions when exporting multi-field exclusions](https://github.com/SigmaHQ/pySigma/pull/705#pullrequestreview-6481541331)
-- [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040)
+- [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040) · [Merged fix](https://github.com/SigmaHQ/pySigma/commit/bf427ea301c8b4caac10c3312fd14183b7bd5540)
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
 - [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d)
@@ -212,7 +216,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **SigmaHQ · OCSF pipeline**
 
-- [#53 · Contradictory presence and absence checks for DNS transaction IDs](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972)
+- [#53 · Contradictory presence and absence checks for DNS transaction IDs](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#pullrequestreview-6500063972) · [Author update](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/53#issuecomment-8132061629) · [Code and tests](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/commit/579b4ad2de8303c80294e446b062add6f06883d2)
 - [#54 · Distinguishing successful and failed Windows logons without a category](https://github.com/SigmaHQ/pySigma-pipeline-ocsf/pull/54#pullrequestreview-6465065645)
 
 **OpenSearch · Python client**
@@ -236,6 +240,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **Elastic · Integrations**
 
 - [#23035 · Unread indicators after a TAXII feed restart](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457) · [Author update](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724)
+
+**OpenCTI · MITRE ATT&CK**
+
+- [#9103 · ATT&CK detection links to techniques missing from the imported bundle](https://github.com/OpenCTI-Platform/connectors/pull/9103#pullrequestreview-6523891478)
 
 **OpenCTI · Recorded Future**
 
@@ -263,6 +271,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **MISP · STIX**
 
 - [#154 · Keeping the latest STIX relationship revision in galaxy notes](https://github.com/MISP/misp-stix/pull/154#pullrequestreview-6500020652)
+- [#151 · Keeping each actor’s links to shared tools exactly once during STIX imports](https://github.com/MISP/misp-stix/pull/151#pullrequestreview-6523890473)
 
 **MISP · PyMISP**
 
@@ -306,11 +315,15 @@ Each project entry links to my review. **Author update** links to a change the a
 **Plaso**
 
 - [#5555 · Duplicate paths and dates in trash metadata](https://github.com/log2timeline/plaso/pull/5555#pullrequestreview-6336185576) · [Author update](https://github.com/log2timeline/plaso/pull/5555#issuecomment-8048050275)
-- [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790)
+- [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790) · [Author reply](https://github.com/log2timeline/plaso/pull/5516#issuecomment-8048053331)
 - [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270)
 - [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
 
 ## Monitoring and infrastructure
+
+**Apache · Otava**
+
+- [#229 · Handling null metrics at SQL import window boundaries](https://github.com/apache/otava/pull/229#pullrequestreview-6523876267) · [Author reply](https://github.com/apache/otava/pull/229#issuecomment-8131068187)
 
 **AWS Lambda Powertools · Python**
 
@@ -342,9 +355,14 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#12890 · Testing nanosecond ordering when recovering stored chunks](https://github.com/fluent/fluent-bit/pull/12890#pullrequestreview-6440410985)
 
+**Google Cloud · GCE Rescue**
+
+- [#355 · Distinguishing a disk mount timeout from a confirmed mount in JSON output](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160) · [Author reply](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8131059937)
+
 **Google Cloud · Python**
 
 - [#19151 · Reusing a multi-stream downloader after a batch timeout](https://github.com/googleapis/google-cloud-python/pull/19151#pullrequestreview-6517911250)
+- [#19735 · Preserving distinct UTC timestamps when the local hour repeats](https://github.com/googleapis/google-cloud-python/pull/19735#pullrequestreview-6523882238)
 
 **Grafana · Alerting**
 
@@ -477,16 +495,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [apache/otava #229](https://github.com/apache/otava/pull/229)
-- [googleapis/google-cloud-python #19735](https://github.com/googleapis/google-cloud-python/pull/19735)
-- [GoogleCloudPlatform/gce-rescue #355](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355)
-- [MISP/misp-stix #151](https://github.com/MISP/misp-stix/pull/151)
-- [OpenCTI-Platform/connectors #9103](https://github.com/OpenCTI-Platform/connectors/pull/9103)
-- [pydantic/pydantic-extra-types #547](https://github.com/pydantic/pydantic-extra-types/pull/547)
-
 <!-- /recent-reviews -->
 
 ---
