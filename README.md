@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="63 public pull requests merged, 37 in external repositories and 26 in my own" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="64 public pull requests merged, 38 in external repositories and 26 in my own" /></picture></a>
   <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="197 pull requests reviewed across 99 repositories" /></picture></a>
   <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="275+ citations on ResearchGate" /></picture></a>
 </p>
@@ -23,7 +23,7 @@ I contributed **[34 merged changes across 23 security projects](https://github.c
 
 **Microsoft** · My [merged MSTICPy fix](https://github.com/microsoft/msticpy/pull/974) restored all 840 distinct values in a network traffic chart that showed only two. My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96), [incident graphs](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [6 open PRs across 4 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [80 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [83 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 

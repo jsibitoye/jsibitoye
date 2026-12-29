@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **197 pull requests across 99 public repositories**. For 80 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **197 pull requests across 99 public repositories**. For 83 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -200,17 +200,18 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#706 · Conflicting aliases for a rule referenced by both ID and name](https://github.com/SigmaHQ/pySigma/pull/706#pullrequestreview-6498413088) · [Author update](https://github.com/SigmaHQ/pySigma/pull/706#issuecomment-8039718040) · [Merged fix](https://github.com/SigmaHQ/pySigma/commit/bf427ea301c8b4caac10c3312fd14183b7bd5540)
 - [#710 · Reporting field and condition errors together in one rule](https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740) · [Author update](https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/71ec2da4e4a46f242dce2520e68b62ede4ac07c6)
 - [#720 · Preserving empty lists and null values when reloading YAML rules](https://github.com/SigmaHQ/pySigma/pull/720#pullrequestreview-6517578630) · [Author update](https://github.com/SigmaHQ/pySigma/pull/720#issuecomment-8109064610) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/a4db0becd785b45ace9b9a978a47110afda8d465)
-- [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d)
+- [#723 · Preserving valid queries when one rule has an invalid attribute type](https://github.com/SigmaHQ/pySigma/pull/723#pullrequestreview-6521655171) · [Author update](https://github.com/SigmaHQ/pySigma/pull/723#issuecomment-8126910164) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/540bea004ebbb21359cdefe503b7dc54f7e9499d) · [Merged via #743](https://github.com/SigmaHQ/pySigma/pull/743)
 - [#721 · Grouping events by tenant and service across nested lists and flat fields](https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968) · [Author update](https://github.com/SigmaHQ/pySigma/pull/721#issuecomment-8147737528) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/28b7a94fdad43a28773da987197485341107c4bf)
 - [#724 · Preserving case-sensitive matches when mapping and reloading rule values](https://github.com/SigmaHQ/pySigma/pull/724#pullrequestreview-6530945101)
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 
 **SigmaHQ · Elasticsearch**
 
-- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314) · [Follow-up PR](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
+- [#313 · Zeek field mappings in Lucene, EQL and ES|QL](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/313#pullrequestreview-6365610732) · [Follow-up issue](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/issues/314) · [Merged follow-up](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319)
 - [#296 · Threat metadata on rules that generate multiple queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/296#pullrequestreview-6367635577)
 - [#319 · Timestamp comparisons in date and keyword fields](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887) · [Author reply](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#issuecomment-8090242824)
 - [#320 · Preserving index exclusion order in ElastAlert queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#pullrequestreview-6496474505) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#issuecomment-8034048254)
+- [#322 · Converting Boolean values in mixed Windows Signed lists for Elasticsearch](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/322#pullrequestreview-6537313002) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/322#issuecomment-8167136297) · [Fix and regression tests](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/commit/f88baff25b81fd5f5f31fb727d700885eb08db21)
 
 **SigmaHQ · OpenSearch**
 
@@ -220,7 +221,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **SigmaHQ · Athena**
 
-- [#21 · Numeric and mixed event IDs in SQL comparisons](https://github.com/SigmaHQ/pySigma-backend-athena/pull/21#pullrequestreview-6502708582)
+- [#21 · Numeric and mixed event IDs in SQL comparisons](https://github.com/SigmaHQ/pySigma-backend-athena/pull/21#pullrequestreview-6502708582) · [Follow-up PR](https://github.com/SigmaHQ/pySigma-backend-athena/pull/28) · [Merged change](https://github.com/SigmaHQ/pySigma-backend-athena/commit/63974c96c61d349e9f3e46c2d247f38c18624989)
 - [#26 · DNS and network queries on typed data with missing fields](https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#pullrequestreview-6502732435)
 
 **SigmaHQ · OCSF pipeline**
@@ -328,7 +329,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Forensic Artifacts**
 
-- [#703 · Missing recursive wildcard warnings for Linux paths in cross-platform definitions](https://github.com/ForensicArtifacts/artifacts/pull/703#pullrequestreview-6535295779)
+- [#703 · Missing recursive wildcard warnings for Linux paths in cross-platform definitions](https://github.com/ForensicArtifacts/artifacts/pull/703#pullrequestreview-6535295779) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/703#issuecomment-8169645363) · [Fix and regression tests](https://github.com/ForensicArtifacts/artifacts/commit/99f7575d852615a2ada1bbe0341b8d4db9da9808)
 - [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705) · [Merged Firefox paths](https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9)
 
 **Plaso**
@@ -387,6 +388,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **Google Cloud · Python**
 
 - [#19151 · Reusing a multi-stream downloader after a batch timeout](https://github.com/googleapis/google-cloud-python/pull/19151#pullrequestreview-6517911250)
+- [#19726 · Skipped bytes when retrying a raw gzip download from Cloud Storage](https://github.com/googleapis/google-cloud-python/pull/19726#pullrequestreview-6537318750)
 - [#19735 · Preserving distinct UTC timestamps when the local hour repeats](https://github.com/googleapis/google-cloud-python/pull/19735#pullrequestreview-6523882238) · [Author update](https://github.com/googleapis/google-cloud-python/pull/19735#issuecomment-8141956891) · [Regression test](https://github.com/googleapis/google-cloud-python/commit/2e041dc77aa2f1d050d9723ebc730e66935f646b)
 
 **Grafana · Alerting**
@@ -428,7 +430,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1280 · Metric context in histogram exceptions](https://github.com/prometheus/client_python/pull/1280#pullrequestreview-6332592313) · [Author update](https://github.com/prometheus/client_python/pull/1280#issuecomment-7703283174)
 - [#1265 · Path objects in multiprocess metrics collection](https://github.com/prometheus/client_python/pull/1265#pullrequestreview-6339207286) · [Author update](https://github.com/prometheus/client_python/pull/1265#issuecomment-7773757272)
 - [#1308 · Exemplar labels changing the parsed histogram count](https://github.com/prometheus/client_python/pull/1308#pullrequestreview-6486982453) · [Author update](https://github.com/prometheus/client_python/pull/1308#issuecomment-8028728531)
-- [#1320 · Missing separators after labels in OpenMetrics native histograms](https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249)
+- [#1320 · Missing separators after labels in OpenMetrics native histograms](https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249) · [Author update](https://github.com/prometheus/client_python/pull/1320#issuecomment-8166560995) · [Fix and regression tests](https://github.com/prometheus/client_python/commit/d21fc9e5948cdc168c7353dbe6cbb698e3f0b91c)
 - [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349) · [Author update](https://github.com/prometheus/client_python/pull/1321#issuecomment-8158515231) · [Regression test](https://github.com/prometheus/client_python/commit/074a614638a58b43ec878601cceded99fbd2b5d8)
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
 
@@ -523,12 +525,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [googleapis/google-cloud-python #19726](https://github.com/googleapis/google-cloud-python/pull/19726)
-- [SigmaHQ/pySigma-backend-elasticsearch #322](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/322)
-
 <!-- /recent-reviews -->
 
 ---

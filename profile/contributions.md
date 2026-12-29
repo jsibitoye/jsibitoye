@@ -2,9 +2,9 @@
 
 # Open-source contributions
 
-I authored **[63 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 37 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[64 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 38 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
-[Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Early collaborations](#early-collaborations)
+[Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Monitoring](#monitoring-infrastructure) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
@@ -88,7 +88,7 @@ I have **6 open PRs across 4 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[197 pull requests across 99 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 80 of those PRs.
+I reviewed **[197 pull requests across 99 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 83 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).
@@ -155,6 +155,10 @@ I reviewed **[197 pull requests across 99 public repositories](./reviews.md)**. 
 ### SEMO
 
 [Repository sync #1](https://github.com/jsibitoye/SEMO/pull/1) kept my fork aligned with the shared Java project.
+
+## Monitoring infrastructure
+
+**[Fluentd Prometheus plugin #285](https://github.com/fluent/fluent-plugin-prometheus/pull/285)** · I fixed the exporter so it keeps reporting metrics when an output counter resets after a Fluentd reload. The [maintainer tested the fix](https://github.com/fluent/fluent-plugin-prometheus/pull/285#pullrequestreview-6538436278) with two Prometheus client versions and [merged it](https://github.com/fluent/fluent-plugin-prometheus/commit/2ecd421b4f207b1bcb7dd9c940c92d0b79576780).
 
 <!-- recent-merges -->
 <!-- /recent-merges -->
