@@ -8,8 +8,16 @@
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
     {{ if and .IsPage (eq .Section "tools") }}
+      {{ if eq .File.ContentBaseName "file-integrity" }}
+      <link rel="stylesheet" href="/file-integrity.css?v={{ sha256 (readFile "static/file-integrity.css") }}">
+      <script src="/file-integrity.js?v={{ sha256 (readFile "static/file-integrity.js") }}" defer></script>
+      {{ else }}
       <link rel="stylesheet" href="/engineering-tools.css?v={{ sha256 (readFile "static/engineering-tools.css") }}">
       <script src="/engineering-tools.js?v={{ sha256 (readFile "static/engineering-tools.js") }}" defer></script>
+      {{ end }}
+    {{ end }}
+    {{ if and .IsSection (eq .Section "tools") }}
+      <script src="/tools-directory.js?v={{ sha256 (readFile "static/tools-directory.js") }}" defer></script>
     {{ end }}
   </head>
   <body>
@@ -29,3 +37,4 @@
     {{ end }}
   </body>
 </html>
+

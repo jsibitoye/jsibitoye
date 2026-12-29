@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $tool := eq .Section "tools" }}
 {{ $section := .CurrentSection }}
+{{ $integrity := and .IsPage $tool (eq .File.ContentBaseName "file-integrity") }}
 <div class="container hb-shell">
   <nav aria-label="Engineering handbook" class="hb-nav">
     {{ range slice "guides" "case-studies" "tools" }}
@@ -8,6 +9,32 @@
     {{ end }}
   </nav>
   {{ if .IsSection }}
+    {{ if $tool }}
+    <header class="td-intro">
+      <p class="eyebrow">Utility library</p>
+      <h1>Engineering tools.</h1>
+      <p>Free, practical utilities for networking, security and everyday technical work. Run calculations and inspect data in your browser.</p>
+    </header>
+    <div class="td-controls" hidden>
+      <div><label for="td-search">Find a tool</label><input id="td-search" type="search" placeholder="Search by name or task"></div>
+      <div><label for="td-category">Category</label><select id="td-category"><option value="">All categories</option></select></div>
+      <p class="td-count" role="status"></p>
+    </div>
+    <div class="hb-list td-grid">
+      {{ range .RegularPages.ByWeight }}
+        {{ $id := .File.ContentBaseName }}
+        {{ $category := .Params.category | default "Planning & assurance" }}
+        {{ if in (slice "subnet" "vlan" "fiber" "latency") $id }}{{ $category = "Network & infrastructure" }}{{ end }}
+        {{ if in (slice "timeline" "timestamp") $id }}{{ $category = "Verification & forensics" }}{{ end }}
+        <article class="hb-entry td-entry" data-category="{{ $category }}">
+          <div class="td-topic">{{ .Params.topic }}</div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow" }}</a></h2>
+          <p>{{ .Description }}</p>
+        </article>
+      {{ end }}
+    </div>
+    <p class="td-empty" hidden>No tools match. Try another search or category.</p>
+    {{ else }}
     <header class="hb-intro">
       <div><p class="eyebrow">Cybersecurity &amp; network engineering</p>
       <h1>{{ .Params.lead }} <span class="serif-accent">{{ .Params.accent }}.</span></h1>
@@ -23,8 +50,9 @@
         </article>
       {{ end }}
     </div>
+    {{ end }}
   {{ else }}
-    <article class="hb-post{{ if $tool }} hb-tool{{ end }}">
+    <article class="hb-post{{ if $tool }} hb-tool{{ end }}{{ if $integrity }} hb-integrity{{ end }}">
       <header>
         <p class="eyebrow">{{ .Params.topic }}</p>
         <h1>{{ .Title }}</h1>
@@ -32,8 +60,12 @@
         <div class="hb-byline"><a href="/experience/">Joshua Seyi Ibitoye</a><span aria-hidden="true">·</span>{{ if $tool }}In-browser tool{{ else }}{{ .ReadingTime }} min read{{ end }}</div>
       </header>
       {{ if $tool }}
+        {{ if $integrity }}
+        {{ partial "file-integrity.html" . }}
+        {{ else }}
         <div class="hb-local">{{ partial "icon.html" "shield" }} <span>Inputs stay in this tab. Use examples without personal or client information.</span></div>
         <div id="engineering-tool" data-tool="{{ .File.ContentBaseName }}"><noscript>Enable JavaScript to use the calculator. The worked example below is available without it.</noscript></div>
+        {{ end }}
         <div class="hb-copy">{{ .Content }}</div>
       {{ else }}
         {{ with .Params.flow }}
@@ -60,3 +92,4 @@
   {{ end }}
 </div>
 {{ end }}
+

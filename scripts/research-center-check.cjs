@@ -453,7 +453,7 @@ const examples = {
   latency:"1% observed loss", risk:"12 / 25", timeline:"3 events",
   timestamp:"2025-01-01T00:00:00Z", cloud:"0 of 12 verified"
 };
-for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools":8})){
+for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools":9})){
   const base="/"+section+"/";
   assert.ok(routes.includes(base),base);
   await page.setViewportSize({width:320,height:880});
@@ -462,6 +462,18 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
   await checkPolicy(true);
   const entries=await page.locator(".hb-entry h2 a").evaluateAll(nodes=>nodes.map(a=>a.pathname));
   assert.ok(new Set(entries).size>=count,section+" catalog incomplete");
+  if(section==="tools"){
+    const search=page.getByRole("searchbox",{name:"Find a tool"});
+    await search.fill("file integrity");
+    assert.equal(await page.locator(".td-entry:visible").count(),1);
+    assert.equal(await page.locator(".td-entry:visible a").getAttribute("href"),"/tools/file-integrity/");
+    await page.locator("#td-category").selectOption("Network & infrastructure");
+    assert.equal(await page.locator(".td-entry:visible").count(),0);
+    await search.fill("");
+    assert.ok(await page.locator(".td-entry:visible").count()>=4);
+    await page.locator("#td-category").selectOption("");
+    assert.equal(await page.locator(".td-entry:visible").count(),entries.length);
+  }
   for(const dest of entries){
     assert.ok(routes.includes(dest),dest);
     await page.goto(origin+dest);
@@ -479,6 +491,49 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
       assert.equal(dest,base+id+"/");
       assert.ok(await tool.locator(".et-answer").isVisible(),dest);
       if(examples[id])assert.equal(await tool.locator(".et-answer").innerText(),examples[id],dest);
+      if(id==="file-integrity"){
+        const requests=[];const track=request=>requests.push(request.url());
+        await page.waitForLoadState("networkidle");
+        page.on("request",track);
+        const status=tool.locator("#fi-status");
+        await tool.getByRole("button",{name:"Text",exact:true}).click();
+        await tool.locator("#fi-sample").click();
+        await tool.locator("#fi-run").click();
+        await tool.getByText("Checksum matches",{exact:true}).first().waitFor();
+        assert.equal(await tool.locator(".fi-digest").innerText(),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        await tool.locator("#fi-expected").fill("0".repeat(64));
+        await tool.locator("#fi-run").click();
+        await tool.getByText("Checksum differs",{exact:true}).first().waitFor();
+        await tool.locator("#fi-expected").fill("invalid");
+        await tool.locator("#fi-run").click();
+        await tool.getByText("Could not complete",{exact:true}).first().waitFor();
+        assert.ok(await tool.locator("#fi-error").isVisible());
+        assert.equal(await tool.locator("#fi-report").isEnabled(),false);
+        await tool.locator("#fi-clear").click();
+        await tool.getByRole("button",{name:"Files",exact:true}).click();
+        const sample=(name,value)=>({name,mimeType:"text/plain",buffer:Buffer.from(value)});
+        await tool.locator("#fi-files").setInputFiles([sample("first.txt","abc"),sample("second.txt","abc"),sample("different.txt","abd")]);
+        await tool.locator("#fi-run").click();
+        await tool.getByText("3 hashes calculated",{exact:true}).first().waitFor();
+        assert.equal(await tool.locator(".fi-digest").count(),3);
+        assert.match(await tool.locator("#fi-detail").innerText(),/1 matching-hash group/);
+        await tool.getByRole("button",{name:"Compare",exact:true}).click();
+        await tool.locator("#fi-left").setInputFiles(sample("first.txt","abc"));
+        await tool.locator("#fi-right").setInputFiles(sample("second.txt","abd"));
+        await tool.locator("#fi-run").click();
+        await tool.getByText("Files differ",{exact:true}).first().waitFor();
+        assert.match(await tool.locator("#fi-detail").innerText(),/offset 2/);
+        await tool.locator("#fi-right").setInputFiles(sample("second.txt","abc"));
+        await tool.locator("#fi-run").click();
+        await tool.getByText("Identical bytes",{exact:true}).first().waitFor();
+        await checkLayout(320);
+        assert.ok(await tool.locator("#fi-report").isEnabled());
+        page.off("request",track);
+        assert.deepEqual(requests,[],"Integrity processing must not make network requests");
+        await tool.locator("#fi-clear").click();
+        assert.equal(await status.innerText(),"Ready");
+        assert.equal(await tool.locator("#fi-report").isEnabled(),false);
+      }
       if(id==="subnet"){
         await tool.locator("#et-block").fill("2001:db8:4::20/64");
         await tool.locator(".et-run").click();
@@ -504,3 +559,4 @@ assert.deepEqual(errors,[]);
 console.log("PASS: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+

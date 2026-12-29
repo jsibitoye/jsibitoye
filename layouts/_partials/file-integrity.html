@@ -1,0 +1,55 @@
+<section id="engineering-tool" data-tool="file-integrity" class="fi" aria-label="File integrity workspace">
+  <noscript>Enable JavaScript to calculate checksums or compare files locally.</noscript>
+  <div id="fi-app" hidden>
+    <div class="fi-toolbar">
+      <div class="fi-modes" role="group" aria-label="Choose operation">
+        <button type="button" data-fi-mode="files" aria-pressed="true">Files</button>
+        <button type="button" data-fi-mode="text" aria-pressed="false">Text</button>
+        <button type="button" data-fi-mode="compare" aria-pressed="false">Compare</button>
+      </div>
+      <span class="fi-private">{{ partial "icon.html" "shield" }} Local processing</span>
+    </div>
+    <div class="fi-layout">
+      <form id="fi-form" class="fi-input">
+        <fieldset id="fi-fields">
+          <legend id="fi-legend">File checksums</legend>
+          <div id="fi-files-panel">
+            <label class="fi-drop" id="fi-drop" for="fi-files">
+              <span class="fi-drop-title">Select or drop files</span>
+              <span>Up to 20 files · 128 MiB each</span>
+              <input id="fi-files" type="file" multiple aria-describedby="fi-selection">
+            </label>
+            <p id="fi-selection" class="fi-note" aria-live="polite">No files selected</p>
+          </div>
+          <div id="fi-text-panel" hidden>
+            <div class="fi-label-row"><label for="fi-text">Text (UTF-8)</label><button id="fi-sample" type="button" class="fi-quiet">Try sample</button></div>
+            <textarea id="fi-text" maxlength="200000" rows="5" placeholder="Type or paste text"></textarea>
+          </div>
+          <div id="fi-compare-panel" hidden>
+            <label for="fi-left">First file</label><input class="fi-file" id="fi-left" type="file">
+            <label for="fi-right">Second file</label><input class="fi-file" id="fi-right" type="file">
+            <p class="fi-note">Exact byte comparison · Up to 2 GiB per file</p>
+          </div>
+          <div id="fi-hash-options">
+            <label for="fi-algorithm">Algorithm</label>
+            <select id="fi-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
+            <label for="fi-expected">Expected checksum <span class="fi-optional">Optional</span></label>
+            <input id="fi-expected" type="text" spellcheck="false" autocomplete="off" maxlength="4096" placeholder="Paste a trusted hexadecimal hash" aria-describedby="fi-expected-help">
+            <p class="fi-note" id="fi-expected-help">Verify one file or text against a trusted checksum.</p>
+          </div>
+          <div class="fi-actions"><button type="submit" id="fi-run" class="fi-primary">Calculate hashes</button><button type="button" id="fi-clear" class="fi-quiet">Clear</button></div>
+        </fieldset>
+        <p id="fi-error" class="fi-error" role="alert" hidden></p>
+      </form>
+      <div class="fi-output">
+        <div class="fi-result-head"><h2>Results</h2><button id="fi-report" class="fi-quiet" type="button" disabled data-own-work>Copy report</button></div>
+        <p class="et-answer fi-status" id="fi-status" role="status" aria-live="polite">Ready</p>
+        <p id="fi-detail" class="fi-detail">Select files to calculate their fingerprints.</p>
+        <progress id="fi-progress" value="0" max="1" hidden aria-label="Calculation progress"></progress>
+        <div id="fi-results"></div>
+        <p id="fi-copy-status" class="fi-note" role="status"></p>
+      </div>
+    </div>
+    <div class="fi-foot"><span>Free · No account · No uploads</span><span>Checksums verify integrity, not authenticity.</span></div>
+  </div>
+</section>
