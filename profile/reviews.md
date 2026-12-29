@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 85 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **205 pull requests across 100 public repositories**. For 87 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -114,7 +114,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **OCSF · Examples**
 
 - [#117 · Distinguishing a DNS query flag from a truncated response](https://github.com/ocsf/examples/pull/117#pullrequestreview-6479679677) · [Author update](https://github.com/ocsf/examples/pull/117#issuecomment-7997337908)
-- [#119 · Matching Zeek HTTP filenames to file IDs when the lists differ in length](https://github.com/ocsf/examples/pull/119#pullrequestreview-6545583083)
+- [#119 · Why two Zeek file IDs and one filename need a lookup in `files.log`](https://github.com/ocsf/examples/pull/119#pullrequestreview-6545583083) · [Author update](https://github.com/ocsf/examples/pull/119#issuecomment-8192190945) · [Examples and documentation](https://github.com/ocsf/examples/commit/7959c17fd34515d75ea1f69a9cb9996d70a788b6)
 - [#125 · Session start times across a daylight saving transition](https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145) · [Author update](https://github.com/ocsf/examples/pull/125#issuecomment-8132061904) · [Revised guidance](https://github.com/ocsf/examples/commit/f2aab5321d740761754974469c333aee1a3e8d6c)
 
 **CVE Program · CVE schema**
@@ -438,7 +438,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1320 · Missing separators after labels in OpenMetrics native histograms](https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249) · [Author update](https://github.com/prometheus/client_python/pull/1320#issuecomment-8166560995) · [Fix and regression tests](https://github.com/prometheus/client_python/commit/d21fc9e5948cdc168c7353dbe6cbb698e3f0b91c)
 - [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349) · [Author update](https://github.com/prometheus/client_python/pull/1321#issuecomment-8158515231) · [Regression test](https://github.com/prometheus/client_python/commit/074a614638a58b43ec878601cceded99fbd2b5d8)
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
-- [#1325 · Checking that the OpenMetrics response body matches the version in its header](https://github.com/prometheus/client_python/pull/1325#pullrequestreview-6541529354)
+- [#1325 · Checking the OpenMetrics response body when the 2.0 writer is disabled](https://github.com/prometheus/client_python/pull/1325#pullrequestreview-6541529354) · [Author update](https://github.com/prometheus/client_python/pull/1325#issuecomment-8192246981) · [Regression test](https://github.com/prometheus/client_python/commit/aeab46461c53d11b9d7c640e303cf5b5cb9ab070)
 - [#1328 · Consistent quoting of dotted metric names with and without labels](https://github.com/prometheus/client_python/pull/1328#pullrequestreview-6545588720)
 
 **Prometheus · Common**
