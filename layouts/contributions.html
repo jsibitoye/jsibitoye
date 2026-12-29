@@ -62,7 +62,7 @@
 
   <section class="contribution-section" id="microsoft" aria-labelledby="microsoft-title">
     <div class="section-heading"><div><p class="eyebrow">Code & regression tests</p><h2 id="microsoft-title">Microsoft open-source work.</h2></div></div>
-    <p class="contribution-intro">Seven code submissions and an incorporated review across six Microsoft projects.</p>
+    <p class="contribution-intro">One merged patch, six open code submissions, and an incorporated review across six Microsoft projects.</p>
     <div class="contribution-rows">
       {{ range site.Data.contributions.microsoft }}{{ $project := .project }}
       <article class="contribution-row"><div><h3>{{ .project }}</h3><p class="contribution-status">{{ .status }}</p></div><p>{{ .summary }}</p><div class="evidence-links">{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}<span class="sr-only">: {{ $project }} (opens in a new tab)</span></a>{{ end }}</div></article>

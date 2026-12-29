@@ -2,19 +2,17 @@
   "verified_as_of": "2026-12-28",
   "items": [
     {
-      "id": "pysigma",
-      "project": "SigmaHQ · pySigma",
-      "area": "Detection engineering",
-      "title": "Finding the right event sequence",
-      "summary": "Fixed ordered matching so an earlier event no longer hides a valid sequence later in the log.",
-      "detail": "A successful login could hide a later failure followed by a success. I corrected how pySigma evaluates event order and added 23 regression and control cases.",
-      "status": "Released",
-      "date": "2026-12-15",
-      "url": "https://github.com/SigmaHQ/pySigma/pull/686",
-      "release": {
-        "version": "v2.4.1",
-        "url": "https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.1"
-      }
+      "id": "msticpy-fractional-readings",
+      "project": "Microsoft · MSTICPy",
+      "area": "Security analytics",
+      "title": "Preserving network measurements",
+      "summary": "Fixed network-traffic charts that reduced 840 distinct readings to only two integer values.",
+      "detail": "I corrected the STL time-series result so real-valued measurements and missing samples retain their original values and data type. Regression tests cover fractional and nullable readings and chart serialization. The fix was merged into Microsoft’s security analytics toolkit; derived anomaly scores retain their existing behavior.",
+      "status": "Merged",
+      "date": "2026-12-28",
+      "url": "https://github.com/microsoft/msticpy/pull/974",
+      "validation_url": "https://github.com/microsoft/msticpy/commit/cc1cdde3f0037e2e29e28db86d7ed7ad00a0e127",
+      "validation_label": "Merged commit"
     },
     {
       "id": "evtx",
@@ -51,6 +49,21 @@
       "release": {
         "version": "v0.77.5",
         "url": "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5"
+      }
+    },
+    {
+      "id": "pysigma",
+      "project": "SigmaHQ · pySigma",
+      "area": "Detection engineering",
+      "title": "Finding the right event sequence",
+      "summary": "Fixed ordered matching so an earlier event no longer hides a valid sequence later in the log.",
+      "detail": "A successful login could hide a later failure followed by a success. I corrected how pySigma evaluates event order and added 23 regression and control cases.",
+      "status": "Released",
+      "date": "2026-12-15",
+      "url": "https://github.com/SigmaHQ/pySigma/pull/686",
+      "release": {
+        "version": "v2.4.1",
+        "url": "https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.1"
       }
     },
     {
@@ -118,6 +131,15 @@
     }
   ],
   "additional": [
+    {
+      "project": "pySigma · Invalid detection handling",
+      "summary": "Keeps converting unrelated valid rules when a detection fails to parse, while rejecting correlations that reference the invalid rule and recording the original error.",
+      "url": "https://github.com/SigmaHQ/pySigma/pull/711",
+      "date": "2026-12-28",
+      "status": "Merged · Authored",
+      "validation_url": "https://github.com/SigmaHQ/pySigma/commit/1813ce4c43f82cfa29408424904af4d8bab8e4cc",
+      "validation_label": "Merged commit"
+    },
     {
       "project": "ALEAPP · Android user paths",
       "summary": "Corrected Android user identification for raw disk images while keeping files on different partitions distinct.",
@@ -307,8 +329,8 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 32,
-  "project_count": 22,
+  "merged_count": 34,
+  "project_count": 23,
   "applications": [
     {
       "project": "LedgerScope",
@@ -394,12 +416,16 @@
     },
     {
       "project": "MSTICPy",
-      "summary": "Preserves the 840 distinct network readings in a chart that previously showed only two values.",
-      "status": "Open PR",
+      "summary": "Preserves fractional network measurements and missing samples in STL results and charts.",
+      "status": "Merged",
       "links": [
         {
           "label": "PR #974",
           "url": "https://github.com/microsoft/msticpy/pull/974"
+        },
+        {
+          "label": "Merged commit",
+          "url": "https://github.com/microsoft/msticpy/commit/cc1cdde3f0037e2e29e28db86d7ed7ad00a0e127"
         }
       ]
     },
