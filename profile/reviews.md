@@ -114,6 +114,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **OCSF · Examples**
 
 - [#117 · Distinguishing a DNS query flag from a truncated response](https://github.com/ocsf/examples/pull/117#pullrequestreview-6479679677) · [Author update](https://github.com/ocsf/examples/pull/117#issuecomment-7997337908)
+- [#119 · Matching Zeek HTTP filenames to file IDs when the lists differ in length](https://github.com/ocsf/examples/pull/119#pullrequestreview-6545583083)
 - [#125 · Session start times across a daylight saving transition](https://github.com/ocsf/examples/pull/125#pullrequestreview-6502170145) · [Author update](https://github.com/ocsf/examples/pull/125#issuecomment-8132061904) · [Revised guidance](https://github.com/ocsf/examples/commit/f2aab5321d740761754974469c333aee1a3e8d6c)
 
 **CVE Program · CVE schema**
@@ -341,6 +342,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790) · [Author reply](https://github.com/log2timeline/plaso/pull/5516#issuecomment-8048053331)
 - [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270) · [Merged wording and tests](https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b)
 - [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
+- [#5596 · Preserving YARN caller signatures without carrying them into the next audit record](https://github.com/log2timeline/plaso/pull/5596#pullrequestreview-6543552141)
 
 ## Monitoring and infrastructure
 
@@ -415,7 +417,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#20890 · Histogram bucket assignment for out-of-order and NaN exemplars](https://github.com/prometheus/prometheus/pull/20890#pullrequestreview-6402802792)
 - [#20233 · Time picker behavior when clocks roll back](https://github.com/prometheus/prometheus/pull/20233#pullrequestreview-6323949481)
-- [#21021 · Stale series after consecutive reloads of duplicate alert rules](https://github.com/prometheus/prometheus/pull/21021#pullrequestreview-6506744707)
+- [#21021 · Stale series after consecutive reloads of duplicate alert rules](https://github.com/prometheus/prometheus/pull/21021#pullrequestreview-6506744707) · [Closed as a duplicate](https://github.com/prometheus/prometheus/pull/21021#issuecomment-8186031151) of [#20383](https://github.com/prometheus/prometheus/pull/20383)
 
 **Prometheus · Alertmanager**
 
@@ -437,6 +439,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349) · [Author update](https://github.com/prometheus/client_python/pull/1321#issuecomment-8158515231) · [Regression test](https://github.com/prometheus/client_python/commit/074a614638a58b43ec878601cceded99fbd2b5d8)
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
 - [#1325 · Checking that the OpenMetrics response body matches the version in its header](https://github.com/prometheus/client_python/pull/1325#pullrequestreview-6541529354)
+- [#1328 · Consistent quoting of dotted metric names with and without labels](https://github.com/prometheus/client_python/pull/1328#pullrequestreview-6545588720)
 
 **Prometheus · Common**
 
@@ -518,6 +521,10 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#5930 · Alerting when repeated snapshot attempts never finish](https://github.com/kopia/kopia/pull/5930#pullrequestreview-6449283090) · [Author update](https://github.com/kopia/kopia/pull/5930#issuecomment-7963697430)
 - [#5957 · Windows timestamps and incremental restores by object ID](https://github.com/kopia/kopia/pull/5957#pullrequestreview-6517605682) · [Author update](https://github.com/kopia/kopia/pull/5957#issuecomment-8145072035) · [Windows test coverage](https://github.com/kopia/kopia/commit/7113fab882b4eb4dbfbc5722120bc81a468508b8)
 
+**rdiff-backup**
+
+- [#1165 · Verifying that rollback restores the correct hard-link pairs across directories](https://github.com/rdiff-backup/rdiff-backup/pull/1165#pullrequestreview-6545623232)
+
 **resticprofile**
 
 - [#732 · Backup freshness alerts after a failed retry](https://github.com/creativeprojects/resticprofile/pull/732#pullrequestreview-6490223542) · [Author update](https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8064265401) · [Retest](https://github.com/creativeprojects/resticprofile/pull/732#issuecomment-8067638029)
@@ -529,14 +536,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [log2timeline/plaso #5596](https://github.com/log2timeline/plaso/pull/5596)
-- [ocsf/examples #119](https://github.com/ocsf/examples/pull/119)
-- [prometheus/client_python #1328](https://github.com/prometheus/client_python/pull/1328)
-- [rdiff-backup/rdiff-backup #1165](https://github.com/rdiff-backup/rdiff-backup/pull/1165)
-
 <!-- /recent-reviews -->
 
 ---

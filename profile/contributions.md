@@ -8,7 +8,7 @@ I authored **[66 merged public pull requests](https://github.com/search?q=author
 
 ## Security tools
 
-**35 changes merged across 24 projects**. I authored 31 of these changes and co-authored 4.
+**36 changes merged across 25 projects**. I authored 32 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -26,14 +26,20 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 - **[Regipy #368](https://github.com/mkorman90/regipy/pull/368)** · I added an option to export full Windows Registry values without truncation. The maintainer carried [my commit](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d) from [#364](https://github.com/mkorman90/regipy/pull/364) into the merged PR and added a safeguard against cycles. [Released in 6.6.0](https://github.com/mkorman90/regipy/releases/tag/6.6.0).
 - **[Velociraptor #5226](https://github.com/Velocidex/velociraptor/pull/5226)** · A running process could appear to have ended in the year 1. The maintainer built on [my original PR](https://github.com/Velocidex/velociraptor/pull/5225) and [credited me as co-author](https://github.com/Velocidex/velociraptor/commit/f00e754ba6ffce16fe5ac25a486e69c043e7a9ee). The interface now leaves the end time blank while preserving the raw value. [Released in v0.77.5](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
 
+### LEAPP releases
+
+**Evidence lookup** · I changed the retry logic to check the original evidence path so a file with the same name in another folder would not be selected. The [maintainer verified all three reported cases](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) and noted one remaining wildcard edge case.
+
+The December 29, 2026 release notes for v2026.5.2 credit my fix in [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.2) ([#3213](https://github.com/abrignoni/iLEAPP/pull/3213)), [ALEAPP](https://github.com/abrignoni/ALEAPP/releases/tag/v2026.5.2) ([#2599](https://github.com/abrignoni/ALEAPP/pull/2599)), [RLEAPP](https://github.com/abrignoni/RLEAPP/releases/tag/v2026.5.2) ([#806](https://github.com/abrignoni/RLEAPP/pull/806)), [VLEAPP](https://github.com/abrignoni/VLEAPP/releases/tag/v2026.5.2) ([#547](https://github.com/abrignoni/VLEAPP/pull/547)) and [DLEAPP](https://github.com/abrignoni/DLEAPP/releases/tag/v2026.5.2) ([#1117](https://github.com/abrignoni/DLEAPP/pull/1117)).
+
+- **[ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)** · Fixed how ALEAPP identifies Android users from paths on raw disk images. Files with the same path on different partitions stay distinct. This fix also shipped in v2026.5.2.
+- **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author. Both v2026.5.2 releases credit my test database in their attribution files for [iLEAPP](https://github.com/abrignoni/iLEAPP/blob/v2026.5.2/ATTRIBUTIONS.md#L12-L13) and [ALEAPP](https://github.com/abrignoni/ALEAPP/blob/v2026.5.2/ATTRIBUTIONS.md#L8-L9).
+
 ### Forensics and threat intelligence
 
 - **[Microsoft MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserved fractional measurements and missing samples in time series results and plots without changing anomaly scores.
 - **[pySigma #711](https://github.com/SigmaHQ/pySigma/pull/711)** · When collecting errors, pySigma now continues converting valid rules after a detection fails to load. It flags correlations that depend on the failed rule.
-- **[ALEAPP #2614](https://github.com/abrignoni/ALEAPP/pull/2614)** · Fixed how ALEAPP identifies Android users from paths on raw disk images. Files with the same path on different partitions stay distinct.
-- **LEAPP evidence lookup** · When two files end up with the same name during extraction, the lookup now checks the original evidence path on retry. The [maintainer verified all three reported cases](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) and noted one remaining wildcard edge case. The five merged PRs were [iLEAPP #3213](https://github.com/abrignoni/iLEAPP/pull/3213), [ALEAPP #2599](https://github.com/abrignoni/ALEAPP/pull/2599), [RLEAPP #806](https://github.com/abrignoni/RLEAPP/pull/806), [VLEAPP #547](https://github.com/abrignoni/VLEAPP/pull/547) and [DLEAPP #1117](https://github.com/abrignoni/DLEAPP/pull/1117).
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
-- **[iLEAPP #3265](https://github.com/abrignoni/iLEAPP/pull/3265) and [ALEAPP #2604](https://github.com/abrignoni/ALEAPP/pull/2604)** · The [maintainer ported my Realm fix and test database](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058) to both tools. The [iOS](https://github.com/abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b) and [Android](https://github.com/abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3) commits credit me as co-author.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes appeared in the 20261219 prerelease and are included in the [20261225 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261225).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
@@ -47,6 +53,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Static analysis and software inventory
 
+- **[OWASP CycloneDX #1292](https://github.com/CycloneDX/specification/pull/1292)** · I fixed a Windows test runner that could report success without checking any schema examples. A [reviewer reproduced the problem](https://github.com/CycloneDX/specification/pull/1292#pullrequestreview-6445570311) and confirmed that all 688 bundled checks ran and passed with the [merged fix](https://github.com/CycloneDX/specification/commit/1b056e9e82d469c06b7084f88985e5822d5e4999).
 - **[Package URL for Python #249](https://github.com/package-url/packageurl-python/pull/249)** · Fixed GitLab URL conversion so projects in nested subgroups retain their full namespace, name and version. [CycloneDX’s Python library](https://github.com/CycloneDX/cyclonedx-python-lib/blob/fd65ea7028e33a8ceb56b9404644f2605c481128/pyproject.toml#L73) uses this package for software inventories.
 - **[gosec #1875](https://github.com/securego/gosec/pull/1875)** · Reduced false alarms in the Go redirect checker for destinations that start with a fixed local path. [Released in v2.31.0](https://github.com/securego/gosec/releases/tag/v2.31.0).
 - **[Trail of Bits · It Depends #312](https://github.com/trailofbits/it-depends/pull/312)** · Preserved the target package of an npm alias when saving and reopening dependency graphs in SQLite.
@@ -162,11 +169,6 @@ I reviewed **[205 pull requests across 100 public repositories](./reviews.md)**.
 **[Fluentd Prometheus plugin #285](https://github.com/fluent/fluent-plugin-prometheus/pull/285)** · I fixed the exporter so it keeps reporting metrics when an output counter resets after a Fluentd reload. The [maintainer tested the fix](https://github.com/fluent/fluent-plugin-prometheus/pull/285#pullrequestreview-6538436278) with two Prometheus client versions and [merged it](https://github.com/fluent/fluent-plugin-prometheus/commit/2ecd421b4f207b1bcb7dd9c940c92d0b79576780).
 
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [CycloneDX/specification #1292](https://github.com/CycloneDX/specification/pull/1292)
-
 <!-- /recent-merges -->
 
 ## Early collaborations
