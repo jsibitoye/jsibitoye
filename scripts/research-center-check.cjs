@@ -454,7 +454,7 @@ const examples = {
   latency:"1% observed loss", risk:"12 / 25", timeline:"3 events",
   timestamp:"2025-01-01T00:00:00Z", cloud:"0 of 12 verified"
 };
-for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools":9})){
+for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools":12})){
   const base="/"+section+"/";
   assert.ok(routes.includes(base),base);
   await page.setViewportSize({width:320,height:880});
@@ -535,6 +535,51 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
         assert.equal(await status.innerText(),"Ready");
         assert.equal(await tool.locator("#fi-report").isEnabled(),false);
       }
+      if(id==="speed-test"){
+        const requests=[];const track=request=>requests.push([request.method(),new URL(request.url()).pathname]);
+        await page.waitForLoadState("networkidle");
+        assert.equal((await fs.stat(path.join(root,"tools/speed-test/probe-small.bin"))).size,1024);
+        assert.equal((await fs.stat(path.join(root,"tools/speed-test/probe-download.bin"))).size,2*1024*1024);
+        page.on("request",track);
+        await tool.locator("#nw-run").click();
+        await tool.getByText("Test complete",{exact:true}).waitFor({timeout:30000});
+        assert.match(await tool.locator(".nw-metrics").innerText(),/6 \/ 6/);
+        assert.equal(await tool.locator("#nw-copy").isEnabled(),true);
+        assert.deepEqual(requests,[...Array(4).fill(["GET","/tools/speed-test/probe-small.bin"]),...Array(2).fill(["GET","/tools/speed-test/probe-download.bin"])]);
+        page.off("request",track);
+        await checkLayout(320);
+        await page.route("**/tools/speed-test/probe-download.bin",route=>route.abort());
+        await tool.locator("#nw-run").click();
+        await tool.getByText("Partial result",{exact:true}).waitFor({timeout:30000});
+        assert.match(await tool.locator(".nw-metrics").innerText(),/Unavailable/);
+        await page.unroute("**/tools/speed-test/probe-download.bin");
+      }
+      if(id==="ip-whois"||id==="honeypot-planner"){
+        const requests=[];const track=request=>requests.push(request.url());
+        await page.waitForLoadState("networkidle");page.on("request",track);
+        if(id==="ip-whois"){
+          await tool.locator("#nw-sample").click();await tool.locator("#nw-run").click();
+          assert.equal(await tool.locator("#nw-status").innerText(),"Documentation");
+          await tool.locator("#nw-address").fill("2001:0db8:0:0:0:0:0:0024");
+          await tool.locator("#nw-run").click();
+          assert.match(await tool.locator(".nw-metrics").innerText(),/2001:db8::24/);
+          await tool.locator("#nw-address").fill("192.0.2.0/24");await tool.locator("#nw-run").click();
+          assert.ok(await tool.locator("#nw-error").isVisible());
+          assert.equal(await tool.locator("#nw-copy").isEnabled(),false);
+          assert.equal(await tool.locator('a[href="https://search.arin.net/rdap/"]').count(),1);
+        }else{
+          await tool.locator("#nw-count").selectOption("12");await tool.locator(".nw-checks input").first().check();
+          await tool.locator("#nw-run").click();
+          assert.equal(await tool.locator("#nw-status").innerText(),"Exercise generated");
+          assert.match(await tool.locator(".nw-metrics").innerText(),/1 \/ 4 marked/);
+          assert.equal(await tool.locator(".nw-list").last().locator("li").count(),12);
+          assert.match(await tool.locator("#nw-detail").innerText(),/remain unchecked/);
+          assert.equal(await tool.locator("#nw-copy").isEnabled(),true);
+        }
+        await checkLayout(320);
+        page.off("request",track);assert.deepEqual(requests,[]);
+        await tool.locator("#nw-clear").click();assert.equal(await tool.locator("#nw-status").innerText(),"Ready");
+      }
       if(id==="subnet"){
         await tool.locator("#et-block").fill("2001:db8:4::20/64");
         await tool.locator(".et-run").click();
@@ -560,4 +605,5 @@ assert.deepEqual(errors,[]);
 console.log("PASS: contributions navigation, credits and reviews, ICANN records, Evidence Handoff discovery, credentials, About and résumé requests, responsive layout, theme, publication search/filter, project selection, checklist, Markdown/JSON export, import, invalid file rejection, reset, keyboard skip link, printable record, progressive publication disclosure, depth selection and no page errors.");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
+
 

@@ -1,0 +1,47 @@
+{{ $id := .File.ContentBaseName }}
+<section id="engineering-tool" data-tool="{{ $id }}" class="fi nw" aria-label="{{ .Title }}">
+  <noscript>Enable JavaScript to use this interactive workbench.</noscript>
+  <div id="nw-app" hidden>
+    <div class="fi-toolbar"><strong>{{ if eq $id "speed-test" }}Connection benchmark{{ else if eq $id "ip-whois" }}Address inspection{{ else }}Exercise design{{ end }}</strong><span class="fi-private">{{ partial "icon.html" "shield" }} {{ if eq $id "speed-test" }}Same-site requests{{ else }}Local processing{{ end }}</span></div>
+    <div class="fi-layout">
+      <form class="fi-input" id="nw-form">
+        {{ if eq $id "speed-test" }}
+        <label for="nw-mode">Test size</label>
+        <select id="nw-mode"><option value="quick">Quick · up to 4 MiB</option><option value="standard">Standard · up to 8 MiB</option></select>
+        <p class="fi-note">Measurements use this site's network path. Start only when you're ready to use the data.</p>
+        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Start test</button><button type="button" class="fi-quiet" id="nw-stop" disabled>Stop</button></div>
+        <p class="nw-sub">For best results, pause large transfers and compare runs on the same device.</p>
+        <div class="nw-divider"><a href="https://speed.cloudflare.com/about" target="_blank" rel="noopener noreferrer">Full upload and download testing ↗</a><p class="fi-note">External service with its own privacy policy.</p></div>
+        {{ else if eq $id "ip-whois" }}
+        <label for="nw-address">IPv4 or IPv6 address</label>
+        <input id="nw-address" maxlength="64" type="text" spellcheck="false" autocomplete="off" placeholder="192.0.2.24">
+        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Inspect address</button><button type="button" class="fi-quiet" id="nw-sample">Try sample</button><button type="button" class="fi-quiet" id="nw-clear">Clear</button></div>
+        <div class="nw-divider"><a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">Open official WHOIS / RDAP ↗</a><p class="fi-note">Paste your own or authorized public address there. External lookup shares that query with the registry.</p></div>
+        {{ else }}
+        <label for="nw-goal">Exercise focus</label>
+        <select id="nw-goal"><option value="alert">Alert triage</option><option value="timeline">Incident timeline review</option><option value="handoff">Incident handoff</option></select>
+        <label for="nw-count">Synthetic events</label>
+        <select id="nw-count"><option value="4">4 events</option><option value="8" selected>8 events</option><option value="12">12 events</option></select>
+        <fieldset class="nw-checks"><legend>Planning safeguards</legend>
+          <label><input type="checkbox" value="authorization"> Written authorization confirmed</label>
+          <label><input type="checkbox" value="isolation"> Isolated training environment</label>
+          <label><input type="checkbox" value="data"> Synthetic data only</label>
+          <label><input type="checkbox" value="review"> Logging and removal plan reviewed</label>
+        </fieldset>
+        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Generate exercise</button><button type="button" class="fi-quiet" id="nw-clear">Clear</button></div>
+        <p class="fi-note">No real traffic, captured information or executable deployment.</p>
+        {{ end }}
+        <p id="nw-error" role="alert" class="fi-error" hidden></p>
+      </form>
+      <div class="fi-output">
+        <div class="fi-result-head"><h2>Results</h2><button type="button" id="nw-copy" class="fi-quiet" disabled data-own-work>Copy report</button></div>
+        <p class="fi-status et-answer" id="nw-status" role="status">Ready</p>
+        <p class="fi-detail" id="nw-detail">{{ if eq $id "speed-test" }}Start a test to measure the path from your browser to this site.{{ else if eq $id "ip-whois" }}Enter one address. No lookup runs automatically.{{ else }}Generate a synthetic tabletop exercise.{{ end }}</p>
+        <progress id="nw-progress" max="1" value="0" aria-label="Test progress" hidden></progress>
+        <div id="nw-results"></div>
+        <p id="nw-copy-status" class="fi-note" role="status"></p>
+      </div>
+    </div>
+    <div class="fi-foot"><span>Free · No account</span><span>{{ if eq $id "speed-test" }}Estimates for this site, not an ISP guarantee{{ else if eq $id "ip-whois" }}No scans or location tracking{{ else }}Tabletop simulation only{{ end }}</span></div>
+  </div>
+</section>

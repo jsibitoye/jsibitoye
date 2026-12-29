@@ -1,5 +1,6 @@
 import { writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import hugo from 'hugo-extended';
 
@@ -28,6 +29,10 @@ if (!/^User-agent: [*]\s+Disallow: \/\s*$/m.test(robots)) throw new Error('Missi
 if (!/^User-agent: Googlebot\s+User-agent: Google-InspectionTool\s+User-agent: Google-Site-Verification\s+Allow: \/\s*$/m.test(robots)) throw new Error('Missing Google Search permission');
 const sitemapURL = new URL('sitemap.xml', siteUrl);
 writeFileSync('public/robots.txt', 'Sitemap: ' + sitemapURL.href + '\n\n' + robots);
+
+// Synthetic, incompressible speed-test payloads. No user data or uploads.
+writeFileSync('public/tools/speed-test/probe-small.bin', randomBytes(1024));
+writeFileSync('public/tools/speed-test/probe-download.bin', randomBytes(2*1024*1024));
 
 // Documents are shared by their owner only. Never carry a cached attachment into production.
 rmSync('public/profile/Joshua-Ibitoye-Profile.pdf', { force: true });
@@ -64,3 +69,4 @@ writeFileSync('public/sitemap.xml', [
   ...elements, '</urlset>', ''
 ].join('\n'));
 console.log('Public search sitemap:', urls.length, 'canonical URLs');
+

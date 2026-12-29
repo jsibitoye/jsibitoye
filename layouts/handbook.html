@@ -2,6 +2,7 @@
 {{ $tool := eq .Section "tools" }}
 {{ $section := .CurrentSection }}
 {{ $integrity := and .IsPage $tool (eq .File.ContentBaseName "file-integrity") }}
+{{ $networkWorkbench := and .IsPage $tool (in (slice "speed-test" "ip-whois" "honeypot-planner") .File.ContentBaseName) }}
 <div class="container hb-shell">
   <nav aria-label="Engineering handbook" class="hb-nav">
     {{ range slice "guides" "case-studies" "tools" }}
@@ -52,7 +53,7 @@
     </div>
     {{ end }}
   {{ else }}
-    <article class="hb-post{{ if $tool }} hb-tool{{ end }}{{ if $integrity }} hb-integrity{{ end }}">
+    <article class="hb-post{{ if $tool }} hb-tool{{ end }}{{ if or $integrity $networkWorkbench }} hb-integrity{{ end }}">
       <header>
         <p class="eyebrow">{{ .Params.topic }}</p>
         <h1>{{ .Title }}</h1>
@@ -62,6 +63,8 @@
       {{ if $tool }}
         {{ if $integrity }}
         {{ partial "file-integrity.html" . }}
+        {{ else if $networkWorkbench }}
+        {{ partial "network-workbench.html" . }}
         {{ else }}
         <div class="hb-local">{{ partial "icon.html" "shield" }} <span>Inputs stay in this tab. Use examples without personal or client information.</span></div>
         <div id="engineering-tool" data-tool="{{ .File.ContentBaseName }}"><noscript>Enable JavaScript to use the calculator. The worked example below is available without it.</noscript></div>
@@ -92,4 +95,5 @@
   {{ end }}
 </div>
 {{ end }}
+
 

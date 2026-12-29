@@ -1,0 +1,17 @@
+.nw .fi-input>label:first-child{margin-top:0}
+.nw .fi-toolbar strong{font-size:.95rem;letter-spacing:-.01em}
+.nw-sub{color:var(--fi-muted);font-size:.9rem;line-height:1.55;margin:20px 0}
+.nw-divider{border-top:1px solid var(--fi-border);margin-top:24px;padding-top:16px}
+.nw-divider a{font-size:.94rem;color:var(--fi-accent);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.nw-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:18px 0;border-top:1px solid var(--fi-border);border-left:1px solid var(--fi-border)}
+.nw-metrics>div{min-width:0;padding:14px;border-right:1px solid var(--fi-border);border-bottom:1px solid var(--fi-border)}
+.nw-metrics dt{font-size:.78rem;font-weight:600;color:var(--fi-muted)}
+.nw-metrics dd{font-size:1.11rem;font-weight:650;line-height:1.35;margin:7px 0 0;overflow-wrap:anywhere}
+.nw-section{font-size:.96rem;margin:18px 0 6px;font-weight:680}
+.nw-list{color:var(--fi-muted);margin:0 0 10px;padding-left:20px;font-size:.89rem;line-height:1.6}
+.nw-list li+li{margin-top:5px}
+.nw .nw-checks{margin-top:20px}
+.nw .nw-checks legend{font-size:.94rem;margin:0 0 6px}
+.nw .nw-checks label{display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-weight:500;cursor:pointer}
+.nw .nw-checks input[type=checkbox]{appearance:auto;display:inline-block;flex:0 0 20px;width:20px;min-height:20px;height:20px;padding:0;accent-color:var(--fi-accent)}
+@media(max-width:420px){.nw-metrics{grid-template-columns:1fr}.nw-metrics>div{padding:11px}.nw .fi-toolbar{align-items:flex-start}.nw .fi-toolbar strong{font-size:.88rem}}
