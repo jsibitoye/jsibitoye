@@ -4,14 +4,14 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="64 public pull requests merged, 38 in external repositories and 26 in my own" /></picture></a>
-  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="199 pull requests reviewed across 99 repositories" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md"><picture><source media="(max-width: 650px)" srcset="./profile/merges-compact.svg" /><img width="32%" src="./profile/merges.svg" alt="65 public pull requests merged, 39 in external repositories and 26 in my own" /></picture></a>
+  <a href="https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md"><picture><source media="(max-width: 650px)" srcset="./profile/reviews-compact.svg" /><img width="32%" src="./profile/reviews.svg" alt="201 pull requests reviewed across 99 repositories" /></picture></a>
   <a href="https://www.researchgate.net/profile/Joshua-Ibitoye-2"><picture><source media="(max-width: 650px)" srcset="./profile/citations-compact.svg" /><img width="32%" src="./profile/citations.svg" alt="275+ citations on ResearchGate" /></picture></a>
 </p>
 
 ## Open-source security
 
-I contributed **[34 merged changes across 23 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in [ssh-audit](https://github.com/jtesta/ssh-audit/releases/tag/v4.0.0), [gosec](https://github.com/securego/gosec/releases/tag/v2.31.0), pySigma, [its SQLite backend](https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0), EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
+I contributed **[35 merged changes across 24 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in [ssh-audit](https://github.com/jtesta/ssh-audit/releases/tag/v4.0.0), [gosec](https://github.com/securego/gosec/releases/tag/v2.31.0), pySigma, [its SQLite backend](https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0), EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
 
 **Digital forensics** · I fixed a [Realm parser](https://github.com/kalink0/crush-forensics/pull/248) that could shift values by one row and report an extra record. The [iLEAPP and ALEAPP maintainer adopted my fix and test database in both tools](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058). The same maintainer [merged my evidence path fix across five LEAPP tools](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014).
 
@@ -23,7 +23,7 @@ I contributed **[34 merged changes across 23 security projects](https://github.c
 
 **Microsoft** · My [merged MSTICPy fix](https://github.com/microsoft/msticpy/pull/974) restored all 840 distinct values in a network traffic chart that showed only two. My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96), [incident graphs](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [6 open PRs across 4 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [83 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [85 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 

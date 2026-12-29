@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **199 pull requests across 99 public repositories**. For 83 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **201 pull requests across 99 public repositories**. For 85 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -204,6 +204,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#721 · Grouping events by tenant and service across nested lists and flat fields](https://github.com/SigmaHQ/pySigma/pull/721#pullrequestreview-6527199968) · [Author update](https://github.com/SigmaHQ/pySigma/pull/721#issuecomment-8147737528) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/28b7a94fdad43a28773da987197485341107c4bf)
 - [#724 · Preserving case-sensitive matches when mapping and reloading rule values](https://github.com/SigmaHQ/pySigma/pull/724#pullrequestreview-6530945101)
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
+- [#745 · Preventing repeated rules from changing shared selection data after a reset](https://github.com/SigmaHQ/pySigma/pull/745#pullrequestreview-6540049959)
+- [#747 · Case-sensitive matching after placeholder expansion and regular expression conversion](https://github.com/SigmaHQ/pySigma/pull/747#pullrequestreview-6541521309) · [Author reply](https://github.com/SigmaHQ/pySigma/pull/747#issuecomment-8178157899)
 
 **SigmaHQ · Elasticsearch**
 
@@ -232,6 +234,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **OpenSearch · Python client**
 
 - [#1125 · Serializing timestamps in zero-dimensional NumPy arrays](https://github.com/opensearch-project/opensearch-py/pull/1125#pullrequestreview-6446620034) · [Author update](https://github.com/opensearch-project/opensearch-py/pull/1125#issuecomment-8090679365) · [Implementation](https://github.com/opensearch-project/opensearch-py/commit/69ba03973ca1ac7cc5720bfe504ba7624e653f9f)
+- [#1132 · Keeping documents paired with the right errors when bulk retries mix deletes and updates](https://github.com/opensearch-project/opensearch-py/pull/1132#pullrequestreview-6540052552) · [Author update](https://github.com/opensearch-project/opensearch-py/pull/1132#issuecomment-8179245283) · [Regression test](https://github.com/opensearch-project/opensearch-py/commit/fc4d6892513c9bc6f53849baea476688676c805f)
 
 **OpenSearch · Security Analytics**
 
@@ -261,7 +264,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **OpenCTI · MITRE ATT&CK**
 
-- [#9103 · ATT&CK detection links to techniques missing from the imported bundle](https://github.com/OpenCTI-Platform/connectors/pull/9103#pullrequestreview-6523891478)
+- [#9103 · ATT&CK detection links to techniques missing from the imported bundle](https://github.com/OpenCTI-Platform/connectors/pull/9103#pullrequestreview-6523891478) · [Author update](https://github.com/OpenCTI-Platform/connectors/pull/9103#issuecomment-8179896203) · [Fix and regression test](https://github.com/OpenCTI-Platform/connectors/commit/fb004213f21fb9f1e7de8c31de3c8980bd32a9c3)
 
 **OpenCTI · Recorded Future**
 
@@ -433,6 +436,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1320 · Missing separators after labels in OpenMetrics native histograms](https://github.com/prometheus/client_python/pull/1320#pullrequestreview-6533207249) · [Author update](https://github.com/prometheus/client_python/pull/1320#issuecomment-8166560995) · [Fix and regression tests](https://github.com/prometheus/client_python/commit/d21fc9e5948cdc168c7353dbe6cbb698e3f0b91c)
 - [#1321 · Keeping histogram sums and counts consistent when bucket bounds change](https://github.com/prometheus/client_python/pull/1321#pullrequestreview-6527177349) · [Author update](https://github.com/prometheus/client_python/pull/1321#issuecomment-8158515231) · [Regression test](https://github.com/prometheus/client_python/commit/074a614638a58b43ec878601cceded99fbd2b5d8)
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
+- [#1325 · Checking that the OpenMetrics response body matches the version in its header](https://github.com/prometheus/client_python/pull/1325#pullrequestreview-6541529354)
 
 **Prometheus · Common**
 
@@ -525,12 +529,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [opensearch-project/opensearch-py #1132](https://github.com/opensearch-project/opensearch-py/pull/1132)
-- [SigmaHQ/pySigma #745](https://github.com/SigmaHQ/pySigma/pull/745)
-
 <!-- /recent-reviews -->
 
 ---

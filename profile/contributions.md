@@ -2,13 +2,13 @@
 
 # Open-source contributions
 
-I authored **[64 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 38 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[65 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 39 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Monitoring](#monitoring-infrastructure) · [Early collaborations](#early-collaborations)
 
 ## Security tools
 
-**34 changes merged across 23 projects**. I authored 30 of these changes and co-authored 4.
+**35 changes merged across 24 projects**. I authored 31 of these changes and co-authored 4.
 
 ### In public releases
 
@@ -47,6 +47,7 @@ Large software bills of materials could exceed SQLite’s limit on parameters in
 
 ### Static analysis and software inventory
 
+- **[Package URL for Python #249](https://github.com/package-url/packageurl-python/pull/249)** · Fixed GitLab URL conversion so projects in nested subgroups retain their full namespace, name and version. [CycloneDX’s Python library](https://github.com/CycloneDX/cyclonedx-python-lib/blob/fd65ea7028e33a8ceb56b9404644f2605c481128/pyproject.toml#L73) uses this package for software inventories.
 - **[gosec #1875](https://github.com/securego/gosec/pull/1875)** · Reduced false alarms in the Go redirect checker for destinations that start with a fixed local path. [Released in v2.31.0](https://github.com/securego/gosec/releases/tag/v2.31.0).
 - **[Trail of Bits · It Depends #312](https://github.com/trailofbits/it-depends/pull/312)** · Preserved the target package of an npm alias when saving and reopening dependency graphs in SQLite.
 
@@ -88,7 +89,7 @@ I have **6 open PRs across 4 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[199 pull requests across 99 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 83 of those PRs.
+I reviewed **[201 pull requests across 99 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 85 of those PRs.
 
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
 - **Elastic Integrations** · I [reproduced a restart that skipped unread indicators](https://github.com/elastic/integrations/pull/23035#pullrequestreview-6373626457). The author [kept the original start time until the last page](https://github.com/elastic/integrations/pull/23035#issuecomment-8035957724) and [added a test for a failed second page](https://github.com/elastic/integrations/pull/23035#discussion_r5047665819).

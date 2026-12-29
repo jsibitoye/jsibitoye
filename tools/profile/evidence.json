@@ -17,6 +17,7 @@
     "SigmaHQ/pySigma-backend-sqlite#25",
     "MISP/PyMISP#1529",
     "protobom/storage#146",
+    "package-url/packageurl-python#249",
     "Velocidex/evtx#46",
     "EricZimmerman/evtx#282",
     "ForensicArtifacts/artifacts#689",
