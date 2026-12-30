@@ -114,7 +114,7 @@ I reviewed **[205 pull requests across 100 public repositories](./reviews.md)**.
 
 **Plaso · FAT timestamps** · I [checked the libfsfat date function in isolation](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7836722661) at three times on every valid FAT date. The reporter [independently confirmed the fix in all 140,253 cases](https://github.com/log2timeline/plaso/issues/5616#issuecomment-7907890400). The [libfsfat 20261226 prerelease](https://github.com/libyal/libfsfat/releases/tag/20261226) includes [Joachim Metz’s fix](https://github.com/libyal/libfsfat/commit/83f330af371f6c2524d03d7563321a142c8e74d9).
 
-**TrueNAS JBOD UI · History cache** · I [reported a test that missed a changed file in 4 of 20 runs](https://github.com/gcs8/truenas-jbod-ui/pull/1885#issuecomment-7991538342). The maintainer [credited my report in issue #2123](https://github.com/gcs8/truenas-jbod-ui/issues/2123). A contributor [proposed waiting for the file’s change time to advance](https://github.com/gcs8/truenas-jbod-ui/pull/2239) and reported no failures in 400 runs with the revised test.
+**TrueNAS JBOD UI · History cache** · I [reported a test that missed a changed file in 4 of 20 runs](https://github.com/gcs8/truenas-jbod-ui/pull/1885#issuecomment-7991538342). The maintainer [credited my report in issue #2123](https://github.com/gcs8/truenas-jbod-ui/issues/2123). On December 30, 2026, the maintainer [merged a fix](https://github.com/gcs8/truenas-jbod-ui/commit/64f57fb0a5aa328436cccc245540ef07d2c92132) that waits for the file’s change time to advance. The [contributor reported no failures in 400 runs](https://github.com/gcs8/truenas-jbod-ui/pull/2239) with the revised test.
 
 ## Standards discussion
 

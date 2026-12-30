@@ -313,7 +313,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Google · Timesketch**
 
-- [#3927 · Concurrent workers marking data sources ready before locking the timeline](https://github.com/google/timesketch/pull/3927#pullrequestreview-6446752074)
+- [#3927 · Two workers requesting analysis for the same timeline despite a row lock](https://github.com/google/timesketch/pull/3927#pullrequestreview-6446752074) · [Author reply](https://github.com/google/timesketch/pull/3927#issuecomment-8224989209) · [Credited report](https://github.com/google/timesketch/issues/3970#issuecomment-8224988585)
 
 **Dissect · FAT**
 
