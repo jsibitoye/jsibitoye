@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 88 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **205 pull requests across 100 public repositories**. For 89 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -342,7 +342,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#5516 · Event ordering during the repeated hour](https://github.com/log2timeline/plaso/pull/5516#pullrequestreview-6343526790) · [Author reply](https://github.com/log2timeline/plaso/pull/5516#issuecomment-8048053331)
 - [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270) · [Merged wording and tests](https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b)
 - [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
-- [#5596 · Preserving YARN caller signatures without carrying them into the next audit record](https://github.com/log2timeline/plaso/pull/5596#pullrequestreview-6543552141)
+- [#5596 · Preserving YARN caller signatures without carrying them into the next audit record](https://github.com/log2timeline/plaso/pull/5596#pullrequestreview-6543552141) · [Author update](https://github.com/log2timeline/plaso/pull/5596#issuecomment-8209567270) · [Regression test](https://github.com/log2timeline/plaso/commit/8aec08941a471d8a80deb07355199696542785b1)
 
 ## Monitoring and infrastructure
 

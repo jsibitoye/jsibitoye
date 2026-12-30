@@ -25,7 +25,7 @@ I contributed **[36 merged changes across 25 security projects](https://github.c
 
 **Microsoft** · My [merged MSTICPy fix](https://github.com/microsoft/msticpy/pull/974) restored all 840 distinct values in a network traffic chart that showed only two. My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96), [incident graphs](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [6 open PRs across 4 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [88 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [89 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 
