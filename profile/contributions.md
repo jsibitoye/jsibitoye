@@ -2,7 +2,7 @@
 
 # Open-source contributions
 
-I authored **[66 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 40 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
+I authored **[67 merged public pull requests](https://github.com/search?q=author%3Ajsibitoye+is%3Apr+is%3Apublic+is%3Amerged&type=pullrequests)**. 41 were merged by external projects and 26 in my own repositories. I count co-authored changes in maintainers’ PRs separately below.
 
 [Security tools](#security-tools) · [CISA](#cisa) · [Microsoft](#microsoft) · [Reviews](#code-reviews) · [My repositories](#my-repositories) · [Monitoring](#monitoring-infrastructure) · [Early collaborations](#early-collaborations)
 
@@ -171,6 +171,11 @@ I reviewed **[205 pull requests across 100 public repositories](./reviews.md)**.
 **[Fluentd Prometheus plugin #285](https://github.com/fluent/fluent-plugin-prometheus/pull/285)** · I fixed the exporter so it keeps reporting metrics when an output counter resets after a Fluentd reload. The [maintainer tested the fix](https://github.com/fluent/fluent-plugin-prometheus/pull/285#pullrequestreview-6538436278) with two Prometheus client versions and [merged it](https://github.com/fluent/fluent-plugin-prometheus/commit/2ecd421b4f207b1bcb7dd9c940c92d0b79576780).
 
 <!-- recent-merges -->
+
+## Additional merged pull requests
+
+- [grafana/alerting #811](https://github.com/grafana/alerting/pull/811)
+
 <!-- /recent-merges -->
 
 ## Early collaborations
