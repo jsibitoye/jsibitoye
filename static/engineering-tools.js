@@ -70,7 +70,7 @@
     };
     if (v6) {
       out.facts.push(["Prefix bits", prefix], ["Remaining bits", 128 - prefix]);
-      out.note = "IPv6 has no broadcast address. This is the size of the entire block. Address assignment depends on the link and its reserved addresses.";
+      out.note = "IPv6 has no broadcast. Totals include any reserved addresses.";
     } else {
       const special = prefix >= 31;
       out.facts.push(["Subnet mask", show4((1n << 32n) - count)],
@@ -80,7 +80,7 @@
           show4(special ? start : start + 1n) + " – " + show4(special ? end : end - 1n)]);
       out.note = prefix === 32 ? "A /32 specifies one IPv4 address." :
         prefix === 31 ? "Both addresses are endpoints on an RFC 3021 point-to-point link." :
-        "Conventional sizing reserves the network and broadcast addresses. Special-use ranges and local policies can limit assignments further.";
+        "Host slots exclude network and broadcast addresses. Local reservations may reduce them further.";
     }
     return out;
   }
@@ -116,8 +116,8 @@
     return {
       title: fmt(b.count - BigInt(needed)) + " unallocated addresses",
       facts: [["Pool size", fmt(b.count)], ["Assigned to VLANs", fmt(needed)]],
-      table: [["VLAN", "Subnet", "Gateway", "Endpoints", "Spare slots"], plan],
-      note: "Each subnet reserves its network, gateway and broadcast addresses. Spare slots are inside assigned subnets. Validate local VLAN reservations and approved inter-zone policies before deployment."
+      table: [["VLAN", "Subnet", "Gateway", "Hosts", "Spare"], plan],
+      note: "Each subnet reserves a network address, gateway and broadcast. Spare slots are within assigned subnets."
     };
   }
 
@@ -134,12 +134,12 @@
         ["Mated pairs", v.pairs + " × " + v.pairLoss + " dB", fmt(connections) + " dB"],
         ["Splices", v.joints + " × " + v.jointLoss + " dB", fmt(splices) + " dB"]
       ]],
-      note: "Remaining margin equals minimum launch power minus receiver sensitivity, path loss and reserve. Check overload, dispersion, wavelength and measured insertion loss separately."
+      note: "Margin = budget − path loss − reserve. Check overload, dispersion, wavelength and measured loss separately."
     };
   }
 
   function latency({ packets, base, jitter, loss, seed }) {
-    if (jitter > base) fail("Keep the jitter at or below the base round-trip time to avoid negative delays.");
+    if (jitter > base) fail("Jitter cannot exceed the base round-trip time.");
     let state = seed;
     // Fixed-seed linear congruential generator for reproducible teaching samples.
     function draw() {
@@ -162,7 +162,7 @@
     return {
       title: fmt(+((packets - n) / packets * 100).toFixed(2)) + "% observed loss",
       facts, trace: trace.slice(0, 100),
-      note: "Each simulated packet has the same loss probability. Delay varies uniformly around the base. Only replies count toward the mean and nearest-rank 95th percentile. Change the seed for a different sample."
+      note: "Uniform jitter and fixed loss probability. Only replies count toward the mean and 95th percentile."
     };
   }
 
@@ -173,8 +173,8 @@
       title: score + " / 25",
       facts: [["Likelihood × impact", likelihood + " × " + impact],
         ["Illustrative priority", riskBand(score)]],
-      matrix: { likelihood, impact },
-      note: "1–4 low, 5–9 moderate, 10–15 high, 16–25 urgent. These example bands help order a discussion. Consider severe consequences separately, even for rare events."
+      matrix: { likelihood: Number(likelihood), impact: Number(impact) },
+      note: "1–4 low · 5–9 moderate · 10–15 high · 16–25 urgent. Review severe impacts even for rare events."
     };
   }
 
@@ -219,7 +219,7 @@
       title: utc(ticks),
       facts: [["Unix seconds", decimal(ticks, SECOND)], ["Unix milliseconds", decimal(ticks, MS)],
         ["Windows FILETIME", ticks < -WIN_EPOCH ? "Before 1601" : String(ticks + WIN_EPOCH)]],
-      note: "FILETIME counts 100 ns intervals from 1601-01-01 UTC. Some systems reserve zero or other values for missing times. Verify source semantics before treating any conversion as an event."
+      note: "FILETIME counts 100 ns ticks since 1601-01-01 UTC. Zero can signify a missing value."
     };
   }
 
@@ -241,30 +241,30 @@
       table: [["Source line", "UTC time", "Event", "Gap (s)"], ordered.map((e, i) => [
         e.i + 1, e.when, e.name, i ? decimal(e.t - ordered[i - 1].t, SECOND) : "—"
       ])],
-      note: "Equal timestamps retain the input order. A shared timestamp cannot establish causality. Check clock drift, time precision and delays in collection."
+      note: "Ties keep input order. Check clock drift and collection delays before inferring cause."
     };
   }
 
   const controls = {
     "Identity and access": [
-      "Privileged accounts use multi-factor authentication.",
-      "A named owner reviews roles and removes unused privileges.",
-      "Workloads use short-lived identities where supported."
+      "Privileged accounts use multi-factor authentication",
+      "A role owner removes unused access",
+      "Workloads use short-lived identities where possible"
     ],
     "Data protection": [
-      "Owners have reviewed public access and documented exceptions.",
-      "Storage and transport encryption match the data classification.",
-      "Access to encryption keys is limited and reviewed."
+      "Public access exceptions are documented",
+      "Encryption matches the data classification",
+      "Key access is restricted and reviewed"
     ],
     "Logging and response": [
-      "Administrative activity reaches a protected audit log.",
-      "Retention matches the investigation window and applicable policy.",
-      "A test alert reached the person responsible for responding."
+      "Admin actions reach protected audit logs",
+      "Retention meets policy and investigation needs",
+      "A test alert reached the responder"
     ],
     "Recovery": [
-      "Critical data has a backup protected from routine changes.",
-      "A recent restore was tested against recovery goals.",
-      "A named owner keeps the incident plan and contact list current."
+      "Critical backups are protected against changes",
+      "A restore met recovery goals",
+      "An owner maintains the incident plan and contacts"
     ]
   };
   function cloud(checked) {
@@ -275,7 +275,7 @@
     return {
       title: done + " of " + count + " verified",
       progress: [done, count],
-      note: next ? "Next to review — " + next : "Record evidence and set a review date in your own system. Completing a checklist cannot certify a secure configuration."
+      note: next ? "" + next : "Record the evidence and schedule a follow-up. This review cannot certify compliance."
     };
   }
 
@@ -287,45 +287,45 @@
   const scales = (key, label, value, entries) =>
     select(key, label, value, entries.map((s, i) => [String(i + 1), (i + 1) + " · " + s]));
   const specs = {
-    subnet: { action: "Calculate subnet", run: subnet, fields: [
-      text("block", "IP address and prefix length", "192.0.2.73/26", "For IPv6, try 2001:db8:4::20/64.")
+    subnet: { noteLabel: "Address rules", label: "Network address", action: "Calculate", run: subnet, fields: [
+      text("block", "IP address / prefix", "192.0.2.73/26")
     ] },
-    vlan: { action: "Plan subnets", run: vlan, fields: [
-      text("pool", "IPv4 address pool", "10.77.0.0/22", "Use the base network address and prefix."),
-      text("zones", "VLANs", "10, Staff, 40\n20, Guest, 120\n30, Equipment, 12", "One zone per line. Enter the VLAN ID, label and endpoint count separated by commas. Use fictional labels.", true)
+    vlan: { noteLabel: "Reserved addresses", label: "Allocation", action: "Plan subnets", run: vlan, fields: [
+      text("pool", "IPv4 network / prefix", "10.77.0.0/22"),
+      text("zones", "VLANs", "10, Staff, 40\n20, Guest, 120\n30, Equipment, 12", "ID, name, endpoints · one per line", true)
     ] },
-    fiber: { action: "Calculate margin", run: fiber, fields: [
-      num("tx", "Minimum transmit power (dBm)", -3, -100, 100),
-      num("rx", "Receiver sensitivity (dBm)", -18, -100, 100),
+    fiber: { noteLabel: "Margin formula", label: "Link margin", action: "Calculate margin", run: fiber, fields: [
+      num("tx", "Min. transmit (dBm)", -3, -100, 100),
+      num("rx", "Rx sensitivity (dBm)", -18, -100, 100),
       num("km", "Fiber length (km)", 10, 0, 10000),
       num("rate", "Attenuation (dB/km)", 0.35, 0, 100),
-      num("pairs", "Mated connector pairs", 2, 0, 10000, true),
+      num("pairs", "Connector pairs", 2, 0, 10000, true),
       num("pairLoss", "Loss per pair (dB)", 0.5, 0, 100),
       num("joints", "Splice count", 4, 0, 10000, true),
       num("jointLoss", "Loss per splice (dB)", 0.1, 0, 100),
-      num("reserve", "Engineering reserve (dB)", 3, 0, 100)
+      num("reserve", "Reserve (dB)", 3, 0, 100)
     ] },
-    latency: { action: "Run simulation", run: latency, fields: [
+    latency: { noteLabel: "Simulation settings", label: "Simulation", action: "Run simulation", run: latency, fields: [
       num("packets", "Packets sent", 100, 1, 10000, true),
-      num("base", "Base round-trip time (ms)", 30, 0, 60000),
-      num("jitter", "Delay variation (± ms)", 8, 0, 60000),
-      num("loss", "Loss probability (%)", 2, 0, 100),
+      num("base", "Base RTT (ms)", 30, 0, 60000),
+      num("jitter", "Jitter (± ms)", 8, 0, 60000),
+      num("loss", "Packet loss (%)", 2, 0, 100),
       num("seed", "Sample seed", 42, 0, 4294967295, true)
     ] },
-    risk: { action: "Calculate priority", run: risk, fields: [
+    risk: { noteLabel: "Priority bands", label: "Risk score", action: "Show score", run: risk, fields: [
       scales("likelihood", "Likelihood", 3, ["Rare", "Unlikely", "Possible", "Likely", "Almost certain"]),
       scales("impact", "Impact", 4, ["Negligible", "Minor", "Moderate", "Major", "Severe"])
     ] },
-    timeline: { action: "Order events", run: timeline, fields: [
-      text("events", "Events", "2025-01-01T00:00:08Z | Review started\n2024-12-31T18:00:00-06:00 | Alert created\n2025-01-01T01:00:03+01:00 | Alert delivered", "Use one timestamp and label per line with a | separator. Include seconds and an explicit offset. Use invented examples only.", true)
+    timeline: { noteLabel: "Tied events", label: "UTC timeline", action: "Order events", run: timeline, fields: [
+      text("events", "Events", "2025-01-01T00:00:08Z | Review started\n2024-12-31T18:00:00-06:00 | Alert created\n2025-01-01T01:00:03+01:00 | Alert delivered", "Time with offset | Event · one per line", true)
     ] },
-    timestamp: { action: "Convert timestamp", run: timestamp, fields: [
+    timestamp: { noteLabel: "FILETIME notes", label: "UTC time", action: "Convert", run: timestamp, fields: [
       select("type", "Source format", "seconds", [
         ["seconds", "Unix seconds"], ["millis", "Unix milliseconds"], ["filetime", "Windows FILETIME"], ["iso", "ISO 8601 with offset"]
       ]),
-      text("value", "Source timestamp", "1735689600", "Use decimal numbers or an ISO date with seconds and a time zone.")
+      text("value", "Timestamp", "1735689600")
     ] },
-    cloud: { run: cloud }
+    cloud: { label: "Review progress", run: cloud }
   };
 
   function calculate(spec, values) {
@@ -352,23 +352,55 @@
     if (content !== undefined) node.textContent = String(content);
     return node;
   }
+  function svg(tag, attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, String(val));
+    return node;
+  }
+  const paths = {
+    run: "M4 12h16m-7-7 7 7-7 7",
+    reset: "M3 5v6h6M3.4 11a8.5 8.5 0 1 1 2.1 6.9",
+    copy: "M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1",
+    check: "m4 12 5 5L20 6",
+    clock: "M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 7v5l3 2",
+    caret: "m6 9 6 6 6-6",
+    warning: "M12 8v5m0 3v.2M10.3 4a2 2 0 0 1 3.4 0l8.2 14a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3Z"
+  };
+  function icon(name) {
+    const node = svg("svg", { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none",
+      stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round",
+      "aria-hidden": "true", focusable: "false" });
+    node.append(svg("path", { d: paths[name] }));
+    return node;
+  }
+
   function drawTable(headers, rows, title, highlight) {
     const scroll = el("div", "scroller"), tbl = el("table");
     scroll.tabIndex = 0;
     scroll.setAttribute("role", "region");
+    scroll.setAttribute("data-own-work", "");
     scroll.setAttribute("aria-label", title);
     const head = el("thead"), heading = el("tr"), body = el("tbody");
+    // Preserve table navigation when narrow screens stack each record.
+    tbl.setAttribute("role", "table");
+    head.setAttribute("role", "rowgroup");
+    body.setAttribute("role", "rowgroup");
+    heading.setAttribute("role", "row");
     for (const name of headers) {
       const th = el("th", "", name);
       th.scope = "col";
+      th.setAttribute("role", "columnheader");
       heading.append(th);
     }
     head.append(heading);
     for (const [i, data] of rows.entries()) {
       const row = el("tr");
+      row.setAttribute("role", "row");
       for (const [j, cell] of data.entries()) {
         const td = el(j ? "td" : "th", "", cell);
         if (!j) td.scope = "row";
+        td.setAttribute("data-label", headers[j]);
+        td.setAttribute("role", j ? "cell" : "rowheader");
         if (highlight && j) {
           const current = highlight.likelihood === 5 - i && highlight.impact === j;
           td.className = current ? "et-selected" : "et-band-" + riskBand(cell);
@@ -385,12 +417,7 @@
   function drawTrace(trace) {
     const figure = el("figure", "trace");
     const shown = trace.length;
-    figure.append(el("figcaption", "", "First " + shown + (shown === 1 ? " packet" : " packets") + " · bars show RTT, crosses mark loss"));
-    const svg = (tag, attrs) => {
-      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-      for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, String(val));
-      return node;
-    };
+    figure.append(el("figcaption", "", "First " + shown + (shown === 1 ? " packet" : " packets") + " · RTT bars · × lost"));
     const chart = svg("svg", { viewBox: "0 0 600 110", "aria-hidden": "true" });
     const max = Math.max(1, ...trace), step = 600 / shown;
     trace.forEach((v, i) => {
@@ -399,16 +426,32 @@
         chart.append(svg("path", { d: `M${x - 2} 98l4 8m-4 0l4 -8`, class: "et-miss" }));
       } else {
         const width = Math.min(16, step * .7), height = 1 + 99 * v / max;
-        chart.append(svg("rect", { x: x - width / 2, y: 106 - height, width, height, rx: 1 }));
+        chart.append(svg("rect", { x: x - width / 2, y: 106 - height, width, height, rx: 2 }));
       }
     });
     figure.append(chart);
     return figure;
   }
-  function render(target, result) {
+  // Draw the address split directly from the prefix, including /0 and /128.
+  function drawPrefix(title) {
+    const prefix = Number(title.split("/")[1]), bits = title.includes(":") ? 128 : 32;
+    const figure = el("figure", "bits"), labels = el("figcaption");
+    labels.append(el("span", "", prefix + " network bits"), el("span", "", (bits - prefix) + " host bits"));
+    const chart = svg("svg", { viewBox: "0 0 512 " + (bits / 32 * 17), "aria-hidden": "true" });
+    for (let i = 0; i < bits; i++) {
+      chart.append(svg("rect", { x: 16 * (i % 32), y: 17 * Math.floor(i / 32), width: 13, height: 12,
+        rx: 3, class: i < prefix ? "et-network" : "et-host" }));
+    }
+    figure.append(chart, labels);
+    return figure;
+  }
+  function render(target, result, spec) {
     const contents = [el("strong", "answer", result.title)];
+    contents[0].setAttribute("data-own-work", "");
+    if (spec === specs.subnet) contents.push(drawPrefix(result.title));
     if (result.facts) {
       const list = el("dl", "stats");
+      list.setAttribute("data-own-work", "");
       for (const [label, value] of result.facts) {
         const pair = el("div");
         pair.append(el("dt", "", label), el("dd", "", value));
@@ -420,7 +463,7 @@
     if (result.trace) contents.push(drawTrace(result.trace));
     if (result.matrix) {
       const axes = [1, 2, 3, 4, 5];
-      contents.push(el("p", "hint", "Likelihood down the rows · impact across the columns"),
+      contents.push(el("p", "hint", "Likelihood ↑   /   Impact →"),
         drawTable(["L / I", ...axes], [5, 4, 3, 2, 1].map(l => [l, ...axes.map(i => l * i)]), "Priority matrix", result.matrix));
     }
     if (result.progress) {
@@ -428,11 +471,27 @@
       bar.max = result.progress[1];
       bar.value = result.progress[0];
       bar.setAttribute("aria-label", "Checklist completion");
-      contents.push(bar);
+      contents.push(bar, el("span", "kicker", bar.value === bar.max ? "Follow-up" : "Next check"), el("p", "next", result.note));
+    } else {
+      const details = el("details", "note"), summary = el("summary", "", spec.noteLabel);
+      summary.append(icon("caret"));
+      details.append(summary, el("p", "hint", result.note));
+      if (target.querySelector?.("details[open]")) details.open = true;
+      contents.push(details);
     }
-    contents.push(el("p", "hint", result.note));
     target.className = "et-output";
     target.replaceChildren(...contents);
+  }
+
+  // Only the calculated values leave the panel, after an explicit clipboard action.
+  function reportText(result, label) {
+    const lines = [label + ": " + result.title];
+    for (const [name, value] of result.facts || []) lines.push(name + ": " + value);
+    if (result.table) {
+      const [headers, rows] = result.table;
+      lines.push("", ...[headers, ...rows].map(row => row.join(" | ")));
+    }
+    return lines.join("\n");
   }
   function makeInput(field, container) {
     const box = el("div", field.kind === "area" || field.kind === "text" ? "wide" : "field");
@@ -451,7 +510,7 @@
       input.spellcheck = false;
       input.setAttribute("autocapitalize", "off");
       input.maxLength = field.kind === "area" ? 18000 : 128;
-      if (field.kind === "area") input.rows = 5;
+      if (field.kind === "area") input.rows = field.key === "events" ? 6 : 4;
       if (field.kind === "num" && field.min >= 0) input.inputMode = field.whole ? "numeric" : "decimal";
     }
     input.value = String(field.value);
@@ -465,68 +524,186 @@
     container.append(box);
     return input;
   }
-  function makeChecklist(form) {
-    const inputs = [];
+  function makePrefixControl(container, block, run) {
+    const label = el("label", "prefix", "Prefix length");
+    const value = el("span"), range = el("input");
+    label.htmlFor = range.id = "et-prefix";
+    range.type = "range";
+    range.min = "0";
+    label.append(value);
+    const slider = el("div", "slider");
+    slider.append(label, range);
+    container.append(slider);
+    range.addEventListener("input", () => {
+      block.value = block.value.trim().split("/")[0] + "/" + range.value;
+      run();
+    });
+    return title => {
+      range.disabled = !title;
+      if (title) {
+        range.max = title.includes(":") ? "128" : "32";
+        range.value = title.split("/")[1];
+      }
+      value.textContent = title ? "/" + range.value : "—";
+    };
+  }
+
+  function makeChecklist(container) {
+    const inputs = [], tallies = [];
     for (const [name, items] of Object.entries(controls)) {
-      const group = el("fieldset");
-      group.append(el("legend", "", name));
+      const group = el("details", "group"), heading = el("summary", "", name);
+      const count = el("span", "count"), groupChecks = [];
+      group.open = !inputs.length;
+      heading.append(count, icon("caret"));
+      group.append(heading);
+      function tally() {
+        count.textContent = groupChecks.filter(c => c.checked).length + " / " + items.length;
+      }
       for (const item of items) {
         const box = el("input"), label = el("label", "check");
         box.type = "checkbox";
         box.autocomplete = "off";
         label.append(box, el("span", "", item));
         group.append(label);
-        inputs.push(box);
+        groupChecks.push(box);
       }
-      form.append(group);
+      inputs.push(...groupChecks);
+      group.addEventListener("change", tally);
+      tallies.push(tally);
+      tally();
+      container.append(group);
     }
-    return inputs;
+    return { inputs, reset() {
+      inputs.forEach(c => { c.checked = false; });
+      tallies.forEach(tally => tally());
+    } };
   }
 
   function mount(root) {
     const spec = specs[root.dataset.tool];
     if (!spec) return;
-    const form = el("form", "form"), output = el("div", "output"), actions = el("div", "actions");
+    const form = el("form", "form"), editor = el("div", "editor"), actions = el("div", "actions");
+    const panel = el("div", "panel"), head = el("div", "head"), output = el("div", "output");
+    const copy = el("button", "copy"), feedback = el("p", "feedback");
+    const inputs = {}, checklist = !spec.fields;
+    let checks, report, refresh, revert, syncPrefix;
     form.autocomplete = "off";
     output.setAttribute("role", "region");
-    output.setAttribute("aria-label", "Result");
+    output.setAttribute("aria-label", spec.label);
     output.setAttribute("aria-live", "polite");
     output.tabIndex = -1;
-    const inputs = {}, checklist = !spec.fields;
-    let checks;
-    const reset = el("button", "reset", checklist ? "Clear checks" : "Reset example");
-    reset.type = "button";
+    head.append(el("span", "kicker", spec.label));
+    if (!checklist) head.append(copy);
+    panel.append(head, feedback, output);
+    copy.type = "button";
+    copy.setAttribute("aria-label", "Copy result");
+    copy.setAttribute("data-own-work", "");
+    feedback.setAttribute("role", "status");
+    const restoreCopy = () => {
+      clearTimeout(revert);
+      copy.replaceChildren(icon("copy"), el("span", "", "Copy"));
+      feedback.textContent = "";
+      feedback.className = "et-feedback";
+    };
+    copy.addEventListener("click", async () => {
+      if (!report) return;
+      const current = report;
+      try {
+        await navigator.clipboard.writeText(reportText(current, spec.label));
+        if (current !== report) return;
+        copy.replaceChildren(icon("check"), el("span", "", "Copied"));
+        feedback.className = "et-confirm";
+        feedback.textContent = "Result copied";
+      } catch {
+        if (current !== report) return;
+        feedback.className = "et-feedback";
+        feedback.textContent = "Select the result to copy it manually.";
+      }
+      clearTimeout(revert);
+      revert = setTimeout(restoreCopy, 2400);
+    });
+
     function run() {
-      const values = checklist ? checks.map(c => c.checked) :
+      clearTimeout(refresh);
+      restoreCopy();
+      output.setAttribute("aria-busy", "false");
+      const values = checklist ? checks.inputs.map(c => c.checked) :
         Object.fromEntries(spec.fields.map(f => [f.key, inputs[f.key].value]));
       try {
-        render(output, calculate(spec, values));
+        report = calculate(spec, values);
+        render(output, report, spec);
       } catch (err) {
+        report = null;
         output.className = "et-error";
-        output.replaceChildren(el("strong", "", "Check your input"), el("p", "", err.message));
+        const title = el("strong", "", "Check your input");
+        title.append(icon("warning"));
+        output.replaceChildren(title, el("p", "", err.message));
       }
+      syncPrefix?.(report?.title);
+      copy.disabled = !report;
     }
+    const reset = el("button", "reset");
+    reset.append(icon("reset"), el("span", "", checklist ? "Clear checks" : "Reset"));
+    reset.type = "button";
+    reset.title = checklist ? "Clear checks" : "Restore example";
     if (checklist) {
-      form.append(output);
-      checks = makeChecklist(form);
+      checks = makeChecklist(editor);
       form.addEventListener("change", run);
     } else {
       const grid = el("div", "fields");
       for (const field of spec.fields) inputs[field.key] = makeInput(field, grid);
-      form.append(grid);
+      editor.append(grid);
       const primary = el("button", "run", spec.action);
+      primary.append(icon("run"));
       primary.type = "submit";
       actions.append(primary);
-      form.addEventListener("input", () => {
-        if (output.className === "et-pending") return;
+      // Preview settled edits. Enter or the main action shows the result immediately.
+      form.addEventListener("input", event => {
+        if (event?.target?.type === "range") return;
+        clearTimeout(refresh);
+        syncPrefix?.(null);
+        report = null;
+        copy.disabled = true;
         output.className = "et-pending";
-        output.textContent = "Inputs changed. Choose “" + spec.action + "” to refresh the result.";
+        output.setAttribute("aria-busy", "true");
+        refresh = setTimeout(run, 280);
       });
-      if (inputs.type) inputs.type.addEventListener("change", () => {
+      form.addEventListener("change", event => { if (event.target.tagName === "SELECT") run(); });
+      if (inputs.type) {
         const examples = { seconds: "1735689600", millis: "1735689600000", filetime: "133801632000000000", iso: "2025-01-01T00:00:00Z" };
-        if (Object.values(examples).includes(inputs.value.value)) inputs.value.value = examples[inputs.type.value];
-        inputs.value.placeholder = examples[inputs.type.value];
-      });
+        inputs.type.addEventListener("change", () => {
+          if (Object.values(examples).includes(inputs.value.value)) inputs.value.value = examples[inputs.type.value];
+          inputs.value.placeholder = examples[inputs.type.value];
+        });
+        const now = el("button", "now", "Use current time");
+        now.type = "button";
+        now.append(icon("clock"));
+        now.addEventListener("click", () => {
+          const instant = Date.now();
+          inputs.value.value = {
+            seconds: String(instant / 1000), millis: String(instant),
+            filetime: String(BigInt(instant) * MS + WIN_EPOCH), iso: new Date(instant).toISOString()
+          }[inputs.type.value];
+          run();
+        });
+        editor.append(now);
+      }
+      if (inputs.block) {
+        const samples = el("div", "samples");
+        samples.append(el("span", "", "Try"));
+        for (const [name, value] of [["IPv4", "192.0.2.73/26"], ["IPv6", "2001:db8:4::20/64"]]) {
+          const sample = el("button", "sample", name);
+          sample.type = "button";
+          sample.setAttribute("aria-label", "Try " + name + " example");
+          sample.addEventListener("click", () => {
+            inputs.block.value = value;
+            run();
+          });
+          samples.append(sample);
+        }
+        editor.append(samples);
+        syncPrefix = makePrefixControl(editor, inputs.block, run);
+      }
     }
     form.addEventListener("submit", event => {
       event.preventDefault();
@@ -534,7 +711,7 @@
       output.focus();
     });
     reset.addEventListener("click", () => {
-      if (checklist) checks.forEach(c => { c.checked = false; });
+      if (checklist) checks.reset();
       else {
         for (const f of spec.fields) inputs[f.key].value = String(f.value);
         if (inputs.type) inputs.value.placeholder = "";
@@ -543,8 +720,9 @@
       if (checklist) output.focus();
     });
     actions.append(reset);
-    form.append(actions);
-    if (!checklist) form.append(output);
+    editor.append(actions);
+    if (checklist) form.append(panel, editor);
+    else form.append(editor, panel);
     root.replaceChildren(form);
     run();
   }

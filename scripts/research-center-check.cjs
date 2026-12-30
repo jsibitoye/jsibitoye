@@ -465,6 +465,13 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
   assert.ok(new Set(entries).size>=count,section+" catalog incomplete");
   if(section==="tools"){
     const search=page.getByRole("searchbox",{name:"Find a tool"});
+    await page.keyboard.press("/");
+    assert.equal(await search.evaluate(el=>el===document.activeElement),false);
+    await page.keyboard.press("Control+/");
+    assert.equal(await search.evaluate(el=>el===document.activeElement),true);
+    await search.fill("wifi");
+    assert.equal(await page.locator(".td-entry:visible a").getAttribute("href"),"/tools/speed-test/");
+    assert.equal(await page.locator(".td-entry .tk-art").count(),entries.length);
     await search.fill("file integrity");
     assert.equal(await page.locator(".td-entry:visible").count(),1);
     assert.equal(await page.locator(".td-entry:visible a").getAttribute("href"),"/tools/file-integrity/");
@@ -491,6 +498,12 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
       const id=await tool.getAttribute("data-tool");
       assert.equal(dest,base+id+"/");
       assert.ok(await tool.locator(".et-answer").isVisible(),dest);
+      const help=page.locator(".tk-help");
+      assert.equal(await help.locator(".hb-copy").isVisible(),false);
+      await help.locator("summary").click();
+      assert.ok(await help.locator(".hb-copy").isVisible());
+      await checkLayout(320);
+      await help.locator("summary").click();
       if(examples[id])assert.equal(await tool.locator(".et-answer").innerText(),examples[id],dest);
       if(id==="file-integrity"){
         const requests=[];const track=request=>requests.push(request.url());
@@ -541,18 +554,54 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
         assert.equal((await fs.stat(path.join(root,"tools/speed-test/probe-small.bin"))).size,1024);
         assert.equal((await fs.stat(path.join(root,"tools/speed-test/probe-download.bin"))).size,2*1024*1024);
         page.on("request",track);
-        await tool.locator("#nw-run").click();
+        const startButton=tool.locator("#nw-run");
+        const start=Date.now();
+        assert.equal(await page.locator('[data-mode="standard"]').getAttribute("aria-pressed"),"true");
+        assert.match(await tool.locator("#sp-limit").innerText(),/24 MiB/);
+        assert.equal(await tool.locator("#sp-rate").innerText(),"—");
+        await startButton.click();
         await tool.getByText("Test complete",{exact:true}).waitFor({timeout:30000});
-        assert.match(await tool.locator(".nw-metrics").innerText(),/6 \/ 6/);
+        assert.ok(Date.now()-start>=7000,"Sampling must span a real time window");
+        const sampleCount=await tool.locator("#sp-dots circle").count();
+        assert.ok([8,11].includes(sampleCount));
+        assert.equal(await tool.locator("#sp-samples").innerText(),sampleCount+" / "+sampleCount);
+        assert.match(await tool.locator("#sp-quality").innerText(),/^(Stable|Variable)/);
+        assert.match(await tool.locator(".nw-metrics").innerText(),/\d+\.\d+ ms/);
         assert.equal(await tool.locator("#nw-copy").isEnabled(),true);
-        assert.deepEqual(requests,[...Array(4).fill(["GET","/tools/speed-test/probe-small.bin"]),...Array(2).fill(["GET","/tools/speed-test/probe-download.bin"])]);
-        page.off("request",track);
+        assert.equal(await tool.locator("#sp-sweep").isVisible(),false);
+        const small=["GET","/tools/speed-test/probe-small.bin"];
+        const big=["GET","/tools/speed-test/probe-download.bin"];
+        assert.deepEqual(requests,[small,big,...Array(8).fill(small),...Array(sampleCount).fill(big)]);
         await checkLayout(320);
+        const first=await tool.locator("#sp-rate").innerText();
+        assert.ok(parseFloat(first)>0);
+        await startButton.click();
+        await tool.getByText("Stop test",{exact:true}).click();
+        await tool.getByText("Test stopped",{exact:true}).waitFor();
+        assert.equal(await tool.locator("#sp-rate").innerText(),first);
+        assert.match(await tool.locator("#sp-quality").innerText(),/previous result/i);
+        await page.locator('[data-mode="quick"]').click();
+        assert.match(await tool.locator("#sp-limit").innerText(),/10 MiB/);
+        assert.equal(await tool.locator("#sp-rate").innerText(),"—");
+        requests.length=0;
+        await startButton.click();
+        await tool.getByText("Test complete",{exact:true}).waitFor({timeout:30000});
+        assert.deepEqual(requests,[small,big,...Array(5).fill(small),...Array(4).fill(big)]);
+        assert.equal(await tool.locator("#sp-comparison").isVisible(),false);
+        page.off("request",track);
         await page.route("**/tools/speed-test/probe-download.bin",route=>route.abort());
-        await tool.locator("#nw-run").click();
-        await tool.getByText("Partial result",{exact:true}).waitFor({timeout:30000});
-        assert.match(await tool.locator(".nw-metrics").innerText(),/Unavailable/);
+        await startButton.click();
+        await tool.getByText("Too few samples",{exact:true}).waitFor({timeout:30000});
+        assert.equal(await tool.locator("#sp-rate").innerText(),"—");
+        assert.match(await tool.locator("#sp-report").textContent(),/Unavailable/);
+        assert.equal(await tool.locator("#sp-comparison").isVisible(),false);
         await page.unroute("**/tools/speed-test/probe-download.bin");
+        await startButton.click();
+        await tool.getByText("Test complete",{exact:true}).waitFor({timeout:30000});
+        assert.match(await tool.locator("#sp-comparison").innerText(),/Previous run/);
+        await page.locator('[data-mode="standard"]').click();
+        assert.equal(await tool.locator("#sp-rate").innerText(),first);
+        await checkLayout(320);
       }
       if(id==="ip-whois"||id==="honeypot-planner"){
         const requests=[];const track=request=>requests.push(request.url());
@@ -581,11 +630,16 @@ for(const [section,count] of Object.entries({"guides":10,"case-studies":6,"tools
         await tool.locator("#nw-clear").click();assert.equal(await tool.locator("#nw-status").innerText(),"Ready");
       }
       if(id==="subnet"){
+        await tool.locator("#et-prefix").fill("28");
+        assert.equal(await tool.locator(".et-answer").innerText(),"192.0.2.64/28");
         await tool.locator("#et-block").fill("2001:db8:4::20/64");
         await tool.locator(".et-run").click();
         assert.equal(await tool.locator(".et-answer").innerText(),"2001:db8:4::/64");
         await tool.locator(".et-reset").click();
         assert.equal(await tool.locator(".et-answer").innerText(),examples.subnet);
+      }
+      if(id==="risk"){
+        assert.equal(await tool.locator(".et-selected").innerText(),"12");
       }
       if(id==="cloud"){
         await tool.locator('input[type=checkbox]').first().check();

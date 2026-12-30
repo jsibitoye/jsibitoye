@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import nw from '../static/network-workbench.js';
+import speed from '../static/speed-engine.js';
 test('measurement arithmetic, failure handling, jitter and sample median',()=>{
-  assert.equal(nw.median([7,3,5,1]),4);
-  assert.equal(nw.median([]),null);
-  assert.equal(nw.jitter([10,20,15]),7.5);
-  assert.equal(nw.jitter([10,null,15]),null);
-  assert.equal(nw.jitter([10]),null);
-  const full=nw.summarize([10,20,15,15],[{bytes:nw.payloadBytes,ms:1000},{bytes:nw.payloadBytes,ms:2000}]);
+  assert.equal(speed.median([7,3,5,1]),4);
+  assert.equal(speed.median([]),null);
+  assert.equal(speed.jitter([10,20,15]),7.5);
+  assert.equal(speed.jitter([10,null,15]),null);
+  assert.equal(speed.jitter([10]),null);
+  const full=speed.summarize([10,20,15,15],[{bytes:speed.payloadBytes,ms:1000},{bytes:speed.payloadBytes,ms:2000}]);
   assert.equal(full.latency,15);assert.equal(full.download,12.582912);
   assert.equal(full.probeSuccess,4);assert.equal(full.downloadSuccess,2);
-  const partial=nw.summarize([10,null,null,20],[null,{bytes:20,ms:100},{bytes:nw.payloadBytes,ms:0}]);
+  const partial=speed.summarize([10,null,null,20],[null,{bytes:20,ms:100},{bytes:speed.payloadBytes,ms:0}]);
   assert.equal(partial.jitter,null);assert.equal(partial.download,null);assert.equal(partial.probeSuccess,2);
 });
 test('valid IPv4 special ranges and ordinary unicast',()=>{

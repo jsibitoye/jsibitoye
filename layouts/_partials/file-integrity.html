@@ -1,55 +1,85 @@
-<section id="engineering-tool" data-tool="file-integrity" class="fi" aria-label="File integrity workspace">
-  <noscript>Enable JavaScript to calculate checksums or compare files locally.</noscript>
+<section id="engineering-tool" data-tool="file-integrity" class="fi" aria-label="File integrity">
+  <noscript>Enable JavaScript to check files locally.</noscript>
   <div id="fi-app" hidden>
-    <div class="fi-toolbar">
-      <div class="fi-modes" role="group" aria-label="Choose operation">
-        <button type="button" data-fi-mode="files" aria-pressed="true">Files</button>
-        <button type="button" data-fi-mode="text" aria-pressed="false">Text</button>
-        <button type="button" data-fi-mode="compare" aria-pressed="false">Compare</button>
-      </div>
-      <span class="fi-private">{{ partial "icon.html" "shield" }} Local processing</span>
-    </div>
     <div class="fi-layout">
       <form id="fi-form" class="fi-input">
+        <div class="fi-modes" role="group" aria-label="Choose input">
+          <button type="button" data-fi-mode="files" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13 3v6h6M9 13h6M9 17h4"/></svg>
+            Files
+          </button>
+          <button type="button" data-fi-mode="text" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h16v3M12 5v14M8 19h8"/></svg>
+            Text
+          </button>
+          <button type="button" data-fi-mode="compare" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+            Compare
+          </button>
+        </div>
         <fieldset id="fi-fields">
-          <legend id="fi-legend">File checksums</legend>
+          <legend class="sr-only" id="fi-legend">File checksums</legend>
           <div id="fi-files-panel">
             <label class="fi-drop" id="fi-drop" for="fi-files">
-              <span class="fi-drop-title">Select or drop files</span>
-              <span>Up to 20 files · 128 MiB each</span>
-              <input id="fi-files" type="file" multiple aria-describedby="fi-selection">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h6l4 4h8a2 2 0 0 1 2 2v1M4 14h24a1 1 0 0 1 1 1l-2 10q-.3 1.5-2 1.5H7Q5.3 26.5 5 25L3 15a1 1 0 0 1 1-1Z"/><path d="M13 20h6m-3-3v6"/></svg>
+              <span class="fi-drop-title">Choose or drop files</span>
+              <span>Up to 20 files · 128 MiB each · 512 MiB total</span>
+              <input id="fi-files" class="sr-only" type="file" multiple aria-describedby="fi-selection">
             </label>
             <p id="fi-selection" class="fi-note" aria-live="polite">No files selected</p>
           </div>
           <div id="fi-text-panel" hidden>
             <div class="fi-label-row"><label for="fi-text">Text (UTF-8)</label><button id="fi-sample" type="button" class="fi-quiet">Try sample</button></div>
-            <textarea id="fi-text" maxlength="200000" rows="5" placeholder="Type or paste text"></textarea>
+            <textarea id="fi-text" maxlength="200000" rows="4" placeholder="Type or paste text"></textarea>
           </div>
           <div id="fi-compare-panel" hidden>
             <label for="fi-left">First file</label><input class="fi-file" id="fi-left" type="file">
             <label for="fi-right">Second file</label><input class="fi-file" id="fi-right" type="file">
-            <p class="fi-note">Exact byte comparison · Up to 2 GiB per file</p>
+            <p class="fi-note">Byte by byte · Up to 2 GiB each</p>
           </div>
           <div id="fi-hash-options">
-            <label for="fi-algorithm">Algorithm</label>
-            <select id="fi-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
-            <label for="fi-expected">Expected checksum <span class="fi-optional">Optional</span></label>
-            <input id="fi-expected" type="text" spellcheck="false" autocomplete="off" maxlength="4096" placeholder="Paste a trusted hexadecimal hash" aria-describedby="fi-expected-help">
-            <p class="fi-note" id="fi-expected-help">Verify one file or text against a trusted checksum.</p>
+            <div><label for="fi-algorithm">Algorithm</label>
+              <select id="fi-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
+            </div>
+            <div><label for="fi-expected">Expected hash <span class="fi-optional">Optional</span></label>
+              <input id="fi-expected" type="text" spellcheck="false" autocomplete="off" maxlength="4096" placeholder="Paste trusted hash" aria-describedby="fi-expected-help">
+              <span id="fi-expected-help" class="sr-only">Verify one file or text against a known checksum.</span>
+            </div>
           </div>
-          <div class="fi-actions"><button type="submit" id="fi-run" class="fi-primary">Calculate hashes</button><button type="button" id="fi-clear" class="fi-quiet">Clear</button></div>
+          <div class="fi-actions">
+            <button type="submit" id="fi-run" class="fi-primary">Calculate hashes</button>
+            <button type="button" id="fi-clear" class="fi-quiet">Clear</button>
+          </div>
         </fieldset>
-        <p id="fi-error" class="fi-error" role="alert" hidden></p>
+        <p id="fi-error" role="alert" class="fi-error" hidden></p>
+        <p class="fi-private">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/><rect x="4" y="10" width="16" height="11" rx="3"/></svg>
+          No uploads
+        </p>
       </form>
-      <div class="fi-output">
-        <div class="fi-result-head"><h2>Results</h2><button id="fi-report" class="fi-quiet" type="button" disabled data-own-work>Copy report</button></div>
-        <p class="et-answer fi-status" id="fi-status" role="status" aria-live="polite">Ready</p>
-        <p id="fi-detail" class="fi-detail">Select files to calculate their fingerprints.</p>
-        <progress id="fi-progress" value="0" max="1" hidden aria-label="Calculation progress"></progress>
+      <section class="fi-output" aria-labelledby="fi-results-heading">
+        <div class="fi-result-head">
+          <h2 id="fi-results-heading">Results</h2>
+          <button id="fi-report" class="fi-quiet" type="button" disabled data-own-work>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6q0-3 3-3h8q2 0 2 1"/></svg>
+            Copy report
+          </button>
+        </div>
+        <div class="fi-state">
+          <svg class="fi-illustration" viewBox="0 0 160 106" aria-hidden="true">
+            <g class="fi-bottom" opacity=".38"><path d="M23 69l57-29 57 29-57 29z" fill="#16594d"/><path d="M23 69H9M151 69h-14M80 98v6M38 77l-13 7M122 77l13 7" stroke-dasharray="2 4"/></g>
+            <path d="M23 55l57-29 57 29-57 29z" fill="#165545" stroke-opacity=".66"/>
+            <g class="fi-top"><path d="M23 40 80 11l57 29-57 29z" fill="#114637"/>
+            <g stroke-width="2.4"><path d="m79 29-13 22m27-22L80 51M63 36h38M59 44h38"/></g>
+            <path d="M33 27l-10-5m104 5 10-5M80 5V2" opacity=".7"/></g>
+          </svg>
+          <p class="et-answer fi-status" id="fi-status" role="status">Ready</p>
+          <p id="fi-detail" class="fi-detail">Choose files to see their hashes.</p>
+          <progress id="fi-progress" value="0" max="1" hidden aria-label="Calculation progress"></progress>
+        </div>
         <div id="fi-results"></div>
         <p id="fi-copy-status" class="fi-note" role="status"></p>
-      </div>
+      </section>
     </div>
-    <div class="fi-foot"><span>Free · No account · No uploads</span><span>Checksums verify integrity, not authenticity.</span></div>
   </div>
 </section>

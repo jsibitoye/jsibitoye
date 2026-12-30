@@ -8,10 +8,14 @@
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
     {{ if and .IsPage (eq .Section "tools") }}
-      {{ if eq .File.ContentBaseName "file-integrity" }}
+      {{ if eq .File.ContentBaseName "speed-test" }}
+      <link rel="stylesheet" href="/speed-test.css?v={{ sha256 (readFile "static/speed-test.css") }}">
+      <script src="/speed-engine.js?v={{ sha256 (readFile "static/speed-engine.js") }}" defer></script>
+      <script src="/speed-test.js?v={{ sha256 (readFile "static/speed-test.js") }}" defer></script>
+      {{ else if eq .File.ContentBaseName "file-integrity" }}
       <link rel="stylesheet" href="/file-integrity.css?v={{ sha256 (readFile "static/file-integrity.css") }}">
       <script src="/file-integrity.js?v={{ sha256 (readFile "static/file-integrity.js") }}" defer></script>
-      {{ else if in (slice "speed-test" "ip-whois" "honeypot-planner") .File.ContentBaseName }}
+      {{ else if in (slice "ip-whois" "honeypot-planner") .File.ContentBaseName }}
       <link rel="stylesheet" href="/file-integrity.css?v={{ sha256 (readFile "static/file-integrity.css") }}">
       <link rel="stylesheet" href="/network-workbench.css?v={{ sha256 (readFile "static/network-workbench.css") }}">
       <script src="/network-workbench.js?v={{ sha256 (readFile "static/network-workbench.js") }}" defer></script>
@@ -19,6 +23,9 @@
       <link rel="stylesheet" href="/engineering-tools.css?v={{ sha256 (readFile "static/engineering-tools.css") }}">
       <script src="/engineering-tools.js?v={{ sha256 (readFile "static/engineering-tools.js") }}" defer></script>
       {{ end }}
+    {{ end }}
+    {{ if eq .Section "tools" }}
+      <link rel="stylesheet" href="/toolkit.css?v={{ sha256 (readFile "static/toolkit.css") }}">
     {{ end }}
     {{ if and .IsSection (eq .Section "tools") }}
       <script src="/tools-directory.js?v={{ sha256 (readFile "static/tools-directory.js") }}" defer></script>

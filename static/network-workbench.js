@@ -1,13 +1,5 @@
 (function(){
   'use strict';
-  const MiB=1024*1024, payloadBytes=2*MiB, probeBytes=1024;
-  const finite=values=>values.filter(n=>Number.isFinite(n)&&n>=0);
-  function median(values){const a=finite(values).sort((x,y)=>x-y),m=Math.floor(a.length/2);return !a.length?null:a.length%2?a[m]:(a[m-1]+a[m])/2;}
-  function jitter(values){return values.length<2||values.some(v=>v===null||!Number.isFinite(v))?null:values.slice(1).reduce((n,v,i)=>n+Math.abs(v-values[i]),0)/(values.length-1);}
-  function summarize(probes,downloads){
-    const speeds=downloads.filter(x=>x&&x.bytes===payloadBytes&&Number.isFinite(x.ms)&&x.ms>0).map(x=>x.bytes*8/x.ms/1000);
-    return {latency:median(probes.filter(x=>x!==null)),jitter:jitter(probes),download:median(speeds),speeds,probeSuccess:probes.filter(x=>x!==null&&Number.isFinite(x)).length,probeTotal:probes.length,downloadSuccess:speeds.length,downloadTotal:downloads.length};
-  }
   function ipv4(input){
     const parts=input.split('.');
     if(parts.length!==4||parts.some(s=>!/^(0|[1-9][0-9]{0,2})$/.test(s)||Number(s)>255))throw Error('Enter a valid IPv4 or IPv6 address.');
@@ -64,56 +56,19 @@
     const tasks={alert:['Review the synthetic alert and its context.','Document whether evidence supports escalation.','Assign a reviewer and record uncertainty.'],timeline:['Arrange events by their synthetic timestamps.','Distinguish an observation from a conclusion.','Document gaps and follow-up questions.'],handoff:['Summarize the simulated incident and evidence references.','Identify open questions and the next responsible role.','Agree on a review checkpoint.']}[goal];
     return {type:'Synthetic tabletop exercise',goal,checked:done.map(x=>safeguards[x]),pending:Object.keys(safeguards).filter(x=>!done.includes(x)).map(x=>safeguards[x]),events:eventTypes.slice(0,count).map((event,i)=>({time:'09:'+String(i*2).padStart(2,'0')+':00Z',event,source:'Synthetic lab record'})),tasks};
   }
-  if(typeof module==='object'&&module.exports){module.exports={median,jitter,summarize,classifyAddress,exercise,payloadBytes,probeBytes};return;}
+  if(typeof module==='object'&&module.exports){module.exports={classifyAddress,exercise};return;}
   const app=document.getElementById('nw-app');if(!app)return;
   const id=document.getElementById('engineering-tool').dataset.tool,$=name=>document.getElementById('nw-'+name);
-  let report=null,previous=null,controller=null;
+  let report=null;
   const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
   const state=(title,description,kind='')=>{$('status').textContent=title;$('status').dataset.kind=kind;$('detail').textContent=description;};
-  function reset(){report=null;$('results').replaceChildren();$('copy').disabled=true;$('copy-status').textContent='';$('error').hidden=true;$('progress').hidden=true;state('Ready',id==='speed-test'?'Start a test to measure the path from your browser to this site.':id==='ip-whois'?'Enter one address. No lookup runs automatically.':'Generate a synthetic tabletop exercise.');}
+  function reset(){report=null;$('results').replaceChildren();$('copy').disabled=true;$('copy-status').textContent='';$('error').hidden=true;$('progress').hidden=true;state('Ready',id==='ip-whois'?'Enter an address to see its type.':'Choose a scenario to begin.');}
   function metricGrid(rows){const grid=make('dl',undefined,'nw-metrics');for(const [label,value] of rows){const cell=make('div');cell.append(make('dt',label),make('dd',value));cell.querySelector('dd').setAttribute('data-own-work','');grid.append(cell);}$('results').append(grid);}
   function section(title,items,ordered=false){const h=make('h3',title,'nw-section');const list=make(ordered?'ol':'ul',undefined,'nw-list');for(const item of items)list.append(make('li',item));$('results').append(h,list);}
-  const display=(n,suffix)=>n===null?'Unavailable':n.toFixed(1)+' '+suffix;
   $('copy').addEventListener('click',async()=>{if(!report)return;try{await navigator.clipboard.writeText(JSON.stringify(report,null,2));$('copy-status').textContent='Report copied.';}catch{$('copy-status').textContent='Clipboard unavailable; select the result text manually.';}});
   function showError(e){$('error').textContent=e.message||'Could not complete the operation.';$('error').hidden=false;state('Could not complete','Check the input or connection and try again.','warn');}
-  async function request(path,expected,signal){
-    const perRequest=new AbortController();const onAbort=()=>perRequest.abort();
-    signal.addEventListener('abort',onAbort,{once:true});if(signal.aborted)perRequest.abort();
-    const timer=setTimeout(()=>perRequest.abort(),12000),start=performance.now();
-    try{const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:perRequest.signal});
-      if(!response.ok)throw Error('Test response failed.');
-      const buffer=await response.arrayBuffer(),ms=performance.now()-start;
-      if(buffer.byteLength!==expected||!Number.isFinite(ms)||ms<=0)throw Error('Unexpected test payload.');
-      return {bytes:buffer.byteLength,ms};
-    }catch(e){if(signal.aborted)throw Error('Stopped');return null;}
-    finally{clearTimeout(timer);signal.removeEventListener('abort',onAbort);}
-  }
-  async function speedTest(){
-    controller=new AbortController();const signal=controller.signal,mode=$('mode').value,rounds=mode==='standard'?4:2;
-    $('mode').disabled=true;$('run').disabled=true;$('stop').disabled=false;$('progress').hidden=false;$('progress').max=4+rounds;$('progress').value=0;
-    const probes=[],downloads=[];let steps=0;
-    try{
-      for(let i=0;i<4;i++){state('Measuring latency','Small HTTPS response '+(i+1)+' of 4.');const result=await request('/tools/speed-test/probe-small.bin',probeBytes,signal);probes.push(result?result.ms:null);$('progress').value=++steps;}
-      for(let i=0;i<rounds;i++){state('Measuring download','Transfer '+(i+1)+' of '+rounds+'.');downloads.push(await request('/tools/speed-test/probe-download.bin',payloadBytes,signal));$('progress').value=++steps;}
-      if(signal.aborted)throw Error('Stopped');
-      const stats=summarize(probes,downloads);
-      if(stats.download===null&&stats.latency===null)throw Error('No successful measurements. Check your connection.');
-      const complete=stats.probeSuccess===4&&stats.downloadSuccess===rounds;
-      report={measurement:'HTTPS path to this site',mode,method:'Median complete-response download throughput; median small-response time; mean consecutive latency difference',...stats,probeTimesMs:probes,downloadSamples:downloads,successfulPayloadBytes:downloads.filter(Boolean).length*payloadBytes+probes.filter(v=>v!==null).length*probeBytes};
-      state(complete?'Test complete':'Partial result',complete?'Measured against this site.':'Some requests failed; unavailable values are not zero.',complete?'ok':'warn');
-      metricGrid([['Download',display(stats.download,'Mb/s')],['Web latency',display(stats.latency,'ms')],['Jitter',display(stats.jitter,'ms')],['Successful requests',(stats.probeSuccess+stats.downloadSuccess)+' / '+(4+rounds)]]);
-      if(stats.speeds.length){section('Download samples',stats.speeds.map((v,i)=>'Successful sample '+(i+1)+': '+display(v,'Mb/s')));}
-      if(previous&&previous.mode===mode&&previous.download!==null&&stats.download!==null){
-        const delta=stats.download-previous.download;
-        section('Previous run',[display(previous.download,'Mb/s')+' → '+display(stats.download,'Mb/s')+' ('+(delta>0?'+':'')+delta.toFixed(1)+' Mb/s)']);
-      }
-      previous=report;$('copy').disabled=false;
-    }catch(e){if(signal.aborted){state('Stopped','No incomplete result was saved.');}else showError(e);}
-    finally{controller=null;$('mode').disabled=false;$('run').disabled=false;$('stop').disabled=true;$('progress').hidden=true;}
-  }
-  $('form').addEventListener('submit',async event=>{
-    event.preventDefault();if(controller)return;reset();
-    if(id==='speed-test'){await speedTest();return;}
+  $('form').addEventListener('submit',event=>{
+    event.preventDefault();reset();
     try{
       if(id==='ip-whois'){
         report=classifyAddress($('address').value);
@@ -130,11 +85,8 @@
       $('copy').disabled=false;
     }catch(e){showError(e);}
   });
-  if(id==='speed-test'){$('stop').addEventListener('click',()=>controller?.abort());$('mode').addEventListener('change',reset);window.addEventListener('pagehide',()=>controller?.abort());}
-  else {
-    $('clear').addEventListener('click',()=>{$('form').reset();reset();});
-    $('form').addEventListener('input',reset);
-    if(id==='ip-whois')$('sample').addEventListener('click',()=>{$('address').value='192.0.2.24';$('address').focus();reset();});
-  }
+  $('clear').addEventListener('click',()=>{$('form').reset();reset();});
+  $('form').addEventListener('input',reset);
+  if(id==='ip-whois')$('sample').addEventListener('click',()=>{$('address').value='192.0.2.24';$('address').focus();reset();});
   app.hidden=false;
 })();

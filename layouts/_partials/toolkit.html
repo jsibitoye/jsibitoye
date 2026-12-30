@@ -1,0 +1,60 @@
+{{ $catalog := site.Data.toolkit }}
+<div class="tk-shell">
+  {{ if .IsSection }}
+    <header class="tk-directory">
+      <h1>Tools</h1>
+      <div class="td-controls tk-controls" hidden>
+        <label class="tk-search">{{ partial "icon.html" "search" }}<span class="sr-only">Find a tool</span><input id="td-search" type="search" autocomplete="off" placeholder="Search tools" aria-keyshortcuts="Control+/ Meta+/"><kbd aria-hidden="true">Ctrl /</kbd></label>
+        <label class="tk-filter"><span class="sr-only">Category</span><select id="td-category"><option value="">All categories</option></select>
+          <svg width="16" height="16" aria-hidden="true" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+        </label>
+        <span class="td-count sr-only" role="status"></span>
+      </div>
+    </header>
+    <div class="tk-grid">
+      {{ range .RegularPages.ByWeight }}
+        {{ $id := .File.ContentBaseName }}
+        {{ $item := index $catalog $id }}
+        <article class="hb-entry td-entry tk-item" data-category="{{ $item.group | default .Params.category | default "Planning & assurance" }}" data-keywords="{{ .Title }} {{ .Description }} {{ .Params.topic }} {{ $item.tags }}" data-name="{{ $id }}">
+          {{ partial "tool-symbol.html" $id }}
+          <h2><a href="{{ .RelPermalink }}">{{ $item.name | default .Title }} {{ partial "icon.html" "arrow" }}</a></h2>
+          <p>{{ $item.hint | default .Description }}</p>
+        </article>
+      {{ end }}
+    </div>
+    <p class="td-empty" hidden>No matches. <button id="tk-reset" type="button">Clear filters</button></p>
+  {{ else }}
+    {{ $id := .File.ContentBaseName }}
+    {{ $item := index $catalog $id }}
+    <header class="tk-head">
+      <a href="/tools/">{{ partial "icon.html" "arrow" }} All tools</a>
+      <h1>{{ $item.name | default .Title }}</h1>
+      {{ if eq $id "speed-test" }}
+        <div class="sp-modes" role="group" aria-label="Test size" hidden>
+          <button type="button" data-mode="standard" aria-pressed="true">Standard</button>
+          <button type="button" data-mode="quick" aria-pressed="false">Quick</button>
+        </div>
+      {{ else }}
+        <span class="tk-local">{{ partial "icon.html" "shield" }} Runs locally</span>
+      {{ end }}
+    </header>
+    {{ if eq $id "speed-test" }}
+      {{ partial "speed-test.html" . }}
+    {{ else if eq $id "file-integrity" }}
+      {{ partial "file-integrity.html" . }}
+    {{ else if in (slice "ip-whois" "honeypot-planner") $id }}
+      {{ partial "network-workbench.html" . }}
+    {{ else }}
+      <div id="engineering-tool" data-tool="{{ $id }}"><noscript>Enable JavaScript to use this calculator.</noscript></div>
+    {{ end }}
+    <details class="tk-help">
+      <summary>How it works<span aria-hidden="true"></span></summary>
+      <div class="hb-copy">{{ .Content }}</div>
+    </details>
+  {{ end }}
+  <nav class="tk-links" aria-label="Engineering handbook">
+    {{ if not .IsSection }}<a href="/tools/">All tools</a>{{ end }}
+    <a href="/guides/">Guides</a><a href="/case-studies/">Case studies</a>
+    {{ if .IsPage }}{{ with .NextInSection }}<a class="tk-next" href="{{ .RelPermalink }}">{{ (index $catalog .File.ContentBaseName).name | default .Title }} {{ partial "icon.html" "arrow" }}</a>{{ end }}{{ end }}
+  </nav>
+</div>

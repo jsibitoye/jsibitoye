@@ -57,7 +57,7 @@
   function resetResults(){
     report=null;$('results').replaceChildren();$('report').disabled=true;$('copy-status').textContent='';
     $('error').hidden=true;$('progress').hidden=true;
-    state('Ready',mode==='files'?'Select files to calculate their fingerprints.':mode==='text'?'Enter text to calculate its fingerprint.':'Choose two files to compare their bytes.');
+    state('Ready',mode==='files'?'Choose files to see their hashes.':mode==='text'?'Enter text to see its hash.':'Choose two files to compare.');
   }
   function selection(){
     $('selection').textContent=files.length?files.length+' selected · '+size(files.reduce((n,f)=>n+f.size,0)):'No files selected';
@@ -126,7 +126,7 @@
         report={operation:'Checksum calculation',algorithm,expected:expected||null,results:rows};
         for(const row of rows)showRow(row,dup.has(row.digest));
         const passed=rows[0].verified;
-        state(expected?(passed?'Checksum matches':'Checksum differs'):(rows.length===1?'Hash calculated':rows.length+' hashes calculated'),expected?(passed?'The computed checksum matches the expected value.':'The computed checksum does not match the expected value.'):(algorithm+' · '+(dup.size?dup.size+' matching-hash group'+(dup.size===1?'':'s'):'No matching-hash groups in this batch')),expected?(passed?'ok':'warn'):'');
+        state(expected?(passed?'Checksum matches':'Checksum differs'):(rows.length===1?'Hash calculated':rows.length+' hashes calculated'),expected?(passed?'The computed checksum matches the expected value.':'The computed checksum does not match the expected value.'):rows.length===1?algorithm:(algorithm+' · '+(dup.size?dup.size+' matching-hash group'+(dup.size===1?'':'s'):'No matching-hash groups in this batch')),expected?(passed?'ok':'warn'):'');
       }
     }catch(error){report=null;$('results').replaceChildren();$('error').textContent=error.message||'Unable to read the selected file.';$('error').hidden=false;state('Could not complete','Check your input and try again.','warn');}
     finally{$('progress').hidden=true;setBusy(false);}

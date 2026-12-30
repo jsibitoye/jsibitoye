@@ -1,0 +1,70 @@
+<section id="engineering-tool" data-tool="speed-test" aria-label="Speed test">
+  <noscript>Enable JavaScript to start the test.</noscript>
+  <div id="sp-app" hidden>
+    <div class="sp-console">
+      <div class="sp-face">
+        <div class="sp-dial">
+          <svg class="sp-scale" viewBox="0 0 440 332" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp-light" x1="0" x2="1" y1="0.55" y2=".45">
+                <stop stop-color="#35c6ae"/><stop offset=".54" stop-color="#94ffcb"/><stop offset="1" stop-color="#f6ea98"/>
+              </linearGradient>
+              <linearGradient id="sp-rim" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#4b8c77" stop-opacity=".22"/><stop offset="1" stop-color="#4b8c77" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g id="sp-marks"></g>
+            <path id="sp-rail" fill="none" stroke="#30544e" stroke-width="6" stroke-linecap="round"/>
+            <path id="sp-sweep" fill="none" stroke="url(#sp-light)" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray=".13 1.2"/>
+            <path id="sp-beam" fill="none" stroke="url(#sp-light)" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <g id="sp-tip"><circle r="14" fill="#86fbcf" opacity=".16"/><circle r="7" fill="#b4ffdb" stroke="#103832" stroke-width="2"/></g>
+          </svg>
+          <div class="sp-reading" data-own-work>
+            <span id="sp-label"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M10 2v14m-6-6 6 6 6-6"/></svg><span id="sp-indicator">Download</span></span>
+            <span id="sp-rate">—</span>
+            <span class="sp-unit">Mbps</span>
+          </div>
+        </div>
+        <button id="nw-run" type="button" aria-describedby="sp-limit">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path class="sp-start" d="M6 5.2a1.5 1.5 0 0 1 2.3-1.3l12 6.8a1.5 1.5 0 0 1 0 2.6l-12 6.8A1.5 1.5 0 0 1 6 18.8Z"/><rect class="sp-stop" x="4" y="4" width="16" height="16" rx="3"/></svg>
+          <span id="sp-action">Start test</span>
+        </button>
+        <p id="sp-limit">8–11 samples · Up to 24 MiB + probes</p>
+      </div>
+      <div class="sp-panel">
+        <div class="sp-line">
+          <span id="nw-status" class="et-answer" role="status">Ready</span>
+          <span class="sp-time" id="sp-time">00:00</span>
+        </div>
+        <progress id="nw-progress" max="1" value="0" aria-label="Test progress" hidden></progress>
+        <dl class="nw-metrics">
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg>Web latency</dt><dd data-own-work><span id="sp-latency">—</span> <small>ms</small></dd></div>
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h5l3-9 5 16 4-12 2 5h3"/></svg>Jitter</dt><dd data-own-work><span id="sp-jitter">—</span> <small>ms</small></dd></div>
+        </dl>
+        <div class="sp-line sp-plot-title"><span>Download samples</span><span id="sp-samples">0 / 8</span></div>
+        <div class="sp-plot">
+          <svg viewBox="0 0 360 86" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="sp-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7ff2c9" stop-opacity=".28"/><stop offset="1" stop-color="#7ff2c9" stop-opacity=".01"/></linearGradient></defs>
+            <path d="M0 6h360M0 43h360M0 80h360" stroke="#385c55" stroke-dasharray="2 5"/>
+            <path id="sp-area" fill="url(#sp-fill)"/>
+            <path id="sp-trace" stroke="#8bf2cc" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <g id="sp-dots" fill="#bcffdf"></g>
+          </svg>
+          <p id="sp-empty">Waiting for samples</p>
+        </div>
+        <div class="sp-line sp-foot">
+          <span id="sp-quality">HTTPS to this site</span>
+          <button class="sp-copy" id="nw-copy" type="button" data-own-work hidden>{{ partial "icon.html" "copy" }} <span id="sp-copy-label">Copy report</span></button>
+        </div>
+        <span class="sr-only" role="status" id="sp-notice"></span>
+      </div>
+    </div>
+    <div class="sp-results" hidden>
+      <p id="sp-comparison" data-own-work hidden></p>
+      <details class="sp-log">
+        <summary>Test details</summary>
+        <div id="sp-report" data-own-work></div>
+      </details>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,96 @@
+/* Tool pages have their own compact frame. The portfolio nav stays available. */
+body:has(.tk-shell){background:#f5f7f4}
+body:has(.tk-shell) .site-header{background:#f9faf8f7}
+body:has(.tk-shell) .header-inner{min-height:72px}
+body:has(.tk-shell) .site-footer{margin-top:0}
+.tk-shell{width:min(1040px,100% - clamp(32px,8vw,80px));margin-inline:auto;padding:clamp(26px,4vw,54px) 0 44px;color:#102f2a;line-height:1.45}
+.tk-shell h1{font-size:clamp(1.85rem,3.6vw,2.65rem);letter-spacing:-.05em;font-weight:690}
+.tk-head,.tk-directory{display:flex;gap:20px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.tk-directory{justify-content:space-between;margin-bottom:26px}
+.tk-head a,.tk-local,.tk-links a{display:inline-flex;align-items:center;gap:8px;font-size:.87rem;font-weight:650;min-height:44px;color:#3c6057}
+.tk-head a{padding-right:18px;position:relative}
+.tk-head a:after{content:'';position:absolute;right:0;height:22px;width:1px;background:#cad7d1}
+.tk-head a .icon{transform:rotate(180deg);width:18px}
+.tk-head>:last-child{margin-left:auto}
+.tk-local{font-size:.8rem}
+.tk-local .icon{width:17px}
+.tk-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:20px}
+.tk-links .tk-next{margin-left:auto}
+.tk-head a:hover,.tk-links a:hover{color:#064d3b;text-decoration:underline}
+.tk-help{border-bottom:1px solid #cedad3;margin-top:12px}
+.tk-help summary{display:flex;gap:12px;min-height:56px;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-size:.97rem;font-weight:720}
+.tk-help summary::-webkit-details-marker{display:none}
+.tk-help summary span{position:relative;width:16px;height:16px}
+.tk-help summary span:before,.tk-help summary span:after{content:'';position:absolute;top:7px;left:0;width:100%;height:2px;background:#1f4f41;border-radius:3px}
+.tk-help:not([open]) summary span:after{transform:rotate(90deg)}
+.tk-help .hb-copy{font-size:.96rem;line-height:1.65;padding:0 0 12px;overflow-wrap:anywhere}
+.tk-help .hb-copy h2{font-size:1.1rem;margin:14px 0 6px}
+.tk-help .hb-copy table{display:block;max-width:100%;overflow-x:auto}
+.tk-help .hb-copy h2:first-child{margin-top:4px}
+.tk-help .hb-copy p{margin-bottom:14px}
+.tk-controls.td-controls{display:flex;align-items:center;gap:10px;background:none;padding:0;margin:0;border:0;flex:1 1 490px;max-width:580px}
+.tk-controls label{position:relative;display:flex;align-items:center;min-width:0;margin:0}
+.tk-controls .tk-search{flex:1 1 auto}
+.tk-controls .tk-filter{flex:0 1 228px}
+.tk-controls :is(input,select){height:48px;border:1px solid #cad7d0;border-radius:12px;background:white;font:550 .94rem Manrope,sans-serif}
+.tk-controls input{padding-inline:44px 74px}
+.tk-controls select{padding-inline:16px 34px;appearance:none;cursor:pointer;font-size:.87rem}
+.tk-controls label :is(svg,kbd){position:absolute;pointer-events:none;right:14px}
+.tk-search svg{left:15px}
+.tk-controls kbd{border:1px solid #d6dfd9;padding:2px 6px;font:500 .79rem var(--mono);color:#4b655c;border-radius:5px}
+.tk-search:focus-within kbd,.tk-search:has(input:not(:placeholder-shown)) kbd{display:none}
+.tk-search input:not(:placeholder-shown){padding-right:12px}
+.tk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tk-item.td-entry{background:white;padding:22px 24px 24px;border-radius:18px;border:1px solid #d9e2dc;box-shadow:0 2px 3px #0c322e04;position:relative;overflow:hidden;--glaze:#80edc7}
+.tk-item[data-category="Verification & forensics"]{--glaze:#aecffc}
+.tk-item[data-category="Planning & assurance"]{--glaze:#ffd67e}
+.tk-art{display:block;color:#144537;width:46px;height:46px;margin:0 0 18px}
+.tk-ink{fill:var(--glaze)}
+.tk-item h2{font:720 1.15rem/1.28 Manrope,sans-serif;letter-spacing:-.035em;margin:0 0 5px}
+.tk-item h2 a{display:block;color:inherit}
+.tk-item h2 a .icon{position:absolute;right:21px;top:20px;color:#53736b;transform:rotate(-45deg);width:19px}
+.tk-item p{font-size:.865rem;line-height:1.4;color:#4e645d}
+.tk-item[data-name="speed-test"]{background:radial-gradient(ellipse at 16% 0%,#1d5447,transparent 82%),#0c332e;color:white;border-color:#0c332e}
+.tk-item[data-name="speed-test"] :is(.tk-art,h2 a .icon){color:#91f5d2}
+.tk-item[data-name="speed-test"] p{color:#d0e7dd}
+.tk-item:is(:hover,:focus-within){border-color:#78a495;box-shadow:0 8px 20px #1240350c}
+.tk-item:focus-within{outline:3px solid #9a6315;outline-offset:2px}
+.tk-item a:focus{outline:0}
+.td-empty button{background:none;color:#124b3d;border:none;text-decoration:underline;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  .tk-item.td-entry,.tk-item .icon,.tk-move{transition:transform .32s cubic-bezier(.22,.9,.26,1),box-shadow .25s,border-color .25s}
+  .tk-item:is(:hover,:focus-within){transform:translateY(-3px)}
+  .tk-item:is(:hover,:focus-within) .icon{transform:translate(2px,-2px) rotate(-45deg)}
+  .tk-item:is(:hover,:focus-within) .tk-move{transform:translateY(-2.8px)}
+  .tk-item[data-name=speed-test] .tk-move{transform-origin:24px 26px}
+  .tk-item[data-name=timestamp] .tk-move,.tk-item[data-name=ip-whois] .tk-move{transform-origin:24px 24px}
+  .tk-item:is([data-name=timestamp],[data-name=ip-whois],[data-name=speed-test]):is(:hover,:focus-within) .tk-move{transform:rotate(36deg)}
+  .tk-item.td-entry:active{transform:scale(.986)}
+}
+@media(max-width:910px){.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){
+  .tk-shell{padding:14px 0 25px}
+  body:has(.tk-shell) .header-inner{min-height:62px}
+  .tk-head{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:16px}
+  .tk-head h1{grid-column:1/-1;grid-row:2;font-size:1.65rem}
+  .tk-head>:last-child:not(h1){grid-area:1/2}
+  .tk-head a{padding:0}
+  .tk-head a:after{display:none}
+  .tk-directory{margin:10px 0 18px;gap:16px}
+  .tk-controls.td-controls{max-width:none}
+  .tk-controls .tk-filter{flex:0 1 46%}
+  .tk-links{gap:0 14px;margin-top:10px}
+}
+@media(max-width:620px){
+  .tk-grid{grid-template-columns:1fr;gap:9px}
+  .tk-controls.td-controls{display:grid;grid-template-columns:1fr;gap:8px}
+  .tk-controls input,.tk-controls select{font-size:1rem;height:46px}
+  .tk-controls kbd{display:none}
+  .tk-controls input{padding-right:12px}
+  .tk-item.td-entry{border-radius:14px;padding:15px 36px 15px 14px;display:grid;grid-template-columns:40px 1fr;column-gap:15px;align-items:center}
+  .tk-item h2{font-size:1rem;margin-bottom:3px}
+  .tk-item p{font-size:.8rem}
+  .tk-item h2 a .icon{right:13px;top:calc(50% - 12px);width:16px}
+  .tk-art{width:39px;height:39px;grid-row:1/3;margin:0}
+  .tk-links .tk-next{margin:0}
+}

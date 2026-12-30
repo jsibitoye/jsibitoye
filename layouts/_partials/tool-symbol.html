@@ -1,0 +1,36 @@
+<svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" class="tk-art" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+{{ if eq . "speed-test" }}
+  <path d="M7 36a20 20 0 1 1 34 0M11 26h2m22 0h2M24 13v2m-9.3 2 1.5 1.5"/>
+  <g class="tk-move"><path d="M22 24l13-9-9 13" fill="currentColor"/><circle cx="24" cy="26" r="3" fill="#0c332e"/></g>
+{{ else if eq . "file-integrity" }}
+  <path d="M21 42H10a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h15l9 9v5M24 6v8a2 2 0 0 0 2 2h8M14 22h9m-9 7h5"/>
+  <g class="tk-move"><path class="tk-ink" d="m33 23 10 4v5q0 7-10 12-10-5-10-12v-5z"/><path d="m29 33 3 3 5-6"/></g>
+{{ else if eq . "ip-whois" }}
+  <circle cx="24" cy="24" r="16.5"/><ellipse cx="24" cy="24" rx="7" ry="16.5"/><path d="M8 24h32M11 14q13 8 26 0M11 34q13-8 26 0" stroke-width="1.5"/>
+  <g class="tk-move"><path d="M7 25C-5 41 26 30 40 20Q50 12 38 14"/><circle class="tk-ink" cx="39" cy="20" r="4"/></g>
+{{ else if eq . "honeypot-planner" }}
+  <path d="m24 4 17 10v20L24 44 7 34V14zM14 18l10-6 10 6v12l-10 6-10-6zM7 14l7 4m20 0 7-4M24 36v8"/>
+  <circle class="tk-ink tk-move" cx="24" cy="24" r="5"/>
+{{ else if eq . "subnet" }}
+  <path d="M24 16v8M8 32v-6q0-2 2-2h28q2 0 2 2v6M24 24v8"/><rect class="tk-ink tk-move" x="16" y="5" width="16" height="11" rx="3"/>
+  {{ range slice 3 19 35 }}<rect x="{{ . }}" y="32" width="10" height="9" rx="2"/>{{ end }}
+{{ else if eq . "vlan" }}
+  <path d="m5 24 19 10 19-10M5 32l19 10 19-10"/><path class="tk-ink tk-move" d="M5 16 24 6l19 10-19 10z"/>
+  <path d="M12 24l4 2m-4 6 4 2"/>
+{{ else if eq . "fiber" }}
+  <path d="M4 34h9q7 0 7 7v3M5 42l10-10-4-4-7 7M9 38l6 6"/>
+  <g class="tk-move"><path d="M14 32Q27 29 38 30M13 30Q18 19 30 8M14 31l22-14"/><g class="tk-ink"><circle cx="39" cy="30" r="3.2"/><circle cx="37" cy="16" r="3.2"/><circle cx="29" cy="8" r="3.2"/></g></g>
+{{ else if eq . "latency" }}
+  <path d="M5 40h38M9 34V20m8 14V9m8 25V24m8 10V14m8 20v-9" stroke-dasharray="1 4"/>
+  <path class="tk-move" d="M4 21h6l7-13 7 18 9-12 7 10h4"/><circle class="tk-ink tk-move" cx="33" cy="14" r="3"/>
+{{ else if eq . "risk" }}
+  {{ range $i := slice 5 19 33 }}{{ range $j := slice 5 19 33 }}<rect x="{{ $i }}" y="{{ $j }}" width="10" height="10" rx="2.4" {{ if and (eq $i 33) (eq $j 5) }}class="tk-ink tk-move"{{ end }}/>{{ end }}{{ end }}
+{{ else if eq . "timeline" }}
+  <path d="M9 6v36M18 10h15M18 24h25M18 38h19"/><g fill="white"><circle cx="9" cy="10" r="4"/><circle class="tk-ink tk-move" cx="9" cy="24" r="4"/><circle cx="9" cy="38" r="4"/></g>
+{{ else if eq . "timestamp" }}
+  <circle cx="24" cy="24" r="18"/><path d="M10 24h1m26 0h1M24 10v1m0 26v1"/><path d="M24 15v9l7 5" class="tk-move"/><circle class="tk-ink" cx="24" cy="24" r="2"/>
+{{ else if eq . "cloud" }}
+  <path d="M14 35a10 10 0 0 1-2-20 13 13 0 0 1 25 3 9 9 0 0 1 1 17"/>
+  <g class="tk-move"><path d="M19 28v-4a6 6 0 1 1 12 0v4"/><rect class="tk-ink" x="15" y="27" width="20" height="15" rx="4"/><path d="M25 33v4"/></g>
+{{ else }}<path d="m16 12-12 12 12 12m16-24 12 12-12 12M27 7l-6 34"/>{{ end }}
+</svg>

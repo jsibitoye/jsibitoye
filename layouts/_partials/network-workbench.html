@@ -1,47 +1,88 @@
 {{ $id := .File.ContentBaseName }}
+{{ $ip := eq $id "ip-whois" }}
 <section id="engineering-tool" data-tool="{{ $id }}" class="fi nw" aria-label="{{ .Title }}">
-  <noscript>Enable JavaScript to use this interactive workbench.</noscript>
+  <noscript>Enable JavaScript to use this tool.</noscript>
   <div id="nw-app" hidden>
-    <div class="fi-toolbar"><strong>{{ if eq $id "speed-test" }}Connection benchmark{{ else if eq $id "ip-whois" }}Address inspection{{ else }}Exercise design{{ end }}</strong><span class="fi-private">{{ partial "icon.html" "shield" }} {{ if eq $id "speed-test" }}Same-site requests{{ else }}Local processing{{ end }}</span></div>
     <div class="fi-layout">
       <form class="fi-input" id="nw-form">
-        {{ if eq $id "speed-test" }}
-        <label for="nw-mode">Test size</label>
-        <select id="nw-mode"><option value="quick">Quick · up to 4 MiB</option><option value="standard">Standard · up to 8 MiB</option></select>
-        <p class="fi-note">Measurements use this site's network path. Start only when you're ready to use the data.</p>
-        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Start test</button><button type="button" class="fi-quiet" id="nw-stop" disabled>Stop</button></div>
-        <p class="nw-sub">For best results, pause large transfers and compare runs on the same device.</p>
-        <div class="nw-divider"><a href="https://speed.cloudflare.com/about" target="_blank" rel="noopener noreferrer">Full upload and download testing ↗</a><p class="fi-note">External service with its own privacy policy.</p></div>
-        {{ else if eq $id "ip-whois" }}
-        <label for="nw-address">IPv4 or IPv6 address</label>
-        <input id="nw-address" maxlength="64" type="text" spellcheck="false" autocomplete="off" placeholder="192.0.2.24">
-        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Inspect address</button><button type="button" class="fi-quiet" id="nw-sample">Try sample</button><button type="button" class="fi-quiet" id="nw-clear">Clear</button></div>
-        <div class="nw-divider"><a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">Open official WHOIS / RDAP ↗</a><p class="fi-note">Paste your own or authorized public address there. External lookup shares that query with the registry.</p></div>
+        {{ if $ip }}
+        <div class="fi-label-row">
+          <label for="nw-address">IPv4 or IPv6 address</label>
+          <button type="button" class="fi-quiet" id="nw-sample">Example</button>
+        </div>
+        <input id="nw-address" maxlength="64" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="192.0.2.24">
         {{ else }}
-        <label for="nw-goal">Exercise focus</label>
-        <select id="nw-goal"><option value="alert">Alert triage</option><option value="timeline">Incident timeline review</option><option value="handoff">Incident handoff</option></select>
-        <label for="nw-count">Synthetic events</label>
-        <select id="nw-count"><option value="4">4 events</option><option value="8" selected>8 events</option><option value="12">12 events</option></select>
-        <fieldset class="nw-checks"><legend>Planning safeguards</legend>
-          <label><input type="checkbox" value="authorization"> Written authorization confirmed</label>
+        <div class="nw-options">
+          <div>
+            <label for="nw-goal">Scenario</label>
+            <select id="nw-goal"><option value="alert">Alert triage</option><option value="timeline">Timeline review</option><option value="handoff">Incident handoff</option></select>
+          </div>
+          <div>
+            <label for="nw-count">Events</label>
+            <select id="nw-count"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select>
+          </div>
+        </div>
+        <fieldset class="nw-checks"><legend>Safety checklist</legend>
+          <label><input type="checkbox" value="authorization"> Written approval</label>
           <label><input type="checkbox" value="isolation"> Isolated training environment</label>
           <label><input type="checkbox" value="data"> Synthetic data only</label>
           <label><input type="checkbox" value="review"> Logging and removal plan reviewed</label>
         </fieldset>
-        <div class="fi-actions"><button type="submit" class="fi-primary" id="nw-run">Generate exercise</button><button type="button" class="fi-quiet" id="nw-clear">Clear</button></div>
-        <p class="fi-note">No real traffic, captured information or executable deployment.</p>
         {{ end }}
+        <div class="fi-actions">
+          <button type="submit" class="fi-primary" id="nw-run">{{ if $ip }}Inspect address{{ else }}Create exercise{{ end }}</button>
+          <button type="button" class="fi-quiet" id="nw-clear">Clear</button>
+        </div>
         <p id="nw-error" role="alert" class="fi-error" hidden></p>
+        <p class="fi-private">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/><rect x="4" y="10" width="16" height="11" rx="3"/></svg>
+          {{ if $ip }}No network requests{{ else }}Simulation only · No deployment{{ end }}
+        </p>
+        {{ if $ip }}
+        <div class="nw-divider">
+          <a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">
+            ARIN WHOIS / RDAP
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <p class="fi-note">External site. ARIN receives any address you enter there.</p>
+        </div>
+        {{ end }}
       </form>
-      <div class="fi-output">
-        <div class="fi-result-head"><h2>Results</h2><button type="button" id="nw-copy" class="fi-quiet" disabled data-own-work>Copy report</button></div>
-        <p class="fi-status et-answer" id="nw-status" role="status">Ready</p>
-        <p class="fi-detail" id="nw-detail">{{ if eq $id "speed-test" }}Start a test to measure the path from your browser to this site.{{ else if eq $id "ip-whois" }}Enter one address. No lookup runs automatically.{{ else }}Generate a synthetic tabletop exercise.{{ end }}</p>
-        <progress id="nw-progress" max="1" value="0" aria-label="Test progress" hidden></progress>
+      <section class="fi-output" aria-labelledby="nw-results-heading">
+        <div class="fi-result-head">
+          <h2 id="nw-results-heading">{{ if $ip }}Address type{{ else }}Exercise{{ end }}</h2>
+          <button type="button" id="nw-copy" class="fi-quiet" disabled data-own-work>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6q0-3 3-3h8q2 0 2 1"/></svg>
+            Copy report
+          </button>
+        </div>
+        <div class="fi-state">
+          <svg class="fi-illustration" viewBox="0 0 160 106" aria-hidden="true">
+            {{ if $ip }}
+            <g class="nw-globe" transform="rotate(24 80 53)">
+              <circle cx="80" cy="53" r="36" fill="#114638"/>
+              <ellipse cx="80" cy="53" rx="17" ry="36"/>
+              <path d="M44 53h72M51 32q29 10 58 0M51 74q29-10 58 0"/>
+            </g>
+            <path d="M45 50C21 63 12 75 18 81S64 81 96 67c27-12 51-31 48-39q-2-6-27-3" stroke-dasharray="3 4"/>
+            <circle cx="27" cy="62" r="4" fill="#8bf2cc"/><circle cx="121" cy="53" r="4" fill="#8bf2cc"/>
+            {{ else }}
+            <path opacity=".4" d="M26 27h108m-108 26h108M26 79h108" stroke-dasharray="2 4"/>
+            <rect x="35" y="18" width="90" height="18" rx="5" fill="#114638"/>
+            <rect x="50" y="44" width="90" height="18" rx="5" fill="#16594d"/>
+            <rect x="35" y="70" width="90" height="18" rx="5" fill="#114638"/>
+            <path d="M45 36v3q0 3 3 3h12v2m0 18v2H48q-3 0-3 3v3M54 27h36M69 53h23M54 79h40"/>
+            <path class="nw-lights" d="M45 27h1m14 26h1M45 79h1" stroke-width="5"/>
+            <path d="M109 27h5m10 26h5M109 79h5" opacity=".6"/>
+            {{ end }}
+          </svg>
+          <p class="fi-status et-answer" id="nw-status" role="status">Ready</p>
+          <p class="fi-detail" id="nw-detail">{{ if $ip }}Enter an address to see its type.{{ else }}Choose a scenario to begin.{{ end }}</p>
+          <progress id="nw-progress" max="1" value="0" aria-label="Progress" hidden></progress>
+        </div>
         <div id="nw-results"></div>
         <p id="nw-copy-status" class="fi-note" role="status"></p>
-      </div>
+      </section>
     </div>
-    <div class="fi-foot"><span>Free · No account</span><span>{{ if eq $id "speed-test" }}Estimates for this site, not an ISP guarantee{{ else if eq $id "ip-whois" }}No scans or location tracking{{ else }}Tabletop simulation only{{ end }}</span></div>
   </div>
 </section>

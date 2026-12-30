@@ -1,0 +1,14 @@
+{
+  "speed-test": {"name":"Speed test","hint":"Download speed, latency and jitter","group":"Network & infrastructure","tags":"internet wifi wi-fi connection bandwidth ping mbps"},
+  "file-integrity": {"name":"File integrity","hint":"Hash, verify and compare files","group":"Verification & forensics","tags":"checksum sha256 sha-256 sha384 sha512 duplicate diff text"},
+  "ip-whois": {"name":"IP inspector","hint":"Address type and WHOIS links","group":"Network & infrastructure","tags":"rdap registration ipv4 ipv6 normalize"},
+  "honeypot-planner": {"name":"Honeypot planner","hint":"Practice with simulated alerts","group":"Verification & forensics","tags":"tabletop exercise detection incident response"},
+  "subnet": {"name":"Subnet calculator","hint":"CIDR ranges, masks and hosts","group":"Network & infrastructure","tags":"ipv4 ipv6 prefix broadcast"},
+  "vlan": {"name":"VLAN planner","hint":"Split a network into subnets","group":"Network & infrastructure","tags":"addressing vlsm gateway"},
+  "fiber": {"name":"Fiber link budget","hint":"Optical loss and power margin","group":"Network & infrastructure","tags":"fibre splice dbm attenuation"},
+  "latency": {"name":"Latency simulator","hint":"Model delay and packet loss","group":"Network & infrastructure","tags":"rtt ping jitter"},
+  "risk": {"name":"Risk calculator","hint":"Score likelihood and impact","group":"Planning & assurance","tags":"matrix assessment priority"},
+  "timeline": {"name":"Incident timeline","hint":"Sort events across time zones","group":"Verification & forensics","tags":"logs response utc timestamps"},
+  "timestamp": {"name":"Timestamp converter","hint":"Unix, FILETIME and ISO 8601","group":"Verification & forensics","tags":"epoch milliseconds utc date"},
+  "cloud": {"name":"Cloud security","hint":"Check access, logs and recovery","group":"Planning & assurance","tags":"review compliance identity checklist"}
+}
