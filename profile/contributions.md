@@ -21,6 +21,7 @@ A successful login could hide a later failed login followed by a success. I corr
 **[Protobom Storage · Software inventory](https://github.com/protobom/storage/pull/146)** · [v0.2.2 history](https://github.com/protobom/storage/commits/v0.2.2/)<br>
 Large software bills of materials could exceed SQLite’s limit on parameters in a single statement. I split the writes into smaller batches and tested that a failure rolls back the entire transaction.
 
+- **[pySigma #711](https://github.com/SigmaHQ/pySigma/pull/711)** · With error collection enabled, pySigma now continues converting valid rules after a detection fails to load. It flags correlations that depend on the failed rule. [Released in v2.6.0](https://github.com/SigmaHQ/pySigma/releases/tag/v2.6.0).
 - **[pySigma SQLite #25](https://github.com/SigmaHQ/pySigma-backend-sqlite/pull/25)** · When a nested detection rule fails to compile, the error now identifies the original failed dependency and explains why it failed. The [v2.4.0 release notes](https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0) credit my fix.
 - **[iLEAPP #3166](https://github.com/abrignoni/iLEAPP/pull/3166)** · Kept UTC offsets visible in Device Name reports and preserved the remaining entries when one value was unreadable. The [v2026.5.1 release notes](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1) credit the timestamp fix.
 - **[Regipy #368](https://github.com/mkorman90/regipy/pull/368)** · I added an option to export full Windows Registry values without truncation. The maintainer carried [my commit](https://github.com/mkorman90/regipy/commit/357a96cb53c496d09fb4cbd17e50d8506d64fd7d) from [#364](https://github.com/mkorman90/regipy/pull/364) into the merged PR and added a safeguard against cycles. [Released in 6.6.0](https://github.com/mkorman90/regipy/releases/tag/6.6.0).
@@ -38,7 +39,6 @@ The December 29, 2026 release notes for v2026.5.2 credit my fix in [iLEAPP](http
 ### Forensics and threat intelligence
 
 - **[Microsoft MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserved fractional measurements and missing samples in time series results and plots without changing anomaly scores.
-- **[pySigma #711](https://github.com/SigmaHQ/pySigma/pull/711)** · When collecting errors, pySigma now continues converting valid rules after a detection fails to load. It flags correlations that depend on the failed rule.
 - **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes appeared in the 20261219 prerelease and are included in the [20261225 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261225).
@@ -170,12 +170,9 @@ I reviewed **[205 pull requests across 100 public repositories](./reviews.md)**.
 
 **[Fluentd Prometheus plugin #285](https://github.com/fluent/fluent-plugin-prometheus/pull/285)** · I fixed the exporter so it keeps reporting metrics when an output counter resets after a Fluentd reload. The [maintainer tested the fix](https://github.com/fluent/fluent-plugin-prometheus/pull/285#pullrequestreview-6538436278) with two Prometheus client versions and [merged it](https://github.com/fluent/fluent-plugin-prometheus/commit/2ecd421b4f207b1bcb7dd9c940c92d0b79576780).
 
+**[Grafana Alerting #811](https://github.com/grafana/alerting/pull/811)** · I fixed Google Chat alert links to use the first alert’s organization ID when available. This keeps the button from opening the last Grafana organization the reader visited. The [merged change](https://github.com/grafana/alerting/commit/1b2f8e4597f7cd9defb6acfbb97d027006bebafc) includes nine test cases covering organization IDs and URL handling.
+
 <!-- recent-merges -->
-
-## Additional merged pull requests
-
-- [grafana/alerting #811](https://github.com/grafana/alerting/pull/811)
-
 <!-- /recent-merges -->
 
 ## Early collaborations
