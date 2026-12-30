@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-28",
+  "verified_as_of": "2026-12-29",
   "items": [
     {
       "id": "msticpy-fractional-readings",
@@ -30,6 +30,20 @@
         "version": "2026.12.0",
         "url": "https://github.com/EricZimmerman/evtx/releases/tag/2026.12.0"
       }
+    },
+    {
+      "id": "cyclonedx-schema-discovery",
+      "project": "OWASP · CycloneDX",
+      "area": "Software supply chain",
+      "title": "Making schema tests run on Windows",
+      "summary": "Corrected a test runner that could report success without running any fixtures on Windows.",
+      "detail": "I corrected fixture discovery for the CycloneDX 2.0 development schema runners and made required empty fixture groups fail explicitly. An independent reviewer reproduced the Windows issue and confirmed that the bundled-schema test ran 688 checks after the fix instead of silently running none.",
+      "status": "Merged",
+      "role": "Authored",
+      "date": "2026-12-29",
+      "url": "https://github.com/CycloneDX/specification/pull/1292",
+      "validation_url": "https://github.com/CycloneDX/specification/pull/1292#pullrequestreview-6445570311",
+      "validation_label": "Independent reproduction"
     },
     {
       "id": "velociraptor",
@@ -131,6 +145,24 @@
     }
   ],
   "additional": [
+    {
+      "project": "Package URL · Python",
+      "summary": "Preserves nested GitLab project namespaces when converting tree and commit URLs to package identities, with regression tests for versions and subpaths.",
+      "url": "https://github.com/package-url/packageurl-python/pull/249",
+      "date": "2026-12-29",
+      "status": "Merged · Authored",
+      "validation_url": "https://github.com/package-url/packageurl-python/commit/575856dd2c91f73164368e16bd2b1f638515dbfa",
+      "validation_label": "Merged commit"
+    },
+    {
+      "project": "Fluentd · Prometheus exporter",
+      "summary": "Preserves output-counter resets after reloads instead of leaving exported metrics stuck at their previous values. The maintainer verified the regression on two client versions.",
+      "url": "https://github.com/fluent/fluent-plugin-prometheus/pull/285",
+      "date": "2026-12-29",
+      "status": "Merged · Authored",
+      "validation_url": "https://github.com/fluent/fluent-plugin-prometheus/pull/285#pullrequestreview-6538436278",
+      "validation_label": "Maintainer validation"
+    },
     {
       "project": "pySigma · Invalid detection handling",
       "summary": "Keeps converting unrelated valid rules when a detection fails to parse, while rejecting correlations that reference the invalid rule and recording the original error.",
@@ -329,8 +361,8 @@
       "date": "2026-12-10"
     }
   ],
-  "merged_count": 34,
-  "project_count": 23,
+  "merged_count": 37,
+  "project_count": 26,
   "applications": [
     {
       "project": "LedgerScope",
