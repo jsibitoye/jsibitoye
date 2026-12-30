@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 87 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **205 pull requests across 100 public repositories**. For 88 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -72,7 +72,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#2467 · Property placement against NIST’s reference resolver](https://github.com/oscal-compass/compliance-trestle/pull/2467#pullrequestreview-6316019684) · [Author update](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7662508415) · [Retest](https://github.com/oscal-compass/compliance-trestle/pull/2467#issuecomment-7663956484)
 - [#2470 · Filtering controls with missing implementation status](https://github.com/oscal-compass/compliance-trestle/pull/2470#pullrequestreview-6364082765) · [Credited report](https://github.com/oscal-compass/compliance-trestle/issues/2512) · [Follow-up PR](https://github.com/oscal-compass/compliance-trestle/pull/2513)
-- [#2513 · Preserving previous output when combined filters match no controls](https://github.com/oscal-compass/compliance-trestle/pull/2513#pullrequestreview-6516579628)
+- [#2513 · Preserving previous output when combined filters match no controls](https://github.com/oscal-compass/compliance-trestle/pull/2513#pullrequestreview-6516579628) · [Author update](https://github.com/oscal-compass/compliance-trestle/pull/2513#issuecomment-8205591917) · [Regression test](https://github.com/oscal-compass/compliance-trestle/commit/ce167e24c6600534a1063d25d5838997f193722b)
 
 **CycloneDX · Specification**
 
@@ -225,7 +225,7 @@ Each project entry links to my review. **Author update** links to a change the a
 **SigmaHQ · Athena**
 
 - [#21 · Numeric and mixed event IDs in SQL comparisons](https://github.com/SigmaHQ/pySigma-backend-athena/pull/21#pullrequestreview-6502708582) · [Follow-up PR](https://github.com/SigmaHQ/pySigma-backend-athena/pull/28) · [Merged change](https://github.com/SigmaHQ/pySigma-backend-athena/commit/63974c96c61d349e9f3e46c2d247f38c18624989)
-- [#26 · DNS and network queries on typed data with missing fields](https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#pullrequestreview-6502732435)
+- [#26 · DNS and network queries on typed data with missing fields](https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#pullrequestreview-6502732435) · [Author reply](https://github.com/SigmaHQ/pySigma-backend-athena/pull/26#issuecomment-8203469774)
 
 **SigmaHQ · OCSF pipeline**
 
