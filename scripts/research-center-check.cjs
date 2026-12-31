@@ -159,8 +159,8 @@ for(const width of [320,390,430,768,861,1024,1440]){
   assert.doesNotMatch(await page.locator('main').innerText(),/field[- ](?:service )?jobs|Field Nation/i);
   const cards=page.locator("#contributions .accepted-card");
   assert.equal(await cards.locator(".accepted-link:visible").count(),3);
-  assert.match(await cards.filter({hasText:"Velociraptor"}).locator(".accepted-status").innerText(),/Co-author/i);
-  for(const id of ["msticpy-fractional-readings","velociraptor","microsoft","maintainer"]){
+  assert.match(await cards.filter({hasText:"CycloneDX"}).locator(".accepted-status").innerText(),/Merged.*Authored/i);
+  for(const id of ["msticpy-fractional-readings","evtx","cyclonedx-schema-discovery","microsoft","maintainer"]){
     assert.ok(await page.locator('#contributions a[href="/contributions/#'+id+'"]').isVisible(),"Missing home link to "+id);
   }
   if(width<=860){
@@ -249,7 +249,9 @@ await checkEvidence(page.locator("#regipy"),["mkorman90/regipy/pull/368","mkorma
 await checkEvidence(page.locator("#gosec"),["securego/gosec/pull/1875","securego/gosec/releases/tag/v2.31.0"]);
 await checkEvidence(page.locator("#storage"),["gcs8/truenas-jbod-ui/pull/2122","gcs8/truenas-jbod-ui/pull/1885","gcs8/truenas-jbod-ui/releases/tag/v0.24.9"]);
 await checkEvidence(page.locator("#pending"),["CERTCC/SSVC/pull/1292","CERTCC/SSVC/pull/1292#pullrequestreview-6356968389"]);
+await checkEvidence(page.locator("#cyclonedx-schema-discovery"),["CycloneDX/specification/pull/1292","CycloneDX/specification/pull/1292#pullrequestreview-6445570311"]);
 await checkEvidence(page.locator(".additional-contributions"),[
+  "SigmaHQ/pySigma/releases/tag/v2.6.0","grafana/alerting/pull/811","grafana/alerting/commit/1b2f8e4597f7cd9defb6acfbb97d027006bebafc","package-url/packageurl-python/pull/249","fluent/fluent-plugin-prometheus/pull/285",
   "SigmaHQ/pySigma/pull/711","SigmaHQ/pySigma/commit/1813ce4c43f82cfa29408424904af4d8bab8e4cc","abrignoni/ALEAPP/pull/2614","jtesta/ssh-audit/releases/tag/v4.0.0","SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0","log2timeline/dfdatetime/releases/tag/20261225",
   "SigmaHQ/pySigma-backend-sqlite/pull/25","ForensicArtifacts/artifacts/pull/700","ForensicArtifacts/artifacts/pull/689","ForensicArtifacts/artifacts/pull/695","ForensicArtifacts/artifacts/pull/696","abrignoni/iLEAPP/pull/3213","abrignoni/ALEAPP/pull/2599","abrignoni/DLEAPP/pull/1117","abrignoni/VLEAPP/pull/547","abrignoni/RLEAPP/pull/806","abrignoni/iLEAPP/pull/3265","abrignoni/iLEAPP/commit/4257c96df230994ca9d9e03d961bd27736b2e62b","abrignoni/ALEAPP/pull/2604","abrignoni/ALEAPP/commit/0ef25ec1dfc3aff3862aed93aad45106747b38b3",
   "kalink0/crush-forensics/pull/248","jtesta/ssh-audit/issues/409#issuecomment-7885462572","jtesta/ssh-audit/pull/417","log2timeline/dfdatetime/pull/335","log2timeline/dfdatetime/pull/334",
