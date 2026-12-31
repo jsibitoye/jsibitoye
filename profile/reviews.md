@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 89 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **205 pull requests across 100 public repositories**. For 90 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -388,7 +388,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Google Cloud · GCE Rescue**
 
-- [#355 · Distinguishing a disk mount timeout from a confirmed mount in JSON output](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160) · [Author reply](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8131059937) · [Maintainer request](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8143975500) · [Proposed change in #357](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8143976080)
+- [#355 · Distinguishing a disk mount timeout from a confirmed mount in JSON output](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160) · [Author reply](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8131059937) · [Maintainer credit](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8143975500) · [Request in #357](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8143976080) · [Author update](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8253521960) · [Merged change](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357)
 
 **Google Cloud · Python**
 
