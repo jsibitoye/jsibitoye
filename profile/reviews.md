@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 91 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **214 pull requests across 104 public repositories**. For 91 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -128,6 +128,15 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#103 · Request bodies across nine API operations](https://github.com/icann/rst-api-spec/pull/103#pullrequestreview-6356873568)
 - [#91 · Updating client IDs without supplying a due date](https://github.com/icann/rst-api-spec/pull/91#pullrequestreview-6451014808)
 - [#79 · Conflicting registry data models in submitted test requests](https://github.com/icann/rst-api-spec/pull/79#pullrequestreview-6516611900)
+- [#95 · How user management tags change generated Java and Python clients](https://github.com/icann/rst-api-spec/pull/95#pullrequestreview-6580990444)
+
+**ICANN · Registry System Testing specifications**
+
+- [#270 · Clarifying when an optional EPP client certificate triggers a connection error](https://github.com/icann/rst-test-specs/pull/270#pullrequestreview-6581022470)
+
+**ICANN · RDAP**
+
+- [#311 · Catching failed autonomous system number lookups in offline RDAP tests](https://github.com/icann/icann-rdap/pull/311#pullrequestreview-6581548956)
 
 **SPDX · Python tools**
 
@@ -207,6 +216,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 - [#745 · Preventing repeated rules from changing shared selection data after a reset](https://github.com/SigmaHQ/pySigma/pull/745#pullrequestreview-6540049959)
 - [#747 · Case-sensitive matching after placeholder expansion and regular expression conversion](https://github.com/SigmaHQ/pySigma/pull/747#pullrequestreview-6541521309) · [Author reply](https://github.com/SigmaHQ/pySigma/pull/747#issuecomment-8178157899)
+- [#749 · Avoiding repeated JSON decoding for rules that do not use keywords](https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178)
+- [#753 · Rounding errors when converting large decimal strings to integer byte counts](https://github.com/SigmaHQ/pySigma/pull/753#pullrequestreview-6581550856)
 
 **SigmaHQ · Elasticsearch**
 
@@ -215,6 +226,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#319 · Timestamp comparisons in date and keyword fields](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#pullrequestreview-6451310887) · [Author reply](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/319#issuecomment-8090242824)
 - [#320 · Preserving index exclusion order in ElastAlert queries](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#pullrequestreview-6496474505) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/320#issuecomment-8034048254)
 - [#322 · Converting Boolean values in mixed Windows Signed lists for Elasticsearch](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/322#pullrequestreview-6537313002) · [Author update](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/322#issuecomment-8167136297) · [Fix and regression tests](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/commit/f88baff25b81fd5f5f31fb727d700885eb08db21)
+- [#323 · Preserving an explicit PowerShell channel filter when expanding log sources](https://github.com/SigmaHQ/pySigma-backend-elasticsearch/pull/323#pullrequestreview-6580995548)
 
 **SigmaHQ · OpenSearch**
 
@@ -343,6 +355,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#5508 · Inclusive start and end dates in file filters](https://github.com/log2timeline/plaso/pull/5508#pullrequestreview-6476129215) · [Author update](https://github.com/log2timeline/plaso/pull/5508#issuecomment-8048048270) · [Merged wording and tests](https://github.com/log2timeline/plaso/commit/ed78e1e2e8f01010fe1015a2a61ce0e2048dc67b)
 - [#5618 · Event ordering across the repeated hour in dynamic exports](https://github.com/log2timeline/plaso/pull/5618#pullrequestreview-6490222416) · [Author update](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8041981774) · [Closed in favor of](https://github.com/log2timeline/plaso/pull/5618#issuecomment-8115288432) [#5642](https://github.com/log2timeline/plaso/pull/5642)
 - [#5596 · Preserving YARN caller signatures without carrying them into the next audit record](https://github.com/log2timeline/plaso/pull/5596#pullrequestreview-6543552141) · [Author update](https://github.com/log2timeline/plaso/pull/5596#issuecomment-8209567270) · [Regression test](https://github.com/log2timeline/plaso/commit/8aec08941a471d8a80deb07355199696542785b1)
+- [#5605 · NGINX error log events lost during export when timestamps fail to serialize](https://github.com/log2timeline/plaso/pull/5605#pullrequestreview-6580997954)
 
 ## Monitoring and infrastructure
 
@@ -382,6 +395,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#1664 · Duplicate history records exactly at the cleanup cutoff](https://github.com/django-commons/django-simple-history/pull/1664#pullrequestreview-6465066823)
 
+**Evidently**
+
+- [#1970 · How reusing a reference sample can make false alarms cluster across batches](https://github.com/evidentlyai/evidently/pull/1970#pullrequestreview-6581000188)
+
 **Fluent Bit**
 
 - [#12890 · Testing nanosecond ordering when recovering stored chunks](https://github.com/fluent/fluent-bit/pull/12890#pullrequestreview-6440410985)
@@ -412,6 +429,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **Keep**
 
 - [#7041 · Zabbix suppression messages that include a duration](https://github.com/keephq/keep/pull/7041#pullrequestreview-6443556286) · [Author update](https://github.com/keephq/keep/pull/7041#issuecomment-7918564790)
+
+**Pandera**
+
+- [#2892 · Applying defaults before missing values become true in Boolean columns matched by regex](https://github.com/unionai-oss/pandera/pull/2892#pullrequestreview-6581553867)
 
 **Prometheus**
 
