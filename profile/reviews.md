@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **205 pull requests across 100 public repositories**. For 90 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **205 pull requests across 100 public repositories**. For 91 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -329,7 +329,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#2017 · Amcache installation dates and MSI package codes](https://github.com/fox-it/dissect.target/pull/2017#pullrequestreview-6416204747)
 - [#1973 · Recovering rotated authentication logs after a parsing error](https://github.com/fox-it/dissect.target/pull/1973#pullrequestreview-6443755687)
 - [#2036 · Preserving nonbreaking spaces in IIS log paths without shifting later fields](https://github.com/fox-it/dissect.target/pull/2036#pullrequestreview-6528995036)
-- [#2037 · Finding mounted files while preserving virtual files with the same name](https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483)
+- [#2037 · Finding mounted files while preserving virtual files with the same name](https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483) · [Author update](https://github.com/fox-it/dissect.target/pull/2037#issuecomment-8268885970) · [Regression test](https://github.com/fox-it/dissect.target/commit/e7f09c2f2e5f9ec5b963adfb3b661e09a5164c17)
 
 **Forensic Artifacts**
 
