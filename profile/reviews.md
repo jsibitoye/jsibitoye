@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **216 pull requests across 105 public repositories**. For 91 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **216 pull requests across 105 public repositories**. For 95 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -100,6 +100,10 @@ Each project entry links to my review. **Author update** links to a change the a
 **JSON Schema · Test Suite**
 
 - [#1364 · Minute carry when converting a half-hour time zone offset to UTC](https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1364#pullrequestreview-6470676281)
+
+**Pydantic**
+
+- [#14577 · Keeping omitted fields out of JSON when a field name matches a discriminator alias](https://github.com/pydantic/pydantic/pull/14577#pullrequestreview-6582493390)
 
 **Pydantic · Extra Types**
 
@@ -216,8 +220,8 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 - [#745 · Preventing repeated rules from changing shared selection data after a reset](https://github.com/SigmaHQ/pySigma/pull/745#pullrequestreview-6540049959)
 - [#747 · Case-sensitive matching after placeholder expansion and regular expression conversion](https://github.com/SigmaHQ/pySigma/pull/747#pullrequestreview-6541521309) · [Author reply](https://github.com/SigmaHQ/pySigma/pull/747#issuecomment-8178157899)
-- [#749 · Avoiding repeated JSON decoding for rules that do not use keywords](https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178)
-- [#753 · Rounding errors when converting large decimal strings to integer byte counts](https://github.com/SigmaHQ/pySigma/pull/753#pullrequestreview-6581550856)
+- [#749 · Avoiding repeated JSON decoding for rules that do not use keywords](https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178) · [Author update](https://github.com/SigmaHQ/pySigma/pull/749#issuecomment-8279022993) · [Lookup table](https://github.com/SigmaHQ/pySigma/commit/53575e0de1dafa048a948da11bff4e1e8c4855b3)
+- [#753 · Rounding errors when converting large decimal strings to integer byte counts](https://github.com/SigmaHQ/pySigma/pull/753#pullrequestreview-6581550856) · [Author update](https://github.com/SigmaHQ/pySigma/pull/753#issuecomment-8283232446) · [Fix and regression tests](https://github.com/SigmaHQ/pySigma/commit/5fda2a5650e6fb5af61cf6d767600c7353c17539)
 
 **SigmaHQ · Elasticsearch**
 
@@ -432,7 +436,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Pandera**
 
-- [#2892 · Applying defaults before missing values become true in Boolean columns matched by regex](https://github.com/unionai-oss/pandera/pull/2892#pullrequestreview-6581553867)
+- [#2892 · Applying defaults before missing values become true in Boolean columns matched by regex](https://github.com/unionai-oss/pandera/pull/2892#pullrequestreview-6581553867) · [Author update](https://github.com/unionai-oss/pandera/pull/2892#issuecomment-8280025043) · [Fix and regression tests](https://github.com/unionai-oss/pandera/commit/ec3f9825505658697cca11c476f72845b8330dfb)
 
 **Prometheus**
 
@@ -442,7 +446,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Prometheus · Alertmanager**
 
-- [#5868 · Receiver names in webhooks and dashboard links](https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706)
+- [#5868 · Receiver names in webhooks and dashboard links](https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706) · [Author update](https://github.com/prometheus/alertmanager/pull/5868#issuecomment-8282474940) · [Regression test](https://github.com/prometheus/alertmanager/commit/8e3926b6efb917eb3fd5cbaa174f7bf1d0c96868)
 - [#5866 · Literal and templated OpsGenie responder types](https://github.com/prometheus/alertmanager/pull/5866#pullrequestreview-6370600593) · [Author update](https://github.com/prometheus/alertmanager/pull/5866#issuecomment-7770165535)
 - [#5775 · Webhook cancellation and dropped events](https://github.com/prometheus/alertmanager/pull/5775#pullrequestreview-6343428098)
 - [#5813 · Duplicate mute intervals in incident timelines](https://github.com/prometheus/alertmanager/pull/5813#pullrequestreview-6446662840) · [Author reply](https://github.com/prometheus/alertmanager/pull/5813#issuecomment-8061643573)
@@ -461,6 +465,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#1322 · Millisecond truncation at nanosecond boundaries in text exports](https://github.com/prometheus/client_python/pull/1322#pullrequestreview-6527252175)
 - [#1325 · Checking the OpenMetrics response body when the 2.0 writer is disabled](https://github.com/prometheus/client_python/pull/1325#pullrequestreview-6541529354) · [Author update](https://github.com/prometheus/client_python/pull/1325#issuecomment-8192246981) · [Regression test](https://github.com/prometheus/client_python/commit/aeab46461c53d11b9d7c640e303cf5b5cb9ab070)
 - [#1328 · Consistent quoting of dotted metric names with and without labels](https://github.com/prometheus/client_python/pull/1328#pullrequestreview-6545588720)
+- [#1336 · Reusing escaped label names during collision checks and text export](https://github.com/prometheus/client_python/pull/1336#pullrequestreview-6582451377)
 
 **Prometheus · Common**
 
@@ -557,12 +562,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [prometheus/client_python #1336](https://github.com/prometheus/client_python/pull/1336)
-- [pydantic/pydantic #14577](https://github.com/pydantic/pydantic/pull/14577)
-
 <!-- /recent-reviews -->
 
 ---

@@ -39,7 +39,7 @@ The December 29, 2026 release notes for v2026.5.2 credit my fix in [iLEAPP](http
 ### Forensics and threat intelligence
 
 - **[Microsoft MSTICPy #974](https://github.com/microsoft/msticpy/pull/974)** · Preserved fractional measurements and missing samples in time series results and plots without changing anomaly scores.
-- **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges.
+- **[crush-forensics #248](https://github.com/kalink0/crush-forensics/pull/248)** · Fixed a Realm database parser that counted a null marker as an extra record. Added tests for the Boolean values and their byte ranges. The [v2027.1.0 release notes](https://github.com/kalink0/crush-forensics/releases/tag/v2027.1.0) credit my fix.
 - **[dfDateTime #334](https://github.com/log2timeline/dfdatetime/pull/334)** · Fixed a stale timestamp that could carry the previous event’s time into a newly parsed POSIX or FAT record.
 - **[dfDateTime #335](https://github.com/log2timeline/dfdatetime/pull/335)** · Preserved the UTC instant when decoding Go timestamps with a local offset. Both fixes appeared in the 20261219 prerelease and are included in the [20261225 prerelease](https://github.com/log2timeline/dfdatetime/releases/tag/20261225).
 - **[pySigma for Google SecOps #152](https://github.com/seanthegeek/pySigma-backend-google-secops/pull/152)** · Made the translator flag unsupported timestamp modifiers instead of silently comparing a whole field when a rule asks for just the hour.
@@ -96,7 +96,7 @@ I have **6 open PRs across 4 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[216 pull requests across 105 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 91 of those PRs.
+I reviewed **[216 pull requests across 105 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 95 of those PRs.
 
 - **Google Cloud · GCE Rescue** · I [showed that a disk mount timeout and a confirmed mount produced identical JSON](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160). The [maintainer credited the finding](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8143975500). The [merged follow-up](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357) added [`mountStatus` and tests for all three outcomes](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8253521960) so scripts can distinguish a successful mount, a failure and a timeout.
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
@@ -118,6 +118,8 @@ I reviewed **[216 pull requests across 105 public repositories](./reviews.md)**.
 **TrueNAS JBOD UI · History cache** · I [reported a test that missed a changed file in 4 of 20 runs](https://github.com/gcs8/truenas-jbod-ui/pull/1885#issuecomment-7991538342). The maintainer [credited my report in issue #2123](https://github.com/gcs8/truenas-jbod-ui/issues/2123). On December 30, 2026, the maintainer [merged a fix](https://github.com/gcs8/truenas-jbod-ui/commit/64f57fb0a5aa328436cccc245540ef07d2c92132) that waits for the file’s change time to advance. The [contributor reported no failures in 400 runs](https://github.com/gcs8/truenas-jbod-ui/pull/2239) with the revised test.
 
 ## Standards discussion
+
+**CloudEvents · CESQL** · I [showed that PyYAML reduced seven test names to five distinct values](https://github.com/cloudevents/spec/issues/1425#issuecomment-8278256225). The author [reproduced the result](https://github.com/cloudevents/spec/issues/1425#issuecomment-8279598641) and [credited my finding in a proposed fix](https://github.com/cloudevents/spec/pull/1426) that quotes four names and nine expressions so they load as strings.
 
 **OCSF · AI approvals** · I [tested how to distinguish repeated records from separate approvals](https://github.com/ocsf/ocsf-schema/issues/1864#issuecomment-7868623071). The author [credited both suggestions](https://github.com/ocsf/ocsf-schema/issues/1864#issuecomment-7918467118) and [revised the proposed schema](https://github.com/ocsf/ocsf-schema/pull/1865) to record each decision and whether the executing system checked that the operation matched the approval.
 

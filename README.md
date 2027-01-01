@@ -13,7 +13,7 @@
 
 I contributed **[36 merged changes across 25 security projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#security-tools)**. My work shipped in [ssh-audit](https://github.com/jtesta/ssh-audit/releases/tag/v4.0.0), [gosec](https://github.com/securego/gosec/releases/tag/v2.31.0), [pySigma](https://github.com/SigmaHQ/pySigma/releases/tag/v2.6.0), [its SQLite backend](https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.4.0), EVTX, Protobom Storage, [iLEAPP](https://github.com/abrignoni/iLEAPP/releases/tag/v2026.5.1), [Regipy](https://github.com/mkorman90/regipy/releases/tag/6.6.0) and [Velociraptor](https://github.com/Velocidex/velociraptor/releases/tag/v0.77.5).
 
-**Digital forensics** · I fixed a [Realm parser](https://github.com/kalink0/crush-forensics/pull/248) that could shift values by one row and report an extra record. The [iLEAPP and ALEAPP maintainer adopted my fix and test database in both tools](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058). [Five LEAPP tools](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#leapp-releases) shipped my [evidence path fix](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) in v2026.5.2.
+**Digital forensics** · [Crush v2027.1.0](https://github.com/kalink0/crush-forensics/releases/tag/v2027.1.0) shipped my [Realm parser fix](https://github.com/kalink0/crush-forensics/pull/248) for Boolean values that shifted by one row and could produce an extra record. The [iLEAPP and ALEAPP maintainer adopted my fix and test database in both tools](https://github.com/abrignoni/iLEAPP/issues/3244#issuecomment-7898379058). [Five LEAPP tools](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#leapp-releases) shipped my [evidence path fix](https://github.com/abrignoni/iLEAPP/issues/3201#issuecomment-7914122014) in v2026.5.2.
 
 **Windows forensics** · I fixed an EVTX parser that read some true values as false. The maintainer tested 852 logs and confirmed [341 corrected values](https://github.com/EricZimmerman/evtx/pull/282#issuecomment-7708371784) against a second parser.
 
@@ -25,7 +25,7 @@ I contributed **[36 merged changes across 25 security projects](https://github.c
 
 **Microsoft** · My [merged MSTICPy fix](https://github.com/microsoft/msticpy/pull/974) restored all 840 distinct values in a network traffic chart that showed only two. My reviews prompted authors to revise [MSTICPy anomaly scoring](https://github.com/microsoft/msticpy/commit/918335961e93c3caf828a0440d3f31dbd172cc96), [incident graphs](https://github.com/microsoft/msticpy/pull/982#issuecomment-8003658631) and [SARIF Tools severity reporting](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695). I have [6 open PRs across 4 Microsoft projects](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md#microsoft). A reviewer [approved my Component Detection change](https://github.com/microsoft/component-detection/pull/1915#pullrequestreview-6289985800).
 
-[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [91 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
+[Merges and releases](https://github.com/jsibitoye/jsibitoye/blob/main/profile/contributions.md) &nbsp; · &nbsp; [95 reviews that prompted changes](https://github.com/jsibitoye/jsibitoye/blob/main/profile/reviews.md)
 
 ## Try my projects
 
