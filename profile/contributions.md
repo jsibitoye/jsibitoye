@@ -96,7 +96,7 @@ I have **6 open PRs across 4 Microsoft projects**. My Component Detection patch 
 
 ## Code reviews
 
-I reviewed **[214 pull requests across 104 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 91 of those PRs.
+I reviewed **[216 pull requests across 105 public repositories](./reviews.md)**. Authors documented changes in response to my findings on 91 of those PRs.
 
 - **Google Cloud · GCE Rescue** · I [showed that a disk mount timeout and a confirmed mount produced identical JSON](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#pullrequestreview-6523875160). The [maintainer credited the finding](https://github.com/GoogleCloudPlatform/gce-rescue/pull/355#issuecomment-8143975500). The [merged follow-up](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357) added [`mountStatus` and tests for all three outcomes](https://github.com/GoogleCloudPlatform/gce-rescue/pull/357#issuecomment-8253521960) so scripts can distinguish a successful mount, a failure and a timeout.
 - **OpenSearch Security Analytics** · I [tested 12 ways to combine matches, failed searches and empty results](https://github.com/opensearch-project/security-analytics/pull/1877#pullrequestreview-6424135728). Five linked a match to the wrong rule. The author [reproduced all five failures and added all 12 cases to the test suite](https://github.com/opensearch-project/security-analytics/pull/1877#issuecomment-7909548074).
