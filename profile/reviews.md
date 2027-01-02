@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **217 pull requests across 106 public repositories**. For 95 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **217 pull requests across 106 public repositories**. For 96 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -219,7 +219,7 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#724 · Preserving case-sensitive matches when mapping and reloading rule values](https://github.com/SigmaHQ/pySigma/pull/724#pullrequestreview-6530945101)
 - [#732 · Keeping the code filter active when matching hours across midnight](https://github.com/SigmaHQ/pySigma/pull/732#pullrequestreview-6527186598)
 - [#745 · Preventing repeated rules from changing shared selection data after a reset](https://github.com/SigmaHQ/pySigma/pull/745#pullrequestreview-6540049959)
-- [#747 · Case-sensitive matching after placeholder expansion and regular expression conversion](https://github.com/SigmaHQ/pySigma/pull/747#pullrequestreview-6541521309) · [Author reply](https://github.com/SigmaHQ/pySigma/pull/747#issuecomment-8178157899)
+- [#747 · Case-sensitive matching after placeholder expansion and regular expression conversion](https://github.com/SigmaHQ/pySigma/pull/747#pullrequestreview-6541521309) · [Author reply](https://github.com/SigmaHQ/pySigma/pull/747#issuecomment-8178157899) · [Author update](https://github.com/SigmaHQ/pySigma/pull/766) · [Regression test](https://github.com/SigmaHQ/pySigma/commit/e58ef4d57188fc13d9e4ae17ffa5e691815fdd5b)
 - [#749 · Avoiding repeated JSON decoding for rules that do not use keywords](https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178) · [Author update](https://github.com/SigmaHQ/pySigma/pull/749#issuecomment-8279022993) · [Lookup table](https://github.com/SigmaHQ/pySigma/commit/53575e0de1dafa048a948da11bff4e1e8c4855b3)
 - [#753 · Rounding errors when converting large decimal strings to integer byte counts](https://github.com/SigmaHQ/pySigma/pull/753#pullrequestreview-6581550856) · [Author update](https://github.com/SigmaHQ/pySigma/pull/753#issuecomment-8283232446) · [Fix and regression tests](https://github.com/SigmaHQ/pySigma/commit/5fda2a5650e6fb5af61cf6d767600c7353c17539)
 
@@ -351,6 +351,10 @@ Each project entry links to my review. **Author update** links to a change the a
 
 - [#703 · Missing recursive wildcard warnings for Linux paths in cross-platform definitions](https://github.com/ForensicArtifacts/artifacts/pull/703#pullrequestreview-6535295779) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/703#issuecomment-8169645363) · [Fix and regression tests](https://github.com/ForensicArtifacts/artifacts/commit/99f7575d852615a2ada1bbe0341b8d4db9da9808)
 - [#704 · Missing SQLite write-ahead logs in roaming Firefox profiles](https://github.com/ForensicArtifacts/artifacts/pull/704#pullrequestreview-6521598342) · [Author update](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8122984203) · [Validator check moved to](https://github.com/ForensicArtifacts/artifacts/pull/704#issuecomment-8123750258) [follow-up #705](https://github.com/ForensicArtifacts/artifacts/pull/705) · [Merged Firefox paths](https://github.com/ForensicArtifacts/artifacts/commit/5b46193fe9081ac9874afe825b8e725291f855b9)
+
+**Yamato Security · Hayabusa EVTX**
+
+- [#117 · Keeping XML attributes with the correct value when sibling elements share a name](https://github.com/Yamato-Security/hayabusa-evtx/pull/117#pullrequestreview-6586355500)
 
 **Plaso**
 
@@ -562,11 +566,6 @@ Each project entry links to my review. **Author update** links to a change the a
 - [#21982 · Missing snapshots and duplicate listings during repository checks](https://github.com/restic/restic/pull/21982#pullrequestreview-6359997010) · [Author reply](https://github.com/restic/restic/pull/21982#issuecomment-7834842901) · [Retest](https://github.com/restic/restic/pull/21982#issuecomment-7868729181) · [Author update](https://github.com/restic/restic/pull/21982#issuecomment-7904973756) · [Implementation](https://github.com/restic/restic/commit/87fb7334d83765381a0d9c6ecfa07a204f9fe06f)
 
 <!-- recent-reviews -->
-
-## Additional reviews
-
-- [Yamato-Security/hayabusa-evtx #117](https://github.com/Yamato-Security/hayabusa-evtx/pull/117)
-
 <!-- /recent-reviews -->
 
 ---
