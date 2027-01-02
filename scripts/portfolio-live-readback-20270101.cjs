@@ -45,7 +45,7 @@ const origin="https://jsibitoye-portfolio.onrender.com";
   ]){
     const link=page.locator('#reviews a[href="'+url+'"]');
     assert.ok(await link.isVisible(),url);
-    assert.equal(await page.locator("#reviews .contribution-row").filter({has:link}).locator(".contribution-status").innerText(),status);
+    assert.equal(await page.locator("#reviews .contribution-row").filter({has:page.locator('a[href="'+url+'"]')}).locator(".contribution-status").innerText(),status);
   }
   await visit("/resume/");
   assert.ok(await page.getByRole("link",{name:"Request résumé by email"}).isVisible());
