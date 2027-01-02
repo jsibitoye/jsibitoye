@@ -1,0 +1,21 @@
+name: Live portfolio readback
+on:
+  push:
+    branches: ['verify/live-portfolio-20270101-reviews']
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/live-test" --no-save playwright@1.64.1
+          "$RUNNER_TEMP/live-test/node_modules/.bin/playwright" install chromium --with-deps
+      - name: Verify the public release
+        run: LIVE_PLAYWRIGHT="$RUNNER_TEMP/live-test/node_modules/playwright" node scripts/portfolio-live-readback-20270101.cjs
