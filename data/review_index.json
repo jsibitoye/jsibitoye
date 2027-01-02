@@ -1,6 +1,42 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2027-01-01",
   "items": [
+    {
+      "project": "SigmaHQ · pySigma",
+      "repo": "SigmaHQ/pySigma",
+      "number": 749,
+      "category": "Detection and forensics",
+      "summary": "The author replaced repeated JSON decoding with an escape lookup after my performance review.",
+      "links": [
+        {
+          "label": "Review #749",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/749#issuecomment-8279022993"
+        }
+      ],
+      "status": "Author update"
+    },
+    {
+      "project": "Pandera",
+      "repo": "unionai-oss/pandera",
+      "number": 2892,
+      "category": "Additional reviews",
+      "summary": "The author filled missing defaults before integer and boolean coercion, including the schema-wide dtype path.",
+      "links": [
+        {
+          "label": "Review #2892",
+          "url": "https://github.com/unionai-oss/pandera/pull/2892#pullrequestreview-6581553867"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/unionai-oss/pandera/pull/2892#issuecomment-8280025043"
+        }
+      ],
+      "status": "Author update"
+    },
     {
       "project": "Microsoft · SARIF Tools",
       "summary": "A major finding appeared as informational in a Code Climate export. I reproduced it with a valid SARIF file. The author corrected the rule lookup and added tests.",
@@ -1921,12 +1957,16 @@
     },
     {
       "project": "Prometheus · Alertmanager",
-      "summary": "Receiver names in webhooks and dashboard links",
-      "status": "Reviewed",
+      "summary": "The author added webhook and dashboard-link tests for receiver names containing regex characters.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #5868",
           "url": "https://github.com/prometheus/alertmanager/pull/5868#pullrequestreview-6370737706"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/prometheus/alertmanager/pull/5868#issuecomment-8282474940"
         }
       ],
       "category": "Monitoring and infrastructure",
@@ -2911,12 +2951,16 @@
     },
     {
       "project": "Dissect · Target",
-      "summary": "Finding mounted files while preserving virtual files with the same name",
-      "status": "Reviewed",
+      "summary": "The author added a regression test ensuring virtual file contents remain visible when a mounted file shares the same name.",
+      "status": "Author update",
       "links": [
         {
           "label": "Review #2037",
           "url": "https://github.com/fox-it/dissect.target/pull/2037#pullrequestreview-6523073483"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/fox-it/dissect.target/pull/2037#issuecomment-8268885970"
         }
       ],
       "category": "Detection and forensics",

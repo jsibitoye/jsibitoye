@@ -1,5 +1,5 @@
 {
-  "verified_as_of": "2026-12-30",
+  "verified_as_of": "2027-01-01",
   "items": [
     {
       "id": "msticpy-fractional-readings",
@@ -491,6 +491,82 @@
     }
   ],
   "reviews": [
+    {
+      "project": "CloudEvents · SQL conformance",
+      "summary": "I found that YAML decoding collapsed distinct test names and changed expressions into booleans or integers. The author reproduced the issue and credited my finding in a patch quoting 13 fields across the test suite.",
+      "status": "Report incorporated · Open PR",
+      "links": [
+        {
+          "label": "My finding",
+          "url": "https://github.com/cloudevents/spec/issues/1425#issuecomment-8278256225"
+        },
+        {
+          "label": "Author confirmation",
+          "url": "https://github.com/cloudevents/spec/issues/1425#issuecomment-8279598641"
+        },
+        {
+          "label": "Proposed fix",
+          "url": "https://github.com/cloudevents/spec/pull/1426"
+        }
+      ]
+    },
+    {
+      "project": "SigmaHQ · pySigma rule validation",
+      "summary": "I proposed a regression test that checks two simultaneous validation errors in one rule without affecting adjacent rules. The author incorporated it, and the fix shipped in pySigma 2.6.0.",
+      "status": "Review incorporated · Released",
+      "links": [
+        {
+          "label": "My review",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/710#pullrequestreview-6516723740"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/710#issuecomment-8115699101"
+        },
+        {
+          "label": "Merged fix",
+          "url": "https://github.com/SigmaHQ/pySigma/commit/9cb67df3bda631256e992b8c2316401cb25c7701"
+        },
+        {
+          "label": "Release v2.6.0",
+          "url": "https://github.com/SigmaHQ/pySigma/releases/tag/v2.6.0"
+        }
+      ]
+    },
+    {
+      "project": "Pandera · Data validation",
+      "summary": "I reproduced missing boolean values becoming true during data-frame coercion. The author moved default filling before integer and boolean casts and added regression cases; a maintainer reported 14 passing tests.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "My review",
+          "url": "https://github.com/unionai-oss/pandera/pull/2892#pullrequestreview-6581553867"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/unionai-oss/pandera/pull/2892#issuecomment-8280025043"
+        },
+        {
+          "label": "Maintainer validation",
+          "url": "https://github.com/unionai-oss/pandera/pull/2892#issuecomment-8287444295"
+        }
+      ]
+    },
+    {
+      "project": "SigmaHQ · pySigma keyword matching",
+      "summary": "I measured redundant JSON decoding in the matching path. The author replaced repeated decoding with a lookup table and confirmed unchanged text across 20,000 random values.",
+      "status": "Review incorporated · Open PR",
+      "links": [
+        {
+          "label": "My review",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/749#pullrequestreview-6580993178"
+        },
+        {
+          "label": "Author update",
+          "url": "https://github.com/SigmaHQ/pySigma/pull/749#issuecomment-8279022993"
+        }
+      ]
+    },
     {
       "project": "ForensicArtifacts · Firefox evidence",
       "summary": "The author added a regression check for SQLite evidence paths; the Firefox path definitions were merged.",

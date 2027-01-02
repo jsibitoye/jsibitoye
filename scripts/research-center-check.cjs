@@ -181,7 +181,7 @@ assert.equal(await page.locator("#microsoft .contribution-row:visible").count(),
 assert.equal(await page.locator("#microsoft .contribution-row").filter({has:page.getByRole("heading",{name:"MSTICPy",exact:true})}).locator(".contribution-status").innerText(),"Merged");
 const component=page.locator("#microsoft .contribution-row").filter({hasText:"Component Detection"});
 assert.match(await component.locator(".contribution-status").innerText(),/Reviewer approved\s*·\s*Open PR/i);
-assert.equal(await page.locator("#reviews .contribution-row:visible").count(),17);
+assert.equal(await page.locator("#reviews .contribution-row:visible").count(),JSON.parse(await fs.readFile("data/contributions.json","utf8")).reviews.length);
 const reviewRecords = JSON.parse(await fs.readFile("data/review_index.json","utf8")).items;
 assert.equal(reviewRecords.length,new Set(reviewRecords.map(r=>r.repo.toLowerCase()+"#"+r.number)).size);
 assert.ok(reviewRecords.length >= 193);
