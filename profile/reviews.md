@@ -2,7 +2,7 @@
 
 # Open-source code reviews
 
-I reviewed **217 pull requests across 106 public repositories**. For 96 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
+I reviewed **217 pull requests across 106 public repositories**. For 97 of those reviews, authors documented changes to code, tests, schemas or documentation in response to my findings.
 
 - **Microsoft SARIF Tools** — A major finding appeared as informational in the export. [I reproduced the mismatch](https://github.com/microsoft/sarif-tools/pull/119#pullrequestreview-6320366065) with a file that passed schema validation. [The author corrected the rule lookup and added regression tests.](https://github.com/microsoft/sarif-tools/pull/119#issuecomment-7685977695)
 - **CycloneDX** — [I showed that a proposed timestamp rule accepted February 29, 2023.](https://github.com/CycloneDX/specification/pull/1231#pullrequestreview-6321147163) The author restored calendar validation and [added two regression tests](https://github.com/CycloneDX/specification/pull/1231#issuecomment-7727792519) before the change merged.
@@ -354,7 +354,7 @@ Each project entry links to my review. **Author update** links to a change the a
 
 **Yamato Security · Hayabusa EVTX**
 
-- [#117 · Keeping XML attributes with the correct value when sibling elements share a name](https://github.com/Yamato-Security/hayabusa-evtx/pull/117#pullrequestreview-6586355500)
+- [#117 · Keeping XML attributes with the correct value when sibling elements share a name](https://github.com/Yamato-Security/hayabusa-evtx/pull/117#pullrequestreview-6586355500) · [Author update](https://github.com/Yamato-Security/hayabusa-evtx/pull/117#issuecomment-8299866879) · [Fix and regression test](https://github.com/Yamato-Security/hayabusa-evtx/commit/5c78450f3aadc66568b8ab1246b7c05de386e056)
 
 **Plaso**
 
